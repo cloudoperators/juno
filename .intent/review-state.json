@@ -3251,6 +3251,42 @@
       "evidence": [
         "Changed: packages/ui-components/skills/semantic-variants/semantic-variants-spec/references/semantic-variants-spec.md at d60e59eeac018fc4a36eec9362225f2bb848c833"
       ]
+    },
+    "source:packages/ui-components/src/components/Spinner/Spinner.component.tsx": {
+      "fingerprint": "48ef2e7e48bb9635d207e075bf2c45fed958dd14c08c85250103bc9e38a23082",
+      "snapshot": {
+        "packages/ui-components/src/components/Spinner/Spinner.component.tsx": "6ac894d6a337175c385db28770d50ae036a808f985ae78bdf548800c8a8d0d99"
+      },
+      "head": "1acb31f18a70009ba3b7386d77422995424a6772",
+      "outcome": "out-of-scope",
+      "reason": "No Spinner skill exists; not covered by any current skill mapping.",
+      "evidence": [
+        "Additive change: info added to SpinnerVariant type and switch; primary kept as legacy alias. No skill file found under skills/ for Spinner."
+      ]
+    },
+    "source:packages/ui-components/src/components/Spinner/Spinner.stories.tsx": {
+      "fingerprint": "91886cbff0a6352b1b3cf8854252f8fa4b12f764717dfea8fa15f31b10362f30",
+      "snapshot": {
+        "packages/ui-components/src/components/Spinner/Spinner.stories.tsx": "0823ee97b5d672f1aafff554ad3da124cbd14c124d9fb72b650810a530bd6588"
+      },
+      "head": "1acb31f18a70009ba3b7386d77422995424a6772",
+      "outcome": "out-of-scope",
+      "reason": "No Spinner skill exists; stories change is additive (Info story added, Primary annotated as deprecated).",
+      "evidence": [
+        "No skill mapping for Spinner stories."
+      ]
+    },
+    "source:packages/ui-components/src/components/Spinner/Spinner.test.tsx": {
+      "fingerprint": "19e4c4e0820fe9d29882337a611b159f65892642dbe30db1f6a34ec5b09cc43b",
+      "snapshot": {
+        "packages/ui-components/src/components/Spinner/Spinner.test.tsx": "b4aeb83671efe993a2f204068f1fed7ad0ca75b8af6800922b276cabdbe66596"
+      },
+      "head": "1acb31f18a70009ba3b7386d77422995424a6772",
+      "outcome": "out-of-scope",
+      "reason": "No Spinner skill exists; test change adds a single assertion for the new info variant.",
+      "evidence": [
+        "No skill mapping for Spinner tests."
+      ]
     }
   }
 }
