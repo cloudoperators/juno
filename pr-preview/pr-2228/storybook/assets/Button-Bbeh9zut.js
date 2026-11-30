@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{n as t}from"./Button.component-B5EPSj9C.js";function n(){return(n=e((()=>{t()})))()}export{n as t};
