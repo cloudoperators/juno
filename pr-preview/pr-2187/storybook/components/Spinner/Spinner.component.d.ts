@@ -6,9 +6,9 @@ import { HTMLProps, ReactNode } from '../../../../../node_modules/.pnpm/react@19
  * @see {@link SpinnerProps}
  */
 export declare const Spinner: ({ variant, size, className, color, ...props }: SpinnerProps) => ReactNode;
-type SpinnerVariant = "primary" | "danger" | "default" | "success" | "warning";
+type SpinnerVariant = "info" | "primary" | "danger" | "default" | "success" | "warning";
 export interface SpinnerProps extends Omit<HTMLProps<SVGSVGElement>, "size"> {
-    /** The semantic color variant of the Spinner */
+    /** The semantic color variant of the Spinner. Use `"info"` for the accent color; `"primary"` is a deprecated alias for `"info"` kept for backwards compatibility. */
     variant?: SpinnerVariant;
     /** The size of the spinner: `small`, `large`, or any valid CSS length like `1.5rem`*/
     size?: string;
