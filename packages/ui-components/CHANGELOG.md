@@ -1,5 +1,17 @@
 # @cloudoperators/juno-ui-components
 
+## 9.11.0
+
+### Minor Changes
+
+- ca8b6a9: add the `messages-and-notifications` Intent skill set (`spec` + `build` + `validate`) covering the `Message` and `Toast`/`NotificationManager` feedback mechanisms and the decision tree between them, and formalize the boundary with the `status` skill set
+- 8af109e: add the `semantic-variants` Intent skill set — the first horizontal topic skill, a `spec` + `review` pair (no `build`) covering the semantic `variant` (`info`/`success`/`warning`/`error`/`danger`) across `Message`, `Toast`, `Badge`, `Box`, and `Tooltip`, with a cross-cutting review sweep that scopes out `variant` props from other vocabularies (action emphasis, appearance) and data-state values
+
+### Patch Changes
+
+- c4f9f59: fix(ui): fix TooltipTrigger className bug and misc fixes to Tooltip family components
+- 6b269c1: feat(ui): add 'info' variant to Spinner, keep 'primary' as backwards-compatible alias
+
 ## 9.10.1
 
 ### Patch Changes
