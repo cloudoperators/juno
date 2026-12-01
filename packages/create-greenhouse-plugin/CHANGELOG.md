@@ -1,5 +1,11 @@
 # @cloudoperators/create-greenhouse-plugin
 
+## 0.3.1
+
+### Patch Changes
+
+- b6764e7: fix(dockerfile): redirect root path to /index.js so the Greenhouse exposed service URL opens the plugin bundle directly
+
 ## 0.3.0
 
 ### Minor Changes
