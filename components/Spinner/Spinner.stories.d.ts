@@ -3,6 +3,7 @@ import { Spinner } from './index';
 declare const meta: Meta<typeof Spinner>;
 export default meta;
 type Story = StoryObj<typeof meta>;
+export declare const Info: Story;
 export declare const Primary: Story;
 export declare const Danger: Story;
 export declare const Success: Story;
