@@ -2,4 +2,4 @@
 "@cloudoperators/create-greenhouse-plugin": patch
 ---
 
-fix(dockerfile): redirect root path to /index.js so the Greenhouse exposed service URL opens the plugin bundle directly
+fix(dockerfile): serve index.js at root path with CORS headers so the Greenhouse exposed service URL loads the plugin bundle cross-origin
