@@ -34,7 +34,10 @@ server {
     root /usr/share/nginx/html;
 
     location = / {
-        rewrite ^ /index.js last;
+        add_header Access-Control-Allow-Origin *;
+        add_header Cache-Control "no-cache, must-revalidate";
+        default_type application/javascript;
+        try_files /index.js =404;
     }
 
     location /index.js {
