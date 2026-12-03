@@ -208,6 +208,30 @@ skills:
             skills/semantic-variants/semantic-variants-spec/references/semantic-variants-spec.md
           ],
         requires: [ semantic-variants-spec ]
+      },
+    {
+        name: ux-docs,
+        slug: ux-docs,
+        domain: foundations,
+        package: packages/ui-components,
+        path: skills/ux-docs/SKILL.md,
+        description: "Use when designing or building a Juno UI application and you need
+          Juno's official UX/UI guidance — how to lay out a page and the
+          AppShell, which pattern to use for data grids, forms, wizards, modals,
+          navigation, authentication, messages and notifications, and how to
+          handle error/loading/empty states, transient progress, interaction, UX
+          writing, and accessibility. Consult these guidelines before choosing a
+          layout or pattern so the UI follows Juno conventions. For the
+          component prop API and live examples see the Storybook; for the
+          enforced rules of a specific component use that component's spec skill
+          (e.g. datagrid-spec, status-spec, messages-and-notifications-spec).",
+        sources: [ cloudoperators/juno:docs/ux/0_contents.md ],
+        requires: [],
+        purpose: "Give an agent building a Juno UI access to Juno's official UX/UI
+          design documentation (foundations, layout, patterns, and application
+          design guidelines) so it can make Juno-consistent layout and pattern
+          decisions. The documentation is the monorepo-level docs/ux, published
+          with this package under references/ux/."
       }
   ]
 distribution:

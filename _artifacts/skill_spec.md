@@ -131,3 +131,23 @@ Architecture decisions:
 
 - `intent validate skills` → structural checks pass for both new skills; the spec entry carries its `references/semantic-variants-spec.md`.
 - Component binding verified empirically against the library: only `Message`, `Toast`, `Badge`, `Box` expose the full five-value semantic `variant` type (`Icon` dropped — no `variant` prop).
+
+### Batch — UX Docs (domain `foundations`)
+
+First **documentation-reference** skill: it carries no rule set of its own and scaffolds nothing. It publishes the monorepo-level `docs/ux` design documentation with the package and routes an agent to the right guideline for a layout or pattern decision.
+
+- **`ux-docs`** (`packages/ui-components`). Tasks: _Choose a Juno page layout and AppShell structure_, _Select the correct Juno UX pattern_, and _Apply Juno application design guidelines_. A single `lifecycle`-type skill (no `-build`/`-validate`): the content is prose design guidance, not a component artifact, so there is nothing to generate or rule-check. The body is a topic→file index into `references/ux/`; the docs themselves are the content.
+
+Architecture decisions:
+
+- **References are a published copy, `docs/ux` is the source of truth, and the copy is not tracked in Git.** `references/ux/` is a copy of the monorepo `docs/ux` (markdown only — images omitted for now), produced at publish time. The repo does not commit it (it is gitignored), so the docs are not duplicated in Git.
+- **SKILL.md references the docs by inline path, not Markdown links, and declares no `references:` in the tree.** This is required to keep `intent validate` green on a clean checkout where the copy is absent: a Markdown link to a missing `references/ux/*.md` fails validation, and a tree `references:` list of absent files fails too. Inline paths validate in both states.
+- **Fallback instruction in the body:** read a document from `references/ux/`; if that directory is absent (e.g. in the monorepo), read the same filename under the repo-root `docs/ux/`.
+- **`sources` omitted.** The only on-disk source would be the untracked copy; the real source `docs/ux` is outside the package and in the review `ignore` list. The skill carries no rule set to drift against.
+- **Complements, does not duplicate, the component skills.** Where a pattern has a rule-enforcing skill (datagrid, status, messages-and-notifications, semantic-variants), the guideline chooses the approach and the component skill enforces the implementation; the body cross-links to them.
+
+### Checks recorded
+
+- `intent validate skills` → structural checks pass on a clean checkout (copy absent); SKILL.md uses inline paths, so no unresolved links.
+- Resolved: `prepack`/`postpack` added to package.json wire the `docs/ux` → `references/ux/` copy into publishing, so the installed package ships the guidelines.
+- Accepted blind spot: the review drift snapshot tracks only the index `docs/ux/0_contents.md`. Content changes to individual guideline files (e.g. `forms.md`, `interaction-guidelines.md`) do not trigger a stale-skill review unless the index is also touched. This is intentional — a single index source keeps `intent validate` green when the copy is absent; snapshotting all 40+ docs would couple the skill to files it does not own.
