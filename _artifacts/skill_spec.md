@@ -149,4 +149,5 @@ Architecture decisions:
 ### Checks recorded
 
 - `intent validate skills` → structural checks pass on a clean checkout (copy absent); SKILL.md uses inline paths, so no unresolved links.
-- Open item (next step): wire the `docs/ux` → `references/ux/` copy into publishing so the installed package ships the guidelines.
+- Resolved: `prepack`/`postpack` added to package.json wire the `docs/ux` → `references/ux/` copy into publishing, so the installed package ships the guidelines.
+- Accepted blind spot: the review drift snapshot tracks only the index `docs/ux/0_contents.md`. Content changes to individual guideline files (e.g. `forms.md`, `interaction-guidelines.md`) do not trigger a stale-skill review unless the index is also touched. This is intentional — a single index source keeps `intent validate` green when the copy is absent; snapshotting all 40+ docs would couple the skill to files it does not own.

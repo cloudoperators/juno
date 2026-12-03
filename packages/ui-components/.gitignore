@@ -4,4 +4,4 @@
 
 # Published copy of the monorepo docs/ux, produced at publish time (see ux-docs skill).
 # Source of truth is docs/ux at the monorepo root; the copy is not tracked here.
-/skills/ux-docs/references/ux/
+/skills/ux-docs/references/

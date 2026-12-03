@@ -19,7 +19,6 @@ metadata:
     under references/ux/.
   type: lifecycle
   library: "@cloudoperators/juno-ui-components"
-  library_version: 9.10.0
 sources:
   - "cloudoperators/juno:docs/ux/0_contents.md"
 ---
