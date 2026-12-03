@@ -3,11 +3,11 @@
   "baseline": "fac03386c50408123ab764ad6005e15412b58bd4",
   "items": {
     "planning:_artifacts": {
-      "fingerprint": "fb45286bbfff9f1ae22f1f73ddc13fc78650073975453016e10d2f92a7ebeb64",
+      "fingerprint": "ce101144aafe5e6fcf5e2b38135f1d2511d2c9f53cbe5bacedb84d9bde80a11a",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "0c687c9e630db69afea8965e1bd4298d48f95d289568d7e32425ef6ecb8ed48d",
-        "_artifacts/skill_spec.md": "78be2a913b341874a305325b955f9a9bdfe0d933b8331f6635098bf83a7bf805",
-        "_artifacts/skill_tree.yaml": "d2e3071786fc1d6fcf91ffa56d9e9f28b7a0b49fd3baf0dbf994fbfcb74e047e",
+        "_artifacts/domain_map.yaml": "839c6519bee2af52c8e03b9f6ea9cf3fd8ee2b18a039f690ca84bee517477a0b",
+        "_artifacts/skill_spec.md": "2c6b1cbea510c018766de83d395a224ff5a80c4c141070489440a91ec3821d60",
+        "_artifacts/skill_tree.yaml": "ce337a613c84222b3836c77ccaaccc6c09854b10080390dbab532c5dd075b5fb",
         "docs/ux/0_contents.md": "1d3b9fcbcfa48e38f353737be579e0e41bf21fc3a8519b1e92e50fbcd5fd4665",
         "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "57f2aa21e3302df73aeded827bd82bec9e103576701e95cb43143048a7d6e263",
         "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "296af0cb487935036258019fc9d387bb9c25cec1f0be7ef14b2ef784b1295ab2",
@@ -26,7 +26,7 @@
         "packages/ui-components/skills/status/status-spec/SKILL.md": "11958f170bcebe2cea4f7f916632eb3b217c5aa3b0dbab36a6994e157f5f5a17",
         "packages/ui-components/skills/status/status-spec/references/status-spec.md": "eca099036124444838619b752cf031c3ba5809662b0ed73a2ad0c855803f773f",
         "packages/ui-components/skills/status/status-validate/SKILL.md": "8336899f4c49ba1d178e8af0de5d3e2254451bfb8705e81b320af2f01a1815f3",
-        "packages/ui-components/skills/ux-guidelines/SKILL.md": "46cdbf9aa5e873c7f2b7da939723e24a817131bb58a54b0593efe28b62ef3019",
+        "packages/ui-components/skills/ux-docs/SKILL.md": "599bc4038702fa3fdbfae0b142f133dfd38f1c83172eda359f8ffac5c6367215",
         "packages/ui-components/src/components/Badge/Badge.component.tsx": "524f7cb642ab7cb3be0d5b20bf74eabd13b878973dd6df106ee5f079671c86dc",
         "packages/ui-components/src/components/Box/Box.component.tsx": "d3f1285de707d847a1bb3a221b2b5259ba9d534e2d43513bff160c32d177326c",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
@@ -40,11 +40,11 @@
         "packages/ui-components/src/components/Toast/Toast.component.tsx": "b6c34273713c8cbacc119205df2a6998d55bbf139a75d71450f90b204fda65f6",
         "packages/ui-components/src/components/Tooltip/ToolTip.types.ts": "0b62fbd688ca4202708fceeb73859306cd16af7bc529728bfe335f6a9b4a7c9a"
       },
-      "head": "ba4d03a5a8b350b361da21cf62dc632114259b8c",
+      "head": "b641d9bbfc74027d350bec796f565fffba34826e",
       "outcome": "updated",
-      "reason": "Re-record ux-guidelines review to match committed (prettier-formatted) SKILL.md; guidance unchanged, only formatting differed from the initial recording.",
+      "reason": "Rename ux-guidelines skill to ux-docs (team's common name); skill dir, frontmatter name, package.json prepack/postpack paths, .gitignore, changeset, and all three _artifacts records updated. Guidance content unchanged.",
       "evidence": [
-        "Changed: packages/ui-components/skills/ux-guidelines/SKILL.md at ba4d03a5a8b350b361da21cf62dc632114259b8c"
+        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, packages/ui-components/skills/ux-docs/SKILL.md, packages/ui-components/skills/ux-guidelines/SKILL.md at b641d9bbfc74027d350bec796f565fffba34826e"
       ]
     },
     "source:packages/ui-components/src/components/DataGridCell/DataGridCell.component.tsx": {
@@ -3290,29 +3290,29 @@
         "No skill mapping for Spinner tests."
       ]
     },
-    "skill:packages/ui-components/skills/ux-guidelines/SKILL.md": {
-      "fingerprint": "4c03f6bf68955de66e2a2014ba140b5d699413e2a43d19bd9b54401e8d7b6a2e",
+    "source:packages/ui-components/.gitignore": {
+      "fingerprint": "2140f866c21a8cbe2951e5cbebb66613913db23cdaa031391a1af3d864b9088b",
       "snapshot": {
-        "docs/ux/0_contents.md": "1d3b9fcbcfa48e38f353737be579e0e41bf21fc3a8519b1e92e50fbcd5fd4665",
-        "packages/ui-components/skills/ux-guidelines/SKILL.md": "46cdbf9aa5e873c7f2b7da939723e24a817131bb58a54b0593efe28b62ef3019"
+        "packages/ui-components/.gitignore": "5a52df3763ddee2e58d471402d2c9985bdf3fd6aea54310a68ea7aa355a27b18"
       },
-      "head": "ba4d03a5a8b350b361da21cf62dc632114259b8c",
+      "head": "b641d9bbfc74027d350bec796f565fffba34826e",
       "outcome": "updated",
-      "reason": "Re-record ux-guidelines review to match committed (prettier-formatted) SKILL.md; guidance unchanged, only formatting differed from the initial recording.",
+      "reason": "Rename ux-guidelines skill to ux-docs (team's common name); skill dir, frontmatter name, package.json prepack/postpack paths, .gitignore, changeset, and all three _artifacts records updated. Guidance content unchanged.",
       "evidence": [
-        "Changed: packages/ui-components/skills/ux-guidelines/SKILL.md at ba4d03a5a8b350b361da21cf62dc632114259b8c"
+        "Changed: packages/ui-components/.gitignore at b641d9bbfc74027d350bec796f565fffba34826e"
       ]
     },
-    "source:packages/ui-components/.gitignore": {
-      "fingerprint": "987f397bcfaff374d19d60aab41985c7797eb2931ba12d347c1d0c2fb520f6fb",
+    "skill:packages/ui-components/skills/ux-docs/SKILL.md": {
+      "fingerprint": "089efe80105ba48099131ff2393e84fe722119261dea026c931c08d28a97cd86",
       "snapshot": {
-        "packages/ui-components/.gitignore": "42a6fa80a93d5ea52925f287e63ca22be58a4cb62cceac5dcac48a2d821a7ed8"
+        "docs/ux/0_contents.md": "1d3b9fcbcfa48e38f353737be579e0e41bf21fc3a8519b1e92e50fbcd5fd4665",
+        "packages/ui-components/skills/ux-docs/SKILL.md": "599bc4038702fa3fdbfae0b142f133dfd38f1c83172eda359f8ffac5c6367215"
       },
-      "head": "6b269c1c44a124da1d926151d7a7c07543a7f6cd",
+      "head": "b641d9bbfc74027d350bec796f565fffba34826e",
       "outcome": "updated",
-      "reason": "ux-guidelines skill: docs referenced by inline path (not Markdown links) with fallback to monorepo docs/ux; references/ux copy is gitignored and produced at publish time; sources point at docs/ux; .gitignore updated to exclude the published copy.",
+      "reason": "Rename ux-guidelines skill to ux-docs (team's common name); skill dir, frontmatter name, package.json prepack/postpack paths, .gitignore, changeset, and all three _artifacts records updated. Guidance content unchanged.",
       "evidence": [
-        "Changed: packages/ui-components/.gitignore at 6b269c1c44a124da1d926151d7a7c07543a7f6cd"
+        "Changed: packages/ui-components/skills/ux-docs/SKILL.md at b641d9bbfc74027d350bec796f565fffba34826e"
       ]
     }
   }

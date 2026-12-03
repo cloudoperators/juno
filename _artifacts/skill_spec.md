@@ -132,11 +132,11 @@ Architecture decisions:
 - `intent validate skills` → structural checks pass for both new skills; the spec entry carries its `references/semantic-variants-spec.md`.
 - Component binding verified empirically against the library: only `Message`, `Toast`, `Badge`, `Box` expose the full five-value semantic `variant` type (`Icon` dropped — no `variant` prop).
 
-### Batch — UX Guidelines (domain `foundations`)
+### Batch — UX Docs (domain `foundations`)
 
 First **documentation-reference** skill: it carries no rule set of its own and scaffolds nothing. It publishes the monorepo-level `docs/ux` design documentation with the package and routes an agent to the right guideline for a layout or pattern decision.
 
-- **`ux-guidelines`** (`packages/ui-components`). Tasks: _Choose a Juno page layout and AppShell structure_, _Select the correct Juno UX pattern_, and _Apply Juno application design guidelines_. A single `lifecycle`-type skill (no `-build`/`-validate`): the content is prose design guidance, not a component artifact, so there is nothing to generate or rule-check. The body is a topic→file index into `references/ux/`; the docs themselves are the content.
+- **`ux-docs`** (`packages/ui-components`). Tasks: _Choose a Juno page layout and AppShell structure_, _Select the correct Juno UX pattern_, and _Apply Juno application design guidelines_. A single `lifecycle`-type skill (no `-build`/`-validate`): the content is prose design guidance, not a component artifact, so there is nothing to generate or rule-check. The body is a topic→file index into `references/ux/`; the docs themselves are the content.
 
 Architecture decisions:
 

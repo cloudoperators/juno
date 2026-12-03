@@ -210,11 +210,11 @@ skills:
         requires: [ semantic-variants-spec ]
       },
     {
-        name: ux-guidelines,
-        slug: ux-guidelines,
+        name: ux-docs,
+        slug: ux-docs,
         domain: foundations,
         package: packages/ui-components,
-        path: skills/ux-guidelines/SKILL.md,
+        path: skills/ux-docs/SKILL.md,
         description: "Use when designing or building a Juno UI application and you need
           Juno's official UX/UI guidance — how to lay out a page and the
           AppShell, which pattern to use for data grids, forms, wizards, modals,

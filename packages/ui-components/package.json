@@ -62,8 +62,8 @@
   },
   "scripts": {
     "storybook": "storybook dev -p ${APP_PORT:-6006} --ci --no-open",
-    "prepack": "rm -rf skills/ux-guidelines/references/ux && mkdir -p skills/ux-guidelines/references/ux && cp ../../docs/ux/*.md skills/ux-guidelines/references/ux/",
-    "postpack": "rm -rf skills/ux-guidelines/references/ux",
+    "prepack": "rm -rf skills/ux-docs/references/ux && mkdir -p skills/ux-docs/references/ux && cp ../../docs/ux/*.md skills/ux-docs/references/ux/",
+    "postpack": "rm -rf skills/ux-docs/references/ux",
     "build": "vite build && npm run build:css",
     "build:css": "cp ./src/theme.css ./build/theme.css",
     "build-storybook": "storybook build",

@@ -171,8 +171,8 @@ skills:
         covers: []
       },
     {
-        name: ux-guidelines,
-        slug: ux-guidelines,
+        name: ux-docs,
+        slug: ux-docs,
         domain: foundations,
         description: "Give an agent building a Juno UI access to Juno's official UX/UI
           design documentation (foundations, layout, patterns, and application

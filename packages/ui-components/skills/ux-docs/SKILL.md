@@ -1,5 +1,5 @@
 ---
-name: ux-guidelines
+name: ux-docs
 description: >-
   Use when designing or building a Juno UI application and you need Juno's
   official UX/UI guidance — how to lay out a page and the AppShell, which pattern
