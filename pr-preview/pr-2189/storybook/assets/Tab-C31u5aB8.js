@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t}from"./Tab.component-ma_XtAWS.js";function n(){return(n=e((()=>{t()})))()}export{n as t};

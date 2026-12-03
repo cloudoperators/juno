@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{K as t,R as n,it as r,z as i}from"./iframe-CYeHZXeL.js";var a,o,s,c;function l(){return(l=e((()=>{r(),i(),a=t(),o={title:`Internal/ContentContainer`,component:n,argTypes:{children:{control:!1,table:{type:{summary:`ReactNode`}}}}},s={render:e=>(0,a.jsx)(n,{...e,children:`content`})},c=[`Centered`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  render: args => <ContentContainer {...args}>content</ContentContainer>
+}`,...s.parameters?.docs?.source}}}})))()}l();export{s as Centered,c as __namedExportsOrder,o as default};
