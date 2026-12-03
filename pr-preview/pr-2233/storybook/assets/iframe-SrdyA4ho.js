@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-CD2DRDcd.js";e();
