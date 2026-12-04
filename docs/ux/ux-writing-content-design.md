@@ -203,15 +203,29 @@ Application authors have some flexibility in applying this, but must be consiste
 - “Delete” (not “Delete Kubernetes Node Pool”)
 - “Stop” (not “Stop Hyperscaler Infrastructure”)
 
+## Name the Action by What It Does
+
+An action label — on a button, an overflow- or popup-menu item, a row action, or a link — must name what the control actually does, and its verb must match the real effect. Do not imply an action the control does not perform: if it only opens a read-only view, drop the editing verb and use the object's noun, or a “Show” verb.
+
+The same label therefore changes with the control's capability — when a user may view an item but not edit it, the action degrades from “Edit X” to “Show X”.
+
+### Do
+
+- “Edit Metadata” — opens an editable form
+- “Show Metadata” — opens a read-only view
+- “Show Details” — a menu item that opens a detail view
+
+### Don't
+
+- “Edit Metadata” for a control that only shows metadata read-only
+
 ## Use “Sign in” over “Log in”, and Be Consistent
 
 Use “Sign in”, just as recommended by SAP Fiori content guidelines. Make sure to use "sign in" consistently.
 
 ## Rendering Empty or Unknown Values
 
-When a field or data point has no value — because it was not set, is not available, or is unknown — **render two hyphens separated by a space as a visual placeholder: `- -`**
-
-**Do not** use an en dash (–) or em dash (—). Many code and text editors apply "smart" typography automatically, substituting `--` with an en dash as you type. The space between the hyphens prevents this substitution.
+When a field or data point has no value — because it was not set, is not available, or is unknown — **render two hyphens separated by a space as a visual placeholder: `- -`**, **never** use an en dash (–) or em dash (—). Many code and text editors apply "smart" typography automatically, substituting `--` with an en dash as you type. The space between the hyphens prevents this substitution.
 
 ### Do
 
