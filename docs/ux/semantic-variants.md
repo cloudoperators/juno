@@ -2,9 +2,9 @@
 
 # Semantic Variants
 
-Several Juno components — including `Message`, `Badge`, `Toast`, and `Tooltip` — accept a `variant` prop that controls their visual appearance and communicates meaning to the user. These variants are **semantic**: they carry a defined meaning and must be chosen based on the nature of the information being conveyed, not for aesthetic reasons.
+Juno uses a shared set of **semantic variants** to communicate the nature of information to the user. A semantic variant carries a defined meaning and must be chosen based on the nature of the information being conveyed, not for aesthetic reasons. The same variant means the same thing wherever it appears, so users can rely on it consistently across the product.
 
-Juno uses the following semantic variants:
+Juno defines the following semantic variants:
 
 | Variant   | Meaning                  | Typical use                                               |
 | --------- | ------------------------ | --------------------------------------------------------- |
