@@ -1,5 +1,11 @@
 # @cloudoperators/juno-ui-components
 
+## 9.12.0
+
+### Minor Changes
+
+- cdc657b: add the `ux-docs` Intent skill — a documentation-index skill that publishes the monorepo `docs/ux` UX/UI guidelines as skill reference material, copied into `references/ux` at publish time via `prepack`/`postpack`, so consuming agents can build Juno-consistent UIs
+
 ## 9.11.0
 
 ### Minor Changes

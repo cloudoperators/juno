@@ -1,6 +1,6 @@
 {
   "name": "@cloudoperators/juno-app-greenhouse",
-  "version": "0.15.1",
+  "version": "0.15.2",
   "author": "UI-Team",
   "repository": "https://github.com/cloudoperators/greenhouse/tree/main/ui/dashboard",
   "license": "Apache-2.0",

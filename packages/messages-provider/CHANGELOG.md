@@ -1,5 +1,12 @@
 # @cloudoperators/juno-messages-provider
 
+## 0.2.66
+
+### Patch Changes
+
+- Updated dependencies [cdc657b]
+  - @cloudoperators/juno-ui-components@9.12.0
+
 ## 0.2.65
 
 ### Patch Changes

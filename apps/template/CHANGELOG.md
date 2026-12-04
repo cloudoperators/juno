@@ -1,5 +1,13 @@
 # @cloudoperators/juno-app-template
 
+## 2.1.2
+
+### Patch Changes
+
+- fc0fbc8: Fix `process is not defined` in the `build:remote` bundle: define `process.env.NODE_ENV` so bundled deps take their production branch, and shim a `process` global for the browser.
+- Updated dependencies [cdc657b]
+  - @cloudoperators/juno-ui-components@9.12.0
+
 ## 2.1.1
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # heureka
 
+## 1.1.31
+
+### Patch Changes
+
+- Updated dependencies [cdc657b]
+  - @cloudoperators/juno-ui-components@9.12.0
+
 ## 1.1.30
 
 ### Patch Changes

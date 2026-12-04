@@ -1,5 +1,13 @@
 # @cloudoperators/juno-app-supernova
 
+## 0.20.25
+
+### Patch Changes
+
+- Updated dependencies [cdc657b]
+  - @cloudoperators/juno-ui-components@9.12.0
+  - @cloudoperators/juno-messages-provider@0.2.66
+
 ## 0.20.24
 
 ### Patch Changes

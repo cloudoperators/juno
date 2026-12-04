@@ -1,5 +1,16 @@
 # @cloudoperators/juno-app-greenhouse
 
+## 0.15.2
+
+### Patch Changes
+
+- Updated dependencies [cdc657b]
+  - @cloudoperators/juno-ui-components@9.12.0
+  - @cloudoperators/juno-app-doop@2.6.56
+  - @cloudoperators/juno-app-heureka@1.1.31
+  - @cloudoperators/juno-app-supernova@0.20.25
+  - @cloudoperators/juno-messages-provider@0.2.66
+
 ## 0.15.1
 
 ### Patch Changes
