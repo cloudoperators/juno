@@ -1,5 +1,11 @@
 # @cloudoperators/create-greenhouse-plugin
 
+## 0.3.3
+
+### Patch Changes
+
+- fc0fbc8: Fix `process is not defined` in the `build:remote` bundle: define `process.env.NODE_ENV` so bundled deps take their production branch, and shim a `process` global for the browser.
+
 ## 0.3.2
 
 ### Patch Changes
