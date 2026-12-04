@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{r as t}from"./Icon.component-BuJ5zL4v.js";function n(){return(n=e((()=>{t()})))()}export{n as t};

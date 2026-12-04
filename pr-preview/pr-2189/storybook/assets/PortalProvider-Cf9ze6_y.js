@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t}from"./PortalProvider.component-BFsHW_3q.js";function n(){return(n=e((()=>{t()})))()}export{n as t};
