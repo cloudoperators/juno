@@ -145,7 +145,11 @@ skills:
           invariants that govern correct usage across components. The
           semantic-variants-review skill relies on this skill for all rules.",
         packages: [ "@cloudoperators/juno-ui-components" ],
-        tasks: [ "Choose the correct semantic variant across Juno components using the SemanticVariantsSpec" ],
+        tasks:
+          [
+            "Choose the correct semantic variant across Juno components using
+              the SemanticVariantsSpec"
+          ],
         covers: []
       },
     {
@@ -159,7 +163,32 @@ skills:
           Message, Toast, Badge, or Box variants to be audited across
           components. Relies on the semantic-variants-spec skill for all rules.',
         packages: [ "@cloudoperators/juno-ui-components" ],
-        tasks: [ "Sweep a change for semantic-variant misuse against the SemanticVariantsSpec" ],
+        tasks:
+          [
+            "Sweep a change for semantic-variant misuse against the
+              SemanticVariantsSpec"
+          ],
+        covers: []
+      },
+    {
+        name: ux-docs,
+        slug: ux-docs,
+        domain: foundations,
+        description: "Give an agent building a Juno UI access to Juno's official UX/UI
+          design documentation (foundations, layout, patterns, and application
+          design guidelines) so it can make Juno-consistent layout and pattern
+          decisions. The documentation is the monorepo-level docs/ux published
+          with this package under references/ux/.",
+        packages: [ "@cloudoperators/juno-ui-components" ],
+        tasks:
+          [
+            "Choose a Juno page layout and AppShell structure for an application",
+            "Select the correct Juno UX pattern (datagrid, forms, wizard, modals,
+              navigation, authentication, messages and notifications) for a task",
+            "Apply Juno application design guidelines (interaction, UX writing,
+              error/loading/empty states, transient progress, accessibility) while
+              building a UI"
+          ],
         covers: []
       }
   ]

@@ -1,6 +1,6 @@
 {
   "name": "@cloudoperators/juno-messages-provider",
-  "version": "0.2.64",
+  "version": "0.2.66",
   "description": "Messages provider",
   "author": "UI-Team",
   "repository": "https://github.com/cloudoperators/juno/tree/main/packages/messages-provider",
@@ -30,9 +30,9 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "6.0.3",
-    "vite": "8.3.6",
+    "vite": "8.3.8",
     "vite-plugin-dts": "5.1.2",
-    "vitest": "5.1.0",
+    "vitest": "5.1.1",
     "zustand": "5.0.16"
   },
   "dependencies": {

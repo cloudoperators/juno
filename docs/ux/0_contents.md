@@ -1,5 +1,3 @@
-![Juno UX/UI Documentation Header Illustration Placeholder](images/juno_uxui_docu_banner.png)
-
 # Juno UI UX Documentation
 
 > [!NOTE]  

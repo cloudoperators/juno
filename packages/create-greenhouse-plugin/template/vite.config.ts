@@ -56,7 +56,22 @@ export default defineConfig(({ mode }: { mode: string }): UserConfig => {
   if (mode === "remote") {
     return {
       ...sharedConfig,
-      build: libBuild,
+      define: {
+        ...sharedConfig.define,
+        // Vite auto-injects this for app builds but not lib builds; set it so bundled deps (React)
+        // take their production branch instead of reading a `process` that doesn't exist in a browser.
+        "process.env.NODE_ENV": JSON.stringify("production"),
+      },
+      build: {
+        ...libBuild,
+        rollupOptions: {
+          // Browser process shim for stray runtime reads; || (not ??=) keeps the raw banner parseable.
+          output: {
+            banner:
+              "globalThis.process = globalThis.process || { env: { NODE_ENV: 'production' }, emit: function () {} };",
+          },
+        },
+      },
     }
   }
 
