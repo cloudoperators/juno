@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t}from"./Checkbox.component-Adi70vqk.js";function n(){return(n=e((()=>{t()})))()}export{n as t};

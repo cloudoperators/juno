@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t}from"./PageHeader.component-pnCHQ2nm.js";function n(){return(n=e((()=>{t()})))()}export{n as t};
