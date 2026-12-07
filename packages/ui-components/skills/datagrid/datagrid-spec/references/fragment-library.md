@@ -20,7 +20,12 @@ paraphrase or restructure them.
 
 ```tsx no-check
 <Stack distribution="{distribution}" alignment="center" gap="2" className="jn:pb-2">
-  {/* leftGroup then rightGroup */}
+  {/* leftGroup (e.g. FRAG:filter-tabs) rendered directly */}
+  {/* rightGroup wrapped in a single InputRow; each coupled set is a FunctionalGroup: */}
+  <InputRow>
+    {/* FRAG:sorting */}
+    {/* FunctionalGroup wrapping FRAG:overflow-menu + FRAG:primary-action */}
+  </InputRow>
 </Stack>
 ```
 
@@ -65,13 +70,13 @@ status shown as "Running" (`INV-21`).
 **FRAG:sorting**
 
 ```tsx no-check
-<Stack gap="0.5">
+<FunctionalGroup>
   <Select width="auto" label="Sort by" className="jn:min-w-40">
     {/* one SelectOption per sortable field; label = that column's header label, verbatim — or the property token for a composite header (INV-21) */}
     <SelectOption value="{field}" label="{label}" />
   </Select>
   <SortButton order={sortOrder} onChange={setSortOrder} />
-</Stack>
+</FunctionalGroup>
 ```
 
 **FRAG:overflow-menu** _(Zone 1)_
