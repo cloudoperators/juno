@@ -3,4 +3,4 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export { FunctionalGroup } from "./FunctionalGroup.component"
+export { FunctionalGroup, type FunctionalGroupProps } from "./FunctionalGroup.component"

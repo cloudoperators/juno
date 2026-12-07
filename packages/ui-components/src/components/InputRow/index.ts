@@ -3,4 +3,4 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export { InputRow } from "./InputRow.component"
+export { InputRow, type InputRowProps } from "./InputRow.component"
