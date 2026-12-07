@@ -7,6 +7,8 @@ import React, { useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { DataGridToolbar } from "../DataGridToolbar"
 import { Stack } from "../Stack"
+import { FunctionalGroup } from "../FunctionalGroup"
+import { InputRow } from "../InputRow"
 import { Button } from "../Button"
 import { Checkbox } from "../Checkbox"
 import { Select } from "../Select"
@@ -144,11 +146,11 @@ export const WithFiltersSearchAndState: Story = {
           </Stack>
 
           {/* Zone 2 cont: Active filter pills */}
-          <Stack gap="2" wrap>
+          <InputRow className="jn:flex-wrap">
             <Pill pillKey="Region" pillValue="eu-west-1" closeable />
             <Pill pillKey="Status" pillValue="Running" closeable />
             <Button label="Clear filters" size="xs" />
-          </Stack>
+          </InputRow>
         </Stack>
       </DataGridToolbar>
       <DataGridToolbar>
@@ -215,16 +217,16 @@ export const FullyFeatured: Story = {
             <TabBarItem label="Stopped" />
             <TabBarItem label="Error" />
           </TabBar>
-          <Stack gap="2">
-            <Stack gap="0.5">
+          <InputRow>
+            <FunctionalGroup>
               <Select width="auto" label="Sort by" className="jn:min-w-40">
                 <SelectOption value="name" label="Name" />
                 <SelectOption value="status" label="Status" />
                 <SelectOption value="region" label="Region" />
               </Select>
               <SortButton order={sortOrder} onChange={setSortOrder} />
-            </Stack>
-            <Stack gap="0.5">
+            </FunctionalGroup>
+            <FunctionalGroup>
               <PopupMenu>
                 <PopupMenuToggle as={React.Fragment}>
                   <Button icon="moreVert" title="More actions" />
@@ -235,8 +237,8 @@ export const FullyFeatured: Story = {
                 </PopupMenuOptions>
               </PopupMenu>
               <Button label="Create Server" variant="primary" className="jn:whitespace-nowrap" />
-            </Stack>
-          </Stack>
+            </FunctionalGroup>
+          </InputRow>
         </Stack>
 
         {/* Zone 2 — DataGridToolbar provides background and spacing */}
@@ -260,10 +262,10 @@ export const FullyFeatured: Story = {
             </Stack>
 
             {/* Zone 2 cont: Active filter pills */}
-            <Stack gap="2" wrap>
+            <InputRow className="jn:flex-wrap">
               <Pill pillKey="Status" pillValue="Running" closeable />
               <Button label="Clear filters" size="xs" />
-            </Stack>
+            </InputRow>
           </Stack>
         </DataGridToolbar>
         <DataGridToolbar>
