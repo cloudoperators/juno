@@ -10,6 +10,7 @@ import { NotificationManager, toast } from "./index"
 import { PortalProvider } from "../PortalProvider"
 import { Modal } from "../Modal"
 import { Button } from "../Button"
+import { InputRow } from "../InputRow"
 import { AppShellProvider } from "../AppShellProvider"
 
 const STORY_TOASTER_IDS = {
@@ -106,54 +107,56 @@ export const AllSemanticButtons: Story = {
     position: "bottom-right",
   },
   render: (args) => (
-    <div className="jn:flex jn:flex-wrap jn:gap-2">
-      <Button
-        label="Info"
-        onClick={() =>
-          toast.info("Info notification", {
-            description: "Semantic info variant",
-            toasterId: STORY_TOASTER_IDS.semantics,
-          })
-        }
-      />
-      <Button
-        label="Success"
-        onClick={() =>
-          toast.success("Success notification", {
-            description: "Semantic success variant",
-            toasterId: STORY_TOASTER_IDS.semantics,
-          })
-        }
-      />
-      <Button
-        label="Warning"
-        onClick={() =>
-          toast.warning("Warning notification", {
-            description: "Semantic warning variant",
-            toasterId: STORY_TOASTER_IDS.semantics,
-          })
-        }
-      />
-      <Button
-        label="Error"
-        onClick={() =>
-          toast.error("Error notification", {
-            description: "Semantic error variant",
-            toasterId: STORY_TOASTER_IDS.semantics,
-          })
-        }
-      />
-      <Button
-        label="Danger"
-        onClick={() =>
-          toast.danger("Danger notification", {
-            description: "Semantic danger variant",
-            toasterId: STORY_TOASTER_IDS.semantics,
-          })
-        }
-      />
+    <>
+      <InputRow className="jn:flex-wrap">
+        <Button
+          label="Info"
+          onClick={() =>
+            toast.info("Info notification", {
+              description: "Semantic info variant",
+              toasterId: STORY_TOASTER_IDS.semantics,
+            })
+          }
+        />
+        <Button
+          label="Success"
+          onClick={() =>
+            toast.success("Success notification", {
+              description: "Semantic success variant",
+              toasterId: STORY_TOASTER_IDS.semantics,
+            })
+          }
+        />
+        <Button
+          label="Warning"
+          onClick={() =>
+            toast.warning("Warning notification", {
+              description: "Semantic warning variant",
+              toasterId: STORY_TOASTER_IDS.semantics,
+            })
+          }
+        />
+        <Button
+          label="Error"
+          onClick={() =>
+            toast.error("Error notification", {
+              description: "Semantic error variant",
+              toasterId: STORY_TOASTER_IDS.semantics,
+            })
+          }
+        />
+        <Button
+          label="Danger"
+          onClick={() =>
+            toast.danger("Danger notification", {
+              description: "Semantic danger variant",
+              toasterId: STORY_TOASTER_IDS.semantics,
+            })
+          }
+        />
+      </InputRow>
       <NotificationManager {...args} id={STORY_TOASTER_IDS.semantics} />
-    </div>
+    </>
   ),
 }
 
@@ -304,40 +307,42 @@ export const DismissCallbacks: Story = {
     position: "bottom-right",
   },
   render: (args) => (
-    <div className="jn:flex jn:flex-wrap jn:gap-2">
-      <Button
-        label="With onDismiss"
-        onClick={() => {
-          toast.info("Dismiss me manually", {
-            description: "Click the close button — check the console.",
-            toasterId: STORY_TOASTER_IDS.callbacks,
-            onDismiss: () => console.log("onDismiss fired"),
-          })
-        }}
-      />
-      <Button
-        label="With onAutoClose"
-        onClick={() => {
-          toast.success("Wait for auto-close", {
-            description: "Will auto-close after 4s — check the console.",
-            toasterId: STORY_TOASTER_IDS.callbacks,
-            onAutoClose: () => console.log("onAutoClose fired"),
-          })
-        }}
-      />
-      <Button
-        label="With both callbacks"
-        onClick={() => {
-          toast.warning("Dismiss or wait", {
-            description: "Either action logs to the console.",
-            toasterId: STORY_TOASTER_IDS.callbacks,
-            onDismiss: () => console.log("onDismiss fired"),
-            onAutoClose: () => console.log("onAutoClose fired"),
-          })
-        }}
-      />
+    <>
+      <InputRow className="jn:flex-wrap">
+        <Button
+          label="With onDismiss"
+          onClick={() => {
+            toast.info("Dismiss me manually", {
+              description: "Click the close button — check the console.",
+              toasterId: STORY_TOASTER_IDS.callbacks,
+              onDismiss: () => console.log("onDismiss fired"),
+            })
+          }}
+        />
+        <Button
+          label="With onAutoClose"
+          onClick={() => {
+            toast.success("Wait for auto-close", {
+              description: "Will auto-close after 4s — check the console.",
+              toasterId: STORY_TOASTER_IDS.callbacks,
+              onAutoClose: () => console.log("onAutoClose fired"),
+            })
+          }}
+        />
+        <Button
+          label="With both callbacks"
+          onClick={() => {
+            toast.warning("Dismiss or wait", {
+              description: "Either action logs to the console.",
+              toasterId: STORY_TOASTER_IDS.callbacks,
+              onDismiss: () => console.log("onDismiss fired"),
+              onAutoClose: () => console.log("onAutoClose fired"),
+            })
+          }}
+        />
+      </InputRow>
       <NotificationManager {...args} id={STORY_TOASTER_IDS.callbacks} />
-    </div>
+    </>
   ),
 }
 
@@ -388,27 +393,29 @@ export const PerToastDismissibleOverride: Story = {
     position: "bottom-right",
   },
   render: (args) => (
-    <div className="jn:flex jn:flex-wrap jn:gap-2">
-      <Button
-        label="Non-dismissible (manager default)"
-        onClick={() => {
-          toast.error("No close button — manager default", {
-            description: "Inherits dismissible={false} from the manager.",
-            toasterId: STORY_TOASTER_IDS.perToastDismissible,
-          })
-        }}
-      />
-      <Button
-        label="Dismissible (per-toast override)"
-        onClick={() => {
-          toast.success("Has close button — per-toast override", {
-            description: "Passes dismissible: true, overriding the manager.",
-            toasterId: STORY_TOASTER_IDS.perToastDismissible,
-            dismissible: true,
-          })
-        }}
-      />
+    <>
+      <InputRow className="jn:flex-wrap">
+        <Button
+          label="Non-dismissible (manager default)"
+          onClick={() => {
+            toast.error("No close button — manager default", {
+              description: "Inherits dismissible={false} from the manager.",
+              toasterId: STORY_TOASTER_IDS.perToastDismissible,
+            })
+          }}
+        />
+        <Button
+          label="Dismissible (per-toast override)"
+          onClick={() => {
+            toast.success("Has close button — per-toast override", {
+              description: "Passes dismissible: true, overriding the manager.",
+              toasterId: STORY_TOASTER_IDS.perToastDismissible,
+              dismissible: true,
+            })
+          }}
+        />
+      </InputRow>
       <NotificationManager {...args} id={STORY_TOASTER_IDS.perToastDismissible} />
-    </div>
+    </>
   ),
 }
