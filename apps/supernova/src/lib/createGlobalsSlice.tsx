@@ -5,6 +5,7 @@
 
 import { StateCreator } from "zustand"
 import { AppState } from "../components/StoreProvider"
+import { JumpOffLink } from "../App"
 
 export interface GlobalSlice {
   globals: GlobalState
@@ -17,6 +18,7 @@ interface GlobalState {
   activeSelectedTab: string
   isUrlRead: boolean
   username?: string
+  alertJumpOffLinks: JumpOffLink[]
   actions: GlobalActions
 }
 
@@ -42,6 +44,7 @@ const createGlobalsSlice: (options?: Record<string, any>) => StateCreator<AppSta
       activeSelectedTab: "alerts",
       isUrlRead: false,
       username: options?.username,
+      alertJumpOffLinks: Array.isArray(options?.alertJumpOffLinks) ? options.alertJumpOffLinks : [],
 
       actions: {
         setIsUrlRead: () =>

@@ -176,3 +176,25 @@ export function filterSearchParamsByPrefix(
   }
   return result
 }
+
+/**
+ * Resolves a URL template string by replacing `{labels.xxx}` and `{annotations.xxx}` placeholders
+ * with the corresponding values from the alert object.
+ *
+ * Returns null if any placeholder in the template has no corresponding value in the alert,
+ * so callers can skip rendering the link.
+ */
+export const resolveJumpOffLinkUrl = (urlTemplate: string, alert: Record<string, any>): string | null => {
+  const placeholderPattern = /\{(labels|annotations)\.([^}]+)\}/g
+  let resolved = urlTemplate
+  let match: RegExpExecArray | null
+
+  while ((match = placeholderPattern.exec(urlTemplate)) !== null) {
+    const [placeholder, source, key] = match
+    const value = alert?.[source]?.[key]
+    if (!value) return null
+    resolved = resolved.replace(placeholder, value)
+  }
+
+  return resolved
+}

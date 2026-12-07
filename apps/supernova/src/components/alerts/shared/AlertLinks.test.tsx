@@ -5,9 +5,21 @@
 
 import React from "react"
 import { render, screen } from "@testing-library/react"
+import { describe, it, expect, vi, beforeEach } from "vitest"
 import AlertLinks from "./AlertLinks"
+import type { JumpOffLink } from "../../../App"
+
+const mockUseGlobalsAlertJumpOffLinks = vi.fn<() => JumpOffLink[]>(() => [])
+
+vi.mock("../../StoreProvider", () => ({
+  useGlobalsAlertJumpOffLinks: () => mockUseGlobalsAlertJumpOffLinks(),
+}))
 
 describe("AlertLinks", () => {
+  beforeEach(() => {
+    mockUseGlobalsAlertJumpOffLinks.mockReturnValue([])
+  })
+
   describe("Perses regional dashboard link", () => {
     it("renders when both persesDashboard and region labels are present", () => {
       const alert = {
@@ -97,6 +109,77 @@ describe("AlertLinks", () => {
         "href",
         "https://perses.global.cloud.sap/projects/observability/dashboards/global-sci-logs"
       )
+    })
+  })
+
+  describe("alertJumpOffLinks (dynamic links)", () => {
+    it("renders a jump-off link when all label placeholders are resolved", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "My Tool", url: "https://mytool.{labels.region}.example.com/path" },
+      ])
+      const alert = { labels: { region: "eu-de-1" } }
+      render(<AlertLinks alert={alert} />)
+      const link = screen.getByText("My Tool")
+      expect(link).toBeInTheDocument()
+      expect(link).toHaveAttribute("href", "https://mytool.eu-de-1.example.com/path")
+      expect(link).toHaveAttribute("target", "_blank")
+      expect(link).toHaveAttribute("rel", "noopener noreferrer")
+    })
+
+    it("renders a jump-off link with annotation placeholder resolved", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Alert Ref", url: "https://tracker.example.com/search?q={annotations.summary}" },
+      ])
+      const alert = { labels: {}, annotations: { summary: "disk full" } }
+      render(<AlertLinks alert={alert} />)
+      const link = screen.getByText("Alert Ref")
+      expect(link).toHaveAttribute("href", "https://tracker.example.com/search?q=disk full")
+    })
+
+    it("does not render a jump-off link when a label placeholder has no value", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "My Tool", url: "https://mytool.{labels.region}.example.com" },
+      ])
+      const alert = { labels: {} }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("My Tool")).not.toBeInTheDocument()
+    })
+
+    it("renders multiple jump-off links", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Tool A", url: "https://tool-a.{labels.region}.example.com" },
+        { label: "Tool B", url: "https://tool-b.example.com/{labels.service}" },
+      ])
+      const alert = { labels: { region: "eu-de-1", service: "compute" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.getByText("Tool A")).toHaveAttribute("href", "https://tool-a.eu-de-1.example.com")
+      expect(screen.getByText("Tool B")).toHaveAttribute("href", "https://tool-b.example.com/compute")
+    })
+
+    it("renders only the links whose placeholders are fully resolved", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Tool A", url: "https://tool-a.{labels.region}.example.com" },
+        { label: "Tool B", url: "https://tool-b.{labels.missing}.example.com" },
+      ])
+      const alert = { labels: { region: "eu-de-1" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.getByText("Tool A")).toBeInTheDocument()
+      expect(screen.queryByText("Tool B")).not.toBeInTheDocument()
+    })
+
+    it("renders a jump-off link with a static URL (no placeholders)", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([{ label: "Static Link", url: "https://static.example.com" }])
+      const alert = { labels: {} }
+      render(<AlertLinks alert={alert} />)
+      const link = screen.getByText("Static Link")
+      expect(link).toHaveAttribute("href", "https://static.example.com")
+    })
+
+    it("renders no dynamic links when alertJumpOffLinks is empty", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([])
+      const alert = { labels: { region: "eu-de-1" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("My Tool")).not.toBeInTheDocument()
     })
   })
 })
