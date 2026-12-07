@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-BCiCTKAo.js";import{r as t}from"./react-8KJKb_Eb.js";import{t as n}from"./jsx-runtime-BB9-612F.js";import{t as r}from"./Button.component-TEXJgp7F.js";import{t as i}from"./Button-CkxVr0yN.js";import{n as a,t as o}from"./InputRow-B3gnL1Ed.js";var s,c,l,u;function d(){return(d=e((()=>{t(),o(),i(),s=n(),c={title:`Layout/InputRow`,component:a,argTypes:{children:{control:!1}}},l={args:{children:[(0,s.jsx)(r,{label:`Button1`,title:`Button1`},`1`),(0,s.jsx)(r,{label:`Button2`,title:`Button2`},`2`),(0,s.jsx)(r,{label:`Button3`,title:`Button3`},`3`)]}},u=[`Default`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  args: {
+    children: [<Button key="1" label="Button1" title="Button1" />, <Button key="2" label="Button2" title="Button2" />, <Button key="3" label="Button3" title="Button3" />]
+  }
+}`,...l.parameters?.docs?.source}}}})))()}d();export{l as Default,u as __namedExportsOrder,c as default};
