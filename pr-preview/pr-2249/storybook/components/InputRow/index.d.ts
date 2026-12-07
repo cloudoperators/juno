@@ -1,2 +1,2 @@
-export { InputRow } from './InputRow.component';
+export { InputRow, type InputRowProps } from './InputRow.component';
 //# sourceMappingURL=index.d.ts.map
