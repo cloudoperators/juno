@@ -18,12 +18,30 @@ const meta: Meta<typeof FunctionalGroup> = {
       control: false,
     },
   },
+  parameters: {
+    docs: {
+      source: {
+        transform: (source: string): string => {
+          // Remove :jn prefix for docs, internal use only
+          return source.replace(/jn:/g, "")
+        },
+      },
+    },
+  },
 }
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A FunctionalGroup couples controls that act as one unit, here an overflow menu sitting right beside its primary action.",
+      },
+    },
+  },
   render: () => (
     <PortalProvider>
       <FunctionalGroup>
