@@ -50,6 +50,9 @@ paraphrase or restructure them.
 Predefined filter tabs always use the segmented button appearance
 (`appearance="buttons"`) and are controlled via an `activeFilterTab` state (see
 the datagrid-build state declarations). The first tab is the default active tab.
+When a tab selects on a column's values, its label reads exactly as that value is
+displayed in the column's cells (post-`labelMap`) — e.g. a "Running" tab for a
+status shown as "Running" (`INV-21`).
 
 ```tsx no-check
 <TabBar appearance="buttons" activeItem={activeFilterTab} onActiveItemChange={setActiveFilterTab}>
@@ -64,7 +67,7 @@ the datagrid-build state declarations). The first tab is the default active tab.
 ```tsx no-check
 <Stack gap="0.5">
   <Select width="auto" label="Sort by" className="jn:min-w-40">
-    {/* one SelectOption per sortable field */}
+    {/* one SelectOption per sortable field; label = that column's header label, verbatim (INV-21) */}
     <SelectOption value="{field}" label="{label}" />
   </Select>
   <SortButton order={sortOrder} onChange={setSortOrder} />
@@ -96,11 +99,11 @@ the datagrid-build state declarations). The first tab is the default active tab.
 ```tsx no-check
 <InputGroup>
   <Select width="auto" label="Filter by" className="jn:min-w-44">
-    {/* one SelectOption per filter field */}
+    {/* one SelectOption per filter field; label = that column's header label, verbatim (INV-21) */}
     <SelectOption value="{field}" label="{label}" />
   </Select>
   <ComboBox>
-    {/* options populated from the selected filter field's values */}
+    {/* options populated from the selected filter field's values; label = the displayed cell value, post-labelMap (INV-21) */}
     <ComboBoxOption value="{value}" label="{label}" />
   </ComboBox>
 </InputGroup>
@@ -122,7 +125,7 @@ the datagrid-build state declarations). The first tab is the default active tab.
 
 ```tsx no-check
 <Stack gap="2" wrap>
-  {/* one Pill per active filter */}
+  {/* one Pill per active filter; pillKey = filter field label, pillValue = displayed value, both verbatim (INV-21) */}
   <Pill pillKey="{filterField}" pillValue="{filterValue}" closeable />
   <Button label="Clear filters" size="xs" />
 </Stack>
