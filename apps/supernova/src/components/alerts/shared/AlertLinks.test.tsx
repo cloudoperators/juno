@@ -142,10 +142,7 @@ describe("AlertLinks", () => {
       ])
       const alert = { labels: { service: "a&b=c#d" } }
       render(<AlertLinks alert={alert} />)
-      expect(screen.getByText("Tracker")).toHaveAttribute(
-        "href",
-        "https://tracker.example.com/search?q=a%26b%3Dc%23d"
-      )
+      expect(screen.getByText("Tracker")).toHaveAttribute("href", "https://tracker.example.com/search?q=a%26b%3Dc%23d")
     })
 
     it("treats $-sequences in the value as literal text, not replacement patterns", () => {
