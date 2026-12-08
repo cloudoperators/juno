@@ -3,17 +3,17 @@
   "baseline": "fac03386c50408123ab764ad6005e15412b58bd4",
   "items": {
     "planning:_artifacts": {
-      "fingerprint": "1c52ed985a4ce33bd384fe59303626f9ac2582108669717f1c8250c218fbc0cd",
+      "fingerprint": "ab0ba3e5d1105ca4998cbf08754ea34a0faea9b26050ca2ae85fa7be83d95070",
       "snapshot": {
         "_artifacts/domain_map.yaml": "839c6519bee2af52c8e03b9f6ea9cf3fd8ee2b18a039f690ca84bee517477a0b",
         "_artifacts/skill_spec.md": "a605b2a6cd2b24a090ac20b390b49ee34ab2f5cc14b5f652d44e48e36d106f19",
         "_artifacts/skill_tree.yaml": "ce337a613c84222b3836c77ccaaccc6c09854b10080390dbab532c5dd075b5fb",
         "docs/ux/0_contents.md": "42834c71df25a7449b35a670674d50a7ad3295c7beaeae4f332b4ddbb78e4ab4",
-        "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "888e772c56a0513c6d95cae471ea3b4ef2be2e2a90ba57560d5d4a41a76b92b5",
+        "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "b3499b8087900a4712d008c52fbde22c50a9fa581bc6f992fb16225799e144cb",
         "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "efa49d8f440b870e2c87dcbb01a36cfbf33724aeb04940b249e59f0826666850",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "ab4f49dcb1bacbd9aa6e837a7fad54481d520db9f0842b4b54324e5cedb5ae61",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "a49ebf118b38bedd20a27a5a90b59b93aaf9e4b288cee31560d52a9e5f084bfc",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "31d7f3d7503265c77b83c3d1e129bca31fd22905f19e1f2aa69bb9be6d9e5c3f",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "fbb35b72a4f48a0ee46b23f5d9c0e913363f70930ea01e9cd85d0add0bb4abe2",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "3acc47f52b50558245508c6f3f2b1fea17637eafbfbd1af8a1f3b7d62f37b12d",
         "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "2a29faacae406a6a250b29869555b620fac9062ac080581ef5f46ca50f1e606b",
         "packages/ui-components/skills/messages-and-notifications/messages-and-notifications-build/SKILL.md": "1330878c0c1831c322c5aa6a7eed4dfedd0319abd540e0a2a61efec8bdf27b34",
         "packages/ui-components/skills/messages-and-notifications/messages-and-notifications-spec/SKILL.md": "e8ba9b9a32259f096e68cbabfacd1dc76ad60dbc2d9867de2ac4e3508226583a",
@@ -31,8 +31,8 @@
         "packages/ui-components/src/components/Box/Box.component.tsx": "d3f1285de707d847a1bb3a221b2b5259ba9d534e2d43513bff160c32d177326c",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
         "packages/ui-components/src/components/DataGrid/DataGrid.stories.tsx": "c1c52e3c778327d889e0c8741d09d4613fd9942dd065ddae4059592d3e2b505a",
-        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "9888f4d4aa027b6b4eb7673ae6b82fbcd1adf01095484d592012b74470c6dbca",
-        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "cc0b0fffe110f955f8715ceab31758af3e1248f09440844dde9aa0203aadd472",
+        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "ba80106d0dc6fdbfc80aeaa56b8fd106fa10f97c9e544e8ea429ffb63e12f12d",
+        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "49b7cfcd2b9b6bc947124fe3d56eac7819c07c50e6072426df5a52fcc8621210",
         "packages/ui-components/src/components/Message/Message.component.tsx": "c7a594561fd75df7840f5d7b819dce410c54c51a71f8ec8501dfb925a64d01f9",
         "packages/ui-components/src/components/NotificationManager/NotificationManager.component.tsx": "501bc8ef00f6ea14483ba523c3825bd800bed6a4ac33b404f1660a57fd9248c1",
         "packages/ui-components/src/components/Status/Status.component.tsx": "c059455ddce76e658b21b940a71cbafe2271fd8dc0136d6c045fb291e565d73d",
@@ -40,11 +40,11 @@
         "packages/ui-components/src/components/Toast/Toast.component.tsx": "b6c34273713c8cbacc119205df2a6998d55bbf139a75d71450f90b204fda65f6",
         "packages/ui-components/src/components/Tooltip/ToolTip.types.ts": "0b62fbd688ca4202708fceeb73859306cd16af7bc529728bfe335f6a9b4a7c9a"
       },
-      "head": "e1328951181b6393fc00d91b250190182661ff66",
-      "outcome": "no-change",
-      "reason": "Description-only clarification in two story files; no planning artifact content changed.",
+      "head": "f08256f95d21ab4ef6b15e3af24945d3e8f63f5a",
+      "outcome": "updated",
+      "reason": "Cross-reference the composite-column exception at every strict-identity statement (INV-21 opening, ColumnDef.label, DT-3/DT-4 notes, FRAG:sorting/FRAG:filter, build parse note, story notes) so agents see the carve-out before enforcing absolute identity (issue #2172).",
       "evidence": [
-        "Same prose-only edits as above; no artifact files were modified."
+        "Changed: packages/ui-components/skills/datagrid/datagrid-build/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md, packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx, packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx at f08256f95d21ab4ef6b15e3af24945d3e8f63f5a"
       ]
     },
     "source:packages/ui-components/src/components/DataGridCell/DataGridCell.component.tsx": {
@@ -1380,48 +1380,48 @@
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": {
-      "fingerprint": "b4932f964634e841b231c073497b71d8ff0bdf6044b7802255a81a495a5aa461",
+      "fingerprint": "740fad144c7ecd049588b6e3c931800fe71b0878aedc057ab1fec2f16761e66f",
       "snapshot": {
-        "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "888e772c56a0513c6d95cae471ea3b4ef2be2e2a90ba57560d5d4a41a76b92b5",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "a49ebf118b38bedd20a27a5a90b59b93aaf9e4b288cee31560d52a9e5f084bfc"
+        "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "b3499b8087900a4712d008c52fbde22c50a9fa581bc6f992fb16225799e144cb",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "fbb35b72a4f48a0ee46b23f5d9c0e913363f70930ea01e9cd85d0add0bb4abe2"
       },
-      "head": "bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99",
+      "head": "f08256f95d21ab4ef6b15e3af24945d3e8f63f5a",
       "outcome": "updated",
-      "reason": "Extend INV-21 to cover composite columns: a column combining multiple labelled properties (e.g. \"Name / ID\") may be filtered/sorted per property, each control label matching the header spelling of that token (issue #2172).",
+      "reason": "Cross-reference the composite-column exception at every strict-identity statement (INV-21 opening, ColumnDef.label, DT-3/DT-4 notes, FRAG:sorting/FRAG:filter, build parse note, story notes) so agents see the carve-out before enforcing absolute identity (issue #2172).",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-build/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at f08256f95d21ab4ef6b15e3af24945d3e8f63f5a"
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": {
-      "fingerprint": "b3b713666934e8f23c6ddc098b334ac70c55b5bdfe0ab2fd02aa875f131a9b68",
+      "fingerprint": "9de2f17588e1dff775e5fef480d9dd4620d5e06311bc82aade0fe3372e3e0a09",
       "snapshot": {
         "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "efa49d8f440b870e2c87dcbb01a36cfbf33724aeb04940b249e59f0826666850",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "ab4f49dcb1bacbd9aa6e837a7fad54481d520db9f0842b4b54324e5cedb5ae61",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "a49ebf118b38bedd20a27a5a90b59b93aaf9e4b288cee31560d52a9e5f084bfc",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "31d7f3d7503265c77b83c3d1e129bca31fd22905f19e1f2aa69bb9be6d9e5c3f",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "fbb35b72a4f48a0ee46b23f5d9c0e913363f70930ea01e9cd85d0add0bb4abe2",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "3acc47f52b50558245508c6f3f2b1fea17637eafbfbd1af8a1f3b7d62f37b12d",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
         "packages/ui-components/src/components/DataGrid/DataGrid.stories.tsx": "c1c52e3c778327d889e0c8741d09d4613fd9942dd065ddae4059592d3e2b505a",
-        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "9888f4d4aa027b6b4eb7673ae6b82fbcd1adf01095484d592012b74470c6dbca",
-        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "cc0b0fffe110f955f8715ceab31758af3e1248f09440844dde9aa0203aadd472"
+        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "ba80106d0dc6fdbfc80aeaa56b8fd106fa10f97c9e544e8ea429ffb63e12f12d",
+        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "49b7cfcd2b9b6bc947124fe3d56eac7819c07c50e6072426df5a52fcc8621210"
       },
-      "head": "e1328951181b6393fc00d91b250190182661ff66",
-      "outcome": "no-change",
-      "reason": "Description-only clarification in two story files; no skill rule, example, or reference content changed.",
+      "head": "f08256f95d21ab4ef6b15e3af24945d3e8f63f5a",
+      "outcome": "updated",
+      "reason": "Cross-reference the composite-column exception at every strict-identity statement (INV-21 opening, ColumnDef.label, DT-3/DT-4 notes, FRAG:sorting/FRAG:filter, build parse note, story notes) so agents see the carve-out before enforcing absolute identity (issue #2172).",
       "evidence": [
-        "The edits split one ambiguous parenthetical list into two per-control lists in story doc strings. Skill rules and references are untouched."
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md, packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx, packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx at f08256f95d21ab4ef6b15e3af24945d3e8f63f5a"
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": {
-      "fingerprint": "51a6e414fe75e4fbe81f94f84e08f9af7904cb9543ffe09bb58eea24ad1e3991",
+      "fingerprint": "6c09ab68ae8740a1ba58ccb8c992128c36d846fd921569a7332c3f2c838da192",
       "snapshot": {
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "a49ebf118b38bedd20a27a5a90b59b93aaf9e4b288cee31560d52a9e5f084bfc",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "fbb35b72a4f48a0ee46b23f5d9c0e913363f70930ea01e9cd85d0add0bb4abe2",
         "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "2a29faacae406a6a250b29869555b620fac9062ac080581ef5f46ca50f1e606b"
       },
-      "head": "bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99",
+      "head": "f08256f95d21ab4ef6b15e3af24945d3e8f63f5a",
       "outcome": "updated",
-      "reason": "Extend INV-21 to cover composite columns: a column combining multiple labelled properties (e.g. \"Name / ID\") may be filtered/sorted per property, each control label matching the header spelling of that token (issue #2172).",
+      "reason": "Cross-reference the composite-column exception at every strict-identity statement (INV-21 opening, ColumnDef.label, DT-3/DT-4 notes, FRAG:sorting/FRAG:filter, build parse note, story notes) so agents see the carve-out before enforcing absolute identity (issue #2172).",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at f08256f95d21ab4ef6b15e3af24945d3e8f63f5a"
       ]
     },
     "source:packages/ui-components/skills/datagrid-build/SKILL.md": {
