@@ -3,7 +3,7 @@
   "baseline": "fac03386c50408123ab764ad6005e15412b58bd4",
   "items": {
     "planning:_artifacts": {
-      "fingerprint": "39b1f9f10c2328c35e8e591ad6184e6bd32d33913d02d66183727833547c6424",
+      "fingerprint": "41538700a743ac00151b80160b0de7979e7db5f58d8733f944771212499d8b4e",
       "snapshot": {
         "_artifacts/domain_map.yaml": "839c6519bee2af52c8e03b9f6ea9cf3fd8ee2b18a039f690ca84bee517477a0b",
         "_artifacts/skill_spec.md": "a605b2a6cd2b24a090ac20b390b49ee34ab2f5cc14b5f652d44e48e36d106f19",
@@ -12,7 +12,7 @@
         "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "888e772c56a0513c6d95cae471ea3b4ef2be2e2a90ba57560d5d4a41a76b92b5",
         "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "efa49d8f440b870e2c87dcbb01a36cfbf33724aeb04940b249e59f0826666850",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "ab4f49dcb1bacbd9aa6e837a7fad54481d520db9f0842b4b54324e5cedb5ae61",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "ff24602b672ed121b6cbf8367a97d735edbfb11e9f0602f03361b32ee89838f9",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "a49ebf118b38bedd20a27a5a90b59b93aaf9e4b288cee31560d52a9e5f084bfc",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "31d7f3d7503265c77b83c3d1e129bca31fd22905f19e1f2aa69bb9be6d9e5c3f",
         "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "2a29faacae406a6a250b29869555b620fac9062ac080581ef5f46ca50f1e606b",
         "packages/ui-components/skills/messages-and-notifications/messages-and-notifications-build/SKILL.md": "1330878c0c1831c322c5aa6a7eed4dfedd0319abd540e0a2a61efec8bdf27b34",
@@ -40,11 +40,11 @@
         "packages/ui-components/src/components/Toast/Toast.component.tsx": "b6c34273713c8cbacc119205df2a6998d55bbf139a75d71450f90b204fda65f6",
         "packages/ui-components/src/components/Tooltip/ToolTip.types.ts": "0b62fbd688ca4202708fceeb73859306cd16af7bc529728bfe335f6a9b4a7c9a"
       },
-      "head": "10c06dc27fa89f168e18d44b72d52725d58c3dcf",
+      "head": "bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99",
       "outcome": "updated",
-      "reason": "Align the WithFiltersSearchAndState filter Select with label=\"Filter by\", matching the other DataGrid header stories and the FRAG:filter fragment (issue #2172).",
+      "reason": "Extend INV-21 to cover composite columns: a column combining multiple labelled properties (e.g. \"Name / ID\") may be filtered/sorted per property, each control label matching the header spelling of that token (issue #2172).",
       "evidence": [
-        "Changed: packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx at 10c06dc27fa89f168e18d44b72d52725d58c3dcf"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99"
       ]
     },
     "source:packages/ui-components/src/components/DataGridCell/DataGridCell.component.tsx": {
@@ -1380,48 +1380,48 @@
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": {
-      "fingerprint": "1116524a8d8720d512d264be1a4be4731e55b290a4ff4849ed9eb437863fbd2e",
+      "fingerprint": "b4932f964634e841b231c073497b71d8ff0bdf6044b7802255a81a495a5aa461",
       "snapshot": {
         "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "888e772c56a0513c6d95cae471ea3b4ef2be2e2a90ba57560d5d4a41a76b92b5",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "ff24602b672ed121b6cbf8367a97d735edbfb11e9f0602f03361b32ee89838f9"
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "a49ebf118b38bedd20a27a5a90b59b93aaf9e4b288cee31560d52a9e5f084bfc"
       },
-      "head": "98cf15d98281ae1e27fdab0b13998deca2eb457c",
+      "head": "bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99",
       "outcome": "updated",
-      "reason": "Add INV-21 (column/filter/sort/tab label spelling alignment) to the DataGridSpec and wire it through build parse guidance, validate invariant range, fragment-library annotations, and demonstrating notes in the DataGrid Pattern and Header stories (issue #2172).",
+      "reason": "Extend INV-21 to cover composite columns: a column combining multiple labelled properties (e.g. \"Name / ID\") may be filtered/sorted per property, each control label matching the header spelling of that token (issue #2172).",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-build/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at 98cf15d98281ae1e27fdab0b13998deca2eb457c"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99"
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": {
-      "fingerprint": "9e7fbf16a324f1237b69ebf45f89084a43c0da00e7db55357961c8545c0575d2",
+      "fingerprint": "2a9d11e29622621b393812a74b3b08e50067212aa8b0b9a17ed9d6d790c00ecb",
       "snapshot": {
         "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "efa49d8f440b870e2c87dcbb01a36cfbf33724aeb04940b249e59f0826666850",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "ab4f49dcb1bacbd9aa6e837a7fad54481d520db9f0842b4b54324e5cedb5ae61",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "ff24602b672ed121b6cbf8367a97d735edbfb11e9f0602f03361b32ee89838f9",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "a49ebf118b38bedd20a27a5a90b59b93aaf9e4b288cee31560d52a9e5f084bfc",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "31d7f3d7503265c77b83c3d1e129bca31fd22905f19e1f2aa69bb9be6d9e5c3f",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
         "packages/ui-components/src/components/DataGrid/DataGrid.stories.tsx": "c1c52e3c778327d889e0c8741d09d4613fd9942dd065ddae4059592d3e2b505a",
         "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "437a7c9f3c2e903d9e4683644a4292419812d4c061ae5ccb107750bcd594fdf8",
         "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "f469391b99d6bf346a0b0c634b537d03c07502b122a678671ed1f1f4530e4582"
       },
-      "head": "10c06dc27fa89f168e18d44b72d52725d58c3dcf",
+      "head": "bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99",
       "outcome": "updated",
-      "reason": "Align the WithFiltersSearchAndState filter Select with label=\"Filter by\", matching the other DataGrid header stories and the FRAG:filter fragment (issue #2172).",
+      "reason": "Extend INV-21 to cover composite columns: a column combining multiple labelled properties (e.g. \"Name / ID\") may be filtered/sorted per property, each control label matching the header spelling of that token (issue #2172).",
       "evidence": [
-        "Changed: packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx at 10c06dc27fa89f168e18d44b72d52725d58c3dcf"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99"
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": {
-      "fingerprint": "a9e37ea369ba8f576303869678a6fdad1e62852cbb38f6be923aa306112992bb",
+      "fingerprint": "51a6e414fe75e4fbe81f94f84e08f9af7904cb9543ffe09bb58eea24ad1e3991",
       "snapshot": {
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "ff24602b672ed121b6cbf8367a97d735edbfb11e9f0602f03361b32ee89838f9",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "a49ebf118b38bedd20a27a5a90b59b93aaf9e4b288cee31560d52a9e5f084bfc",
         "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "2a29faacae406a6a250b29869555b620fac9062ac080581ef5f46ca50f1e606b"
       },
-      "head": "98cf15d98281ae1e27fdab0b13998deca2eb457c",
+      "head": "bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99",
       "outcome": "updated",
-      "reason": "Add INV-21 (column/filter/sort/tab label spelling alignment) to the DataGridSpec and wire it through build parse guidance, validate invariant range, fragment-library annotations, and demonstrating notes in the DataGrid Pattern and Header stories (issue #2172).",
+      "reason": "Extend INV-21 to cover composite columns: a column combining multiple labelled properties (e.g. \"Name / ID\") may be filtered/sorted per property, each control label matching the header spelling of that token (issue #2172).",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md at 98cf15d98281ae1e27fdab0b13998deca2eb457c"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99"
       ]
     },
     "source:packages/ui-components/skills/datagrid-build/SKILL.md": {
