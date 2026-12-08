@@ -129,7 +129,7 @@ export const WithFiltersSearchAndState: Story = {
           {/* Zone 2: Filters + Search */}
           <Stack distribution="between" alignment="center">
             <InputGroup>
-              <Select width="auto" className="jn:min-w-44">
+              <Select width="auto" label="Filter by" className="jn:min-w-44">
                 <SelectOption value="region" label="Region" />
                 <SelectOption value="status" label="Status" />
                 <SelectOption value="az" label="Availability Zone" />
