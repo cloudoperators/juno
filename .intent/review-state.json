@@ -3,7 +3,7 @@
   "baseline": "fac03386c50408123ab764ad6005e15412b58bd4",
   "items": {
     "planning:_artifacts": {
-      "fingerprint": "41538700a743ac00151b80160b0de7979e7db5f58d8733f944771212499d8b4e",
+      "fingerprint": "1c52ed985a4ce33bd384fe59303626f9ac2582108669717f1c8250c218fbc0cd",
       "snapshot": {
         "_artifacts/domain_map.yaml": "839c6519bee2af52c8e03b9f6ea9cf3fd8ee2b18a039f690ca84bee517477a0b",
         "_artifacts/skill_spec.md": "a605b2a6cd2b24a090ac20b390b49ee34ab2f5cc14b5f652d44e48e36d106f19",
@@ -31,8 +31,8 @@
         "packages/ui-components/src/components/Box/Box.component.tsx": "d3f1285de707d847a1bb3a221b2b5259ba9d534e2d43513bff160c32d177326c",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
         "packages/ui-components/src/components/DataGrid/DataGrid.stories.tsx": "c1c52e3c778327d889e0c8741d09d4613fd9942dd065ddae4059592d3e2b505a",
-        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "437a7c9f3c2e903d9e4683644a4292419812d4c061ae5ccb107750bcd594fdf8",
-        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "f469391b99d6bf346a0b0c634b537d03c07502b122a678671ed1f1f4530e4582",
+        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "9888f4d4aa027b6b4eb7673ae6b82fbcd1adf01095484d592012b74470c6dbca",
+        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "cc0b0fffe110f955f8715ceab31758af3e1248f09440844dde9aa0203aadd472",
         "packages/ui-components/src/components/Message/Message.component.tsx": "c7a594561fd75df7840f5d7b819dce410c54c51a71f8ec8501dfb925a64d01f9",
         "packages/ui-components/src/components/NotificationManager/NotificationManager.component.tsx": "501bc8ef00f6ea14483ba523c3825bd800bed6a4ac33b404f1660a57fd9248c1",
         "packages/ui-components/src/components/Status/Status.component.tsx": "c059455ddce76e658b21b940a71cbafe2271fd8dc0136d6c045fb291e565d73d",
@@ -40,11 +40,11 @@
         "packages/ui-components/src/components/Toast/Toast.component.tsx": "b6c34273713c8cbacc119205df2a6998d55bbf139a75d71450f90b204fda65f6",
         "packages/ui-components/src/components/Tooltip/ToolTip.types.ts": "0b62fbd688ca4202708fceeb73859306cd16af7bc529728bfe335f6a9b4a7c9a"
       },
-      "head": "bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99",
-      "outcome": "updated",
-      "reason": "Extend INV-21 to cover composite columns: a column combining multiple labelled properties (e.g. \"Name / ID\") may be filtered/sorted per property, each control label matching the header spelling of that token (issue #2172).",
+      "head": "e1328951181b6393fc00d91b250190182661ff66",
+      "outcome": "no-change",
+      "reason": "Description-only clarification in two story files; no planning artifact content changed.",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99"
+        "Same prose-only edits as above; no artifact files were modified."
       ]
     },
     "source:packages/ui-components/src/components/DataGridCell/DataGridCell.component.tsx": {
@@ -1393,7 +1393,7 @@
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": {
-      "fingerprint": "2a9d11e29622621b393812a74b3b08e50067212aa8b0b9a17ed9d6d790c00ecb",
+      "fingerprint": "b3b713666934e8f23c6ddc098b334ac70c55b5bdfe0ab2fd02aa875f131a9b68",
       "snapshot": {
         "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "efa49d8f440b870e2c87dcbb01a36cfbf33724aeb04940b249e59f0826666850",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "ab4f49dcb1bacbd9aa6e837a7fad54481d520db9f0842b4b54324e5cedb5ae61",
@@ -1401,14 +1401,14 @@
         "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "31d7f3d7503265c77b83c3d1e129bca31fd22905f19e1f2aa69bb9be6d9e5c3f",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
         "packages/ui-components/src/components/DataGrid/DataGrid.stories.tsx": "c1c52e3c778327d889e0c8741d09d4613fd9942dd065ddae4059592d3e2b505a",
-        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "437a7c9f3c2e903d9e4683644a4292419812d4c061ae5ccb107750bcd594fdf8",
-        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "f469391b99d6bf346a0b0c634b537d03c07502b122a678671ed1f1f4530e4582"
+        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "9888f4d4aa027b6b4eb7673ae6b82fbcd1adf01095484d592012b74470c6dbca",
+        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "cc0b0fffe110f955f8715ceab31758af3e1248f09440844dde9aa0203aadd472"
       },
-      "head": "bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99",
-      "outcome": "updated",
-      "reason": "Extend INV-21 to cover composite columns: a column combining multiple labelled properties (e.g. \"Name / ID\") may be filtered/sorted per property, each control label matching the header spelling of that token (issue #2172).",
+      "head": "e1328951181b6393fc00d91b250190182661ff66",
+      "outcome": "no-change",
+      "reason": "Description-only clarification in two story files; no skill rule, example, or reference content changed.",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at bd5fdd2aee905a1fc685fb4d81b7d20b53eecb99"
+        "The edits split one ambiguous parenthetical list into two per-control lists in story doc strings. Skill rules and references are untouched."
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": {
