@@ -362,11 +362,9 @@ Example value:
 
 ### Alert Jump-Off Links (**optional**)
 
-Defines a list of dynamic links displayed alongside the existing hardcoded links (Prometheus, Playbook, Perses, etc.) in both the alert list rows and the alert detail panel. Each link has a `label` (display text) and a `url` that supports placeholders referencing alert data.
+Defines a list of dynamic links that appear alongside each alert in both the alert list and the alert detail panel. Each entry has a `label` (the link text) and a `url` (the link target). URLs support `{labels.xxx}` and `{annotations.xxx}` placeholders that are resolved against the individual alert's data at render time. If any placeholder in a URL cannot be resolved for a given alert, that link is silently omitted for that alert.
 
-**Placeholder syntax:** Use `{labels.<key>}` or `{annotations.<key>}` to insert values from the alert at render time. A link is only displayed when all of its placeholders resolve to a non-empty value.
-
-To set the jump-off links:
+To set the alert jump-off links:
 
 - Configured via app prop `alertJumpOffLinks`
 
@@ -375,21 +373,52 @@ Example value:
 ```json
 [
   {
-    "label": "My Dashboard",
-    "url": "https://dashboard.{labels.region}.example.com/d/{labels.service}"
+    "label": "My Tool",
+    "url": "https://mytool.{labels.region}.example.com/alerts/{labels.alertname}"
   },
   {
-    "label": "Logs",
-    "url": "https://logs.example.com/search?q={annotations.summary}"
-  },
-  {
-    "label": "Static Link",
-    "url": "https://wiki.example.com/runbooks"
+    "label": "Tracker",
+    "url": "https://tracker.example.com/search?q={annotations.summary}"
   }
 ]
 ```
 
-In the first entry, the link only appears on alerts that have both a `region` and a `service` label. The second requires a `summary` annotation. The third has no placeholders and is always shown.
+In the example above, the first link only appears for alerts that have both a `region` and an `alertname` label. The second link only appears for alerts that have a `summary` annotation.
+
+Given an alert with the following data:
+
+```json
+{
+  "fingerprint": "50ba17b3ba9f2947",
+  "startsAt": "2026-12-08T11:10:50.379Z",
+  "endsAt": "2026-12-08T11:16:20.379Z",
+  "updatedAt": "2026-12-08T11:12:20.389Z",
+  "generatorURL": "https://prometheus.example.com/graph?...",
+  "receivers": [{ "name": "slack-notifications" }, { "name": "pagerduty" }],
+  "status": {
+    "state": "active",
+    "inhibitedBy": [],
+    "silencedBy": [],
+    "mutedBy": []
+  },
+  "labels": {
+    "alertname": "PodOOMKilled",
+    "cluster": "eu-de-1",
+    "cluster_type": "metal",
+    "region": "eu-de-1",
+    "severity": "critical",
+    "service": "compute"
+  },
+  "annotations": {
+    "summary": "pod-oom-killed",
+    "description": "A pod in the compute namespace ran out of memory and was killed by the kernel."
+  }
+}
+```
+
+- `My Tool` resolves to `https://mytool.eu-de-1.example.com/alerts/PodOOMKilled` and is shown.
+- `Tracker` resolves to `https://tracker.example.com/search?q=pod-oom-killed` and is shown.
+- An alert missing any of the referenced labels or annotations will not show that link.
 
 ## Contributing
 
