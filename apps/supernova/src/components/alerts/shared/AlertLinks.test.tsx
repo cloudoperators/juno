@@ -204,6 +204,38 @@ describe("AlertLinks", () => {
       expect(link).toHaveAttribute("href", "https://static.example.com")
     })
 
+    it("does not render a link with a javascript: scheme (XSS guard)", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([{ label: "Evil", url: "javascript:alert(document.cookie)" }])
+      const alert = { labels: {} }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("Evil")).not.toBeInTheDocument()
+    })
+
+    it("does not render a link with a data: scheme (XSS guard)", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Evil", url: "data:text/html,<script>alert(1)</script>" },
+      ])
+      const alert = { labels: {} }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("Evil")).not.toBeInTheDocument()
+    })
+
+    it("does not render a link whose resolved URL is not a valid absolute http(s) URL", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([{ label: "Relative", url: "/alerts/{labels.region}" }])
+      const alert = { labels: { region: "eu-de-1" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("Relative")).not.toBeInTheDocument()
+    })
+
+    it("keeps a present-but-falsy value such as an empty string instead of dropping the link", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Empty", url: "https://example.com/search?q={labels.q}" },
+      ])
+      const alert = { labels: { q: "" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.getByText("Empty")).toHaveAttribute("href", "https://example.com/search?q=")
+    })
+
     it("renders no dynamic links when alertJumpOffLinks is empty", () => {
       mockUseGlobalsAlertJumpOffLinks.mockReturnValue([])
       const alert = { labels: { region: "eu-de-1" } }

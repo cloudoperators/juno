@@ -44,7 +44,11 @@ const createGlobalsSlice: (options?: Record<string, any>) => StateCreator<AppSta
       activeSelectedTab: "alerts",
       isUrlRead: false,
       username: options?.username,
-      alertJumpOffLinks: Array.isArray(options?.alertJumpOffLinks) ? options.alertJumpOffLinks : [],
+      alertJumpOffLinks: Array.isArray(options?.alertJumpOffLinks)
+        ? options.alertJumpOffLinks.filter(
+            (item: any) => typeof item?.label === "string" && typeof item?.url === "string"
+          )
+        : [],
 
       actions: {
         setIsUrlRead: () =>
