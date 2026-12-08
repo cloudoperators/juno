@@ -58,7 +58,7 @@ interface DataGridSpec {
 
 interface ColumnDef {
   field: string // key on the data item
-  label: string // column header text; sort/filter controls that target this column reuse this exact string (INV-21)
+  label: string // column header text; sort/filter controls that target this column reuse this exact string — except a composite header (e.g. "Name / ID"), where each control uses its property token (INV-21)
   type: "text" | "status" | "id" | "boolean" | "date" | "number"
   primary?: boolean // true = primary identifier (name, title, etc.)
   bold?: boolean // render cell value in bold — must be explicitly specified; never inferred from primary or any other field
@@ -182,7 +182,7 @@ Outputs: `leftGroup[]`, `rightGroup[]`, `stackDistribution`
 
 3. IF spec.features.sorting:
      rightGroup.push(FRAG:sorting)
-     // each sort SelectOption label is the targeted column's label, verbatim (INV-21)
+     // each sort SelectOption label is the targeted column's label, verbatim — or the property token for a composite header (INV-21)
 
 4. IF spec.features.overflowActions non-empty:
      rightGroup.push(FRAG:overflow-menu)
@@ -207,8 +207,9 @@ Outputs: `topRowItems[]`, `topRowDistribution`, `showPillsRow` (bool)
 
 2. IF spec.features.filtering:
      topRowItems.push(FRAG:filter)
-     // "Filter by" option labels reuse the targeted column's label; option
-     // values reuse the displayed cell value, post-labelMap (INV-21)
+     // "Filter by" option labels reuse the targeted column's label (the property
+     // token for a composite header); option values reuse the displayed cell
+     // value, post-labelMap (INV-21)
 
 3. IF spec.features.search:
      topRowItems.push(FRAG:search)
@@ -453,4 +454,4 @@ the ID on failure.
 - **INV-18** Every predefined filter tab (`spec.features.filterTabs`) must be reproducible by hand through the Zone 2 filter controls. A `filterTabs` feature therefore requires `filtering` (`DT-4`) to be enabled with field(s)/option(s) that can express each tab. A predefined filter tab that cannot be reconstructed from the available filters is invalid — do not emit it; flag the requirement instead. Predefined filter tabs are a shortcut for frequent subsets, never a filter that is otherwise unreachable.
 - **INV-19** An active predefined filter tab is never mirrored as a filter `Pill`. Selecting a tab narrows the data (communicated by the active-tab highlight and the `FRAG:item-count` "X of Y") but must not populate the Zone 2 filter controls or add a pill to `FRAG:filter-pills`. Predefined filter tabs (Zone 1) and filter pills (Zone 2) are distinct layers: pills record only filters the user set manually, and a tab is never auto-activated by manually reconstructing its filter set.
 - **INV-20** Predefined filter tabs render if and only if `spec.features.filterTabs` is present with a non-empty `tabs` array (`tabs.length > 0`). The rendered tabs are exactly `spec.features.filterTabs.tabs` — never inferred, defaulted, or invented from column values, BRD prose, or naming intuition. `filterTabs` null/absent, or an empty `tabs` array, means no predefined filter tabs are rendered at all.
-- **INV-21** Spelling is aligned between a column and every control that names it. A control that targets a column must spell its label exactly as that column's `DataGridHeadCell` text (`ColumnDef.label`) — same wording, casing, and word order, no abbreviation, re-casing, pluralization, or rewording. This binds: the sort `SelectOption` label (`FRAG:sorting`) and the "Filter by" `SelectOption` label (`FRAG:filter`) to the header of the column they sort/filter; and the filter `Pill`'s `pillKey` (`FRAG:filter-pills`) to that same filter-field label. Values are aligned the same way: a filter `ComboBoxOption` label, the matching `Pill`'s `pillValue`, and any predefined filter tab label (`FRAG:filter-tabs`) that selects on a column's values must read exactly as that value is displayed in the column's cells (after `labelMap`, per `DT-8`). **Composite columns:** when one column combines several labelled properties under a composite header (e.g. a `Name / ID` column that shows both), a control may validly target a single one of those properties; its label is then that property's token spelled exactly as it appears within the composite header (`Name`, `ID`) — aligned to the header's spelling of that token, not required to repeat the whole concatenated string. Example: a column headed "Availability Zone" is sorted and filtered under "Availability Zone" — never "AZ", "Availability zone", or "Zones"; a `Name / ID` column may be filtered by "Name" and by "ID" separately, each matching the header's spelling of that token; a status shown as "Running" in cells is filtered and tab-labelled "Running", never "running" or "Up". The only exempt label is the search placeholder, which names the dataset (`"Search {namePlural}…"`), not a column.
+- **INV-21** Spelling is aligned between a column and every control that names it. A control that targets a column must spell its label exactly as that column's `DataGridHeadCell` text (`ColumnDef.label`) — same wording, casing, and word order, no abbreviation, re-casing, pluralization, or rewording (composite headers are the one exception — see **Composite columns** below before enforcing strict identity). This binds: the sort `SelectOption` label (`FRAG:sorting`) and the "Filter by" `SelectOption` label (`FRAG:filter`) to the header of the column they sort/filter; and the filter `Pill`'s `pillKey` (`FRAG:filter-pills`) to that same filter-field label. Values are aligned the same way: a filter `ComboBoxOption` label, the matching `Pill`'s `pillValue`, and any predefined filter tab label (`FRAG:filter-tabs`) that selects on a column's values must read exactly as that value is displayed in the column's cells (after `labelMap`, per `DT-8`). **Composite columns:** when one column combines several labelled properties under a composite header (e.g. a `Name / ID` column that shows both), a control may validly target a single one of those properties; its label is then that property's token spelled exactly as it appears within the composite header (`Name`, `ID`) — aligned to the header's spelling of that token, not required to repeat the whole concatenated string. Example: a column headed "Availability Zone" is sorted and filtered under "Availability Zone" — never "AZ", "Availability zone", or "Zones"; a `Name / ID` column may be filtered by "Name" and by "ID" separately, each matching the header's spelling of that token; a status shown as "Running" in cells is filtered and tab-labelled "Running", never "running" or "Up". The only exempt label is the search placeholder, which names the dataset (`"Search {namePlural}…"`), not a column.

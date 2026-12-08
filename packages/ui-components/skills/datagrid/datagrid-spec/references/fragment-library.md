@@ -67,7 +67,7 @@ status shown as "Running" (`INV-21`).
 ```tsx no-check
 <Stack gap="0.5">
   <Select width="auto" label="Sort by" className="jn:min-w-40">
-    {/* one SelectOption per sortable field; label = that column's header label, verbatim (INV-21) */}
+    {/* one SelectOption per sortable field; label = that column's header label, verbatim — or the property token for a composite header (INV-21) */}
     <SelectOption value="{field}" label="{label}" />
   </Select>
   <SortButton order={sortOrder} onChange={setSortOrder} />
@@ -99,7 +99,7 @@ status shown as "Running" (`INV-21`).
 ```tsx no-check
 <InputGroup>
   <Select width="auto" label="Filter by" className="jn:min-w-44">
-    {/* one SelectOption per filter field; label = that column's header label, verbatim (INV-21) */}
+    {/* one SelectOption per filter field; label = that column's header label, verbatim — or the property token for a composite header (INV-21) */}
     <SelectOption value="{field}" label="{label}" />
   </Select>
   <ComboBox>

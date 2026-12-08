@@ -34,9 +34,12 @@ guess a spec field, and never emit partial scaffolding "to see how it looks".
 When a sort or filter field targets a column, copy that column's `label` verbatim
 into the control — do not re-case, abbreviate, or reword it — and spell filter
 values and predefined tab labels exactly as the column's cells display them
-(`INV-21`). If the BRD names a filter or sort control differently from its column
-(e.g. column "Availability Zone" but filter "AZ"), align it to the column label
-rather than carrying the divergence through.
+(`INV-21`). The one exception is a composite header (e.g. a `Name / ID` column
+that shows both): a control targeting a single property uses that property's token
+spelled as it appears in the header (`Name`, `ID`), not the whole string. If the
+BRD names a filter or sort control differently from its column (e.g. column
+"Availability Zone" but filter "AZ"), align it to the column label rather than
+carrying the divergence through.
 
 If the input asks for predefined filter tabs (`filterTabs`), confirm each tab is
 reproducible through the Zone 2 filters and that `filtering` is enabled to express
