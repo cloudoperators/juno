@@ -360,6 +360,37 @@ Example value:
 "/greenhouse/supernova"
 ```
 
+### Alert Jump-Off Links (**optional**)
+
+Defines a list of dynamic links displayed alongside the existing hardcoded links (Prometheus, Playbook, Perses, etc.) in both the alert list rows and the alert detail panel. Each link has a `label` (display text) and a `url` that supports placeholders referencing alert data.
+
+**Placeholder syntax:** Use `{labels.<key>}` or `{annotations.<key>}` to insert values from the alert at render time. A link is only displayed when all of its placeholders resolve to a non-empty value.
+
+To set the jump-off links:
+
+- Configured via app prop `alertJumpOffLinks`
+
+Example value:
+
+```json
+[
+  {
+    "label": "My Dashboard",
+    "url": "https://dashboard.{labels.region}.example.com/d/{labels.service}"
+  },
+  {
+    "label": "Logs",
+    "url": "https://logs.example.com/search?q={annotations.summary}"
+  },
+  {
+    "label": "Static Link",
+    "url": "https://wiki.example.com/runbooks"
+  }
+]
+```
+
+In the first entry, the link only appears on alerts that have both a `region` and a `service` label. The second requires a `summary` annotation. The third has no placeholders and is always shown.
+
 ## Contributing
 
 We welcome contributions from the community. Please follow our [contribution guidelines](https://github.com/cloudoperators/juno/blob/main/CONTRIBUTING.md) to contribute to this project.
