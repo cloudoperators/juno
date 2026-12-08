@@ -186,15 +186,19 @@ export function filterSearchParamsByPrefix(
  */
 export const resolveJumpOffLinkUrl = (urlTemplate: string, alert: Record<string, any>): string | null => {
   const placeholderPattern = /\{(labels|annotations)\.([^}]+)\}/g
-  let resolved = urlTemplate
-  let match: RegExpExecArray | null
+  let hasUnresolved = false
 
-  while ((match = placeholderPattern.exec(urlTemplate)) !== null) {
-    const [placeholder, source, key] = match
+  // The replacer-function form is used (not a string replacement) so that `$`-sequences in
+  // the substituted value are not interpreted as special replacement patterns. The returned
+  // value is encoded so spaces, `&`, `=`, `#`, etc. cannot break or inject into the URL.
+  const resolved = urlTemplate.replace(placeholderPattern, (_match, source, key) => {
     const value = alert?.[source]?.[key]
-    if (!value) return null
-    resolved = resolved.replace(placeholder, value)
-  }
+    if (!value) {
+      hasUnresolved = true
+      return ""
+    }
+    return encodeURIComponent(value)
+  })
 
-  return resolved
+  return hasUnresolved ? null : resolved
 }

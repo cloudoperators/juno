@@ -126,14 +126,46 @@ describe("AlertLinks", () => {
       expect(link).toHaveAttribute("rel", "noopener noreferrer")
     })
 
-    it("renders a jump-off link with annotation placeholder resolved", () => {
+    it("renders a jump-off link with annotation placeholder resolved and URL-encoded", () => {
       mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
         { label: "Alert Ref", url: "https://tracker.example.com/search?q={annotations.summary}" },
       ])
       const alert = { labels: {}, annotations: { summary: "disk full" } }
       render(<AlertLinks alert={alert} />)
       const link = screen.getByText("Alert Ref")
-      expect(link).toHaveAttribute("href", "https://tracker.example.com/search?q=disk full")
+      expect(link).toHaveAttribute("href", "https://tracker.example.com/search?q=disk%20full")
+    })
+
+    it("URL-encodes values containing reserved characters so they cannot break the URL", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Tracker", url: "https://tracker.example.com/search?q={labels.service}" },
+      ])
+      const alert = { labels: { service: "a&b=c#d" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.getByText("Tracker")).toHaveAttribute(
+        "href",
+        "https://tracker.example.com/search?q=a%26b%3Dc%23d"
+      )
+    })
+
+    it("treats $-sequences in the value as literal text, not replacement patterns", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Cost", url: "https://tracker.example.com/search?q={labels.cost}" },
+      ])
+      const alert = { labels: { cost: "$200" } }
+      render(<AlertLinks alert={alert} />)
+      // The value is encoded faithfully ($ -> %24); it must not be mangled by $-substitution
+      // (a naive string replace would interpret sequences like $& / $` / $' in the value).
+      expect(screen.getByText("Cost")).toHaveAttribute("href", "https://tracker.example.com/search?q=%24200")
+    })
+
+    it("substitutes every occurrence when a placeholder is repeated", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Dup", url: "https://{labels.region}.example.com/r/{labels.region}" },
+      ])
+      const alert = { labels: { region: "eu-de-1" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.getByText("Dup")).toHaveAttribute("href", "https://eu-de-1.example.com/r/eu-de-1")
     })
 
     it("does not render a jump-off link when a label placeholder has no value", () => {
@@ -180,6 +212,12 @@ describe("AlertLinks", () => {
       const alert = { labels: { region: "eu-de-1" } }
       render(<AlertLinks alert={alert} />)
       expect(screen.queryByText("My Tool")).not.toBeInTheDocument()
+    })
+
+    it("does not throw when the store selector returns undefined", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue(undefined as unknown as JumpOffLink[])
+      const alert = { labels: { region: "eu-de-1" } }
+      expect(() => render(<AlertLinks alert={alert} />)).not.toThrow()
     })
   })
 })

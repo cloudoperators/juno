@@ -141,12 +141,12 @@ const AlertLinks = ({ alert, className }: any) => {
           Email Owner
         </a>
       )}
-      {alertJumpOffLinks.map((link: JumpOffLink) => {
+      {(alertJumpOffLinks ?? []).map((link: JumpOffLink, index: number) => {
         const resolvedUrl = resolveJumpOffLinkUrl(link.url, alert)
         if (!resolvedUrl) return null
         return (
           <a
-            key={link.label}
+            key={`${index}-${link.label}`}
             className="underline"
             href={resolvedUrl}
             target="_blank"
