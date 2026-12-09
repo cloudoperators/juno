@@ -19,7 +19,7 @@ Decision Trees, not by judgement.
 ## Source of truth — do not restate
 
 All structural rules live in the **datagrid-spec** skill (`requires: [datagrid-spec]`):
-Input Schema, Decision Trees `DT-1`…`DT-9`, Invariants `INV-1`…`INV-20`, the
+Input Schema, Decision Trees `DT-1`…`DT-9`, Invariants `INV-1`…`INV-21`, the
 Fragment Library, and the Component Props Reference. Read
 `../datagrid-spec/references/datagrid-spec.md` before emitting anything. This skill adds
 only the build-specific procedure. If you are tempted to write a structural rule
@@ -30,6 +30,16 @@ here, it belongs in `datagrid-spec.md` instead.
 Map the BRD / feature list / natural language onto the Input Schema. Resolve every
 ambiguity with a **single consolidated question** before emitting anything — never
 guess a spec field, and never emit partial scaffolding "to see how it looks".
+
+When a sort or filter field targets a column, copy that column's `label` verbatim
+into the control — do not re-case, abbreviate, or reword it — and spell filter
+values and predefined tab labels exactly as the column's cells display them
+(`INV-21`). The one exception is a composite header (e.g. a `Name / ID` column
+that shows both): a control targeting a single property uses that property's token
+spelled as it appears in the header (`Name`, `ID`), not the whole string. If the
+BRD names a filter or sort control differently from its column (e.g. column
+"Availability Zone" but filter "AZ"), align it to the column label rather than
+carrying the divergence through.
 
 If the input asks for predefined filter tabs (`filterTabs`), confirm each tab is
 reproducible through the Zone 2 filters and that `filtering` is enabled to express
@@ -103,6 +113,6 @@ After the code block, append a **Setup Notes** section:
 
 ## Self-check before returning
 
-The output must satisfy every Invariant (`INV-1`…`INV-20`). If a requirement
+The output must satisfy every Invariant (`INV-1`…`INV-21`). If a requirement
 cannot be met with the documented components (`INV-17`), say so explicitly and
 leave that part to the consuming component.
