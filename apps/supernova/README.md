@@ -360,6 +360,66 @@ Example value:
 "/greenhouse/supernova"
 ```
 
+### Alert Jump-Off Links (**optional**)
+
+Defines a list of dynamic links that appear alongside each alert in both the alert list and the alert detail panel. Each entry has a `label` (the link text) and a `url` (the link target). URLs support `{labels.xxx}` and `{annotations.xxx}` placeholders that are resolved against the individual alert's data at render time. If any placeholder in a URL cannot be resolved for a given alert, that link is silently omitted for that alert.
+
+To set the alert jump-off links:
+
+- Configured via app prop `alertJumpOffLinks`
+
+Example value:
+
+```json
+[
+  {
+    "label": "My Tool",
+    "url": "https://mytool.{labels.region}.example.com/alerts/{labels.alertname}"
+  },
+  {
+    "label": "Tracker",
+    "url": "https://tracker.example.com/search?q={annotations.summary}"
+  }
+]
+```
+
+In the example above, the first link only appears for alerts that have both a `region` and an `alertname` label. The second link only appears for alerts that have a `summary` annotation.
+
+Given an alert with the following data:
+
+```json
+{
+  "fingerprint": "50ba17b3ba9f2947",
+  "startsAt": "2026-12-08T11:10:50.379Z",
+  "endsAt": "2026-12-08T11:16:20.379Z",
+  "updatedAt": "2026-12-08T11:12:20.389Z",
+  "generatorURL": "https://prometheus.example.com/graph?...",
+  "receivers": [{ "name": "slack-notifications" }, { "name": "pagerduty" }],
+  "status": {
+    "state": "active",
+    "inhibitedBy": [],
+    "silencedBy": [],
+    "mutedBy": []
+  },
+  "labels": {
+    "alertname": "PodOOMKilled",
+    "cluster": "eu-de-1",
+    "cluster_type": "metal",
+    "region": "eu-de-1",
+    "severity": "critical",
+    "service": "compute"
+  },
+  "annotations": {
+    "summary": "pod-oom-killed",
+    "description": "A pod in the compute namespace ran out of memory and was killed by the kernel."
+  }
+}
+```
+
+- `My Tool` resolves to `https://mytool.eu-de-1.example.com/alerts/PodOOMKilled` and is shown.
+- `Tracker` resolves to `https://tracker.example.com/search?q=pod-oom-killed` and is shown.
+- An alert missing any of the referenced labels or annotations will not show that link.
+
 ## Contributing
 
 We welcome contributions from the community. Please follow our [contribution guidelines](https://github.com/cloudoperators/juno/blob/main/CONTRIBUTING.md) to contribute to this project.

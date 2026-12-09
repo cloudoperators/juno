@@ -17,6 +17,11 @@ import { StoreProvider } from "./components/StoreProvider"
 import { routeTree } from "./routeTree.gen"
 import { convertAppStateToUrlState, extractSearchStringFromHashFragment, readLegacyUrlState } from "./lib/urlStateUtils"
 
+export interface JumpOffLink {
+  label: string
+  url: string
+}
+
 export interface AppProps extends PluginProps {
   endpoint: string
   filterLabels: string[]
@@ -27,6 +32,7 @@ export interface AppProps extends PluginProps {
   username: string
   enableHashedRouting?: boolean
   basePath?: string
+  alertJumpOffLinks?: JumpOffLink[]
 }
 
 const AppShellTheme = z.enum(["theme-dark", "theme-light"])

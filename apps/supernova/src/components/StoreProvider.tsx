@@ -56,6 +56,7 @@ export const useGlobalsApiEndpoint = () => useAppStore((state: any) => state.glo
 export const useGlobalsActiveSelectedTab = () => useAppStore((state: any) => state.globals.activeSelectedTab)
 export const useGlobalsActions = () => useAppStore((state: any) => state.globals.actions)
 export const useGlobalsUsername = () => useAppStore((state: any) => state.globals.username)
+export const useGlobalsAlertJumpOffLinks = () => useAppStore((state: any) => state.globals.alertJumpOffLinks)
 
 // UserActivity exports
 export const useUserIsActive = () => useAppStore((state: any) => state.userActivity.isActive)
