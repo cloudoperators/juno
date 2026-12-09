@@ -19,7 +19,7 @@ export const ClustersDataGrid = () => {
   return (
     <DataGrid minContentColumns={[0, 8]} columns={COLUMN_SPAN}>
       <DataGridRow>
-        <DataGridHeadCell></DataGridHeadCell>
+        <DataGridHeadCell>Status</DataGridHeadCell>
         <DataGridHeadCell>Name</DataGridHeadCell>
         <DataGridHeadCell>Region</DataGridHeadCell>
         <DataGridHeadCell>Cluster Type</DataGridHeadCell>

@@ -32,12 +32,26 @@ const NodeStatus: React.FC<{ nodes: NodesStatus }> = ({ nodes }) => {
   const { ready, total } = nodes
   const notReady = total - ready
 
-  // If not ready nodes exist, make the text red
-  const notReadyColor = notReady > 0 ? "text-theme-danger" : ""
+  // Only mention a count when it is greater than zero; colour "not ready" red.
+  const renderDetail = () => {
+    const readyNode = ready > 0 ? <>{ready} ready</> : null
+    const notReadyNode = notReady > 0 ? <span className="text-theme-danger">{notReady} not ready</span> : null
+
+    if (readyNode && notReadyNode)
+      return (
+        <>
+          {" ("}
+          {readyNode}, {notReadyNode})
+        </>
+      )
+    if (readyNode) return <> ({readyNode})</>
+    if (notReadyNode) return <> ({notReadyNode})</>
+    return null
+  }
 
   return (
     <div className="inline-block">
-      {total} nodes ({ready} ready, <span className={notReadyColor}>{notReady} not ready</span>)
+      {total} nodes{renderDetail()}
     </div>
   )
 }

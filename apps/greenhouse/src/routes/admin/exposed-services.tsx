@@ -11,7 +11,7 @@ import { ExposedServices } from "../../components/admin/ExposedServices"
 import { SELECTED_FILTER_PREFIX } from "../../components/admin/constants"
 import {
   extractFilterSettingsFromSearchParams,
-  getDefaultSupportGroupFilters,
+  getDefaultFilters,
   getFiltersForUrl,
 } from "../../components/admin/utils"
 import { hasAdminTabBeenVisited, markAdminTabVisited } from "../../components/admin/adminTabState"
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/admin/exposed-services")({
 
     // Check if any filter is already applied
     const hasAnyFilter = Object.keys(search).some((key) => key.startsWith(SELECTED_FILTER_PREFIX))
-    const defaultFilters = getDefaultSupportGroupFilters(context.appProps?.initialFilters, context.user.supportGroups)
+    const defaultFilters = getDefaultFilters(context.appProps?.initialFilters, context.user.supportGroups)
 
     // If no filters in the URL but there are some default filters to apply, redirect with default filters
     if (!hasAnyFilter && defaultFilters.length > 0) {

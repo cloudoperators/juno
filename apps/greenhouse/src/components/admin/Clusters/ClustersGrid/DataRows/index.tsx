@@ -8,9 +8,7 @@ import {
   DataGridRow,
   DataGridCell,
   Icon,
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
+  Stack,
   PopupMenu,
   PopupMenuOptions,
   PopupMenuItem,
@@ -64,18 +62,14 @@ export const DataRows = ({ colSpan }: DataRowsProps) => {
           onClick={() => handleRowClick(preset.metadata?.name || "")}
         >
           {/* Status */}
-          <DataGridCell>
-            <Tooltip triggerEvent="hover">
-              <TooltipTrigger asChild>
-                <span className="inline-flex">
-                  <Icon
-                    icon={isReady(preset) ? "checkCircle" : "error"}
-                    color={isReady(preset) ? "text-theme-success" : "text-theme-danger"}
-                  />
-                </span>
-              </TooltipTrigger>
-              <TooltipContent>{isReady(preset) ? "Ready" : "Not Ready"}</TooltipContent>
-            </Tooltip>
+          <DataGridCell textContain="no-wrap">
+            <Stack gap="2" alignment="center">
+              <Icon
+                icon={isReady(preset) ? "checkCircle" : "error"}
+                color={isReady(preset) ? "text-theme-success" : "text-theme-danger"}
+              />
+              <span>{isReady(preset) ? "Ready" : "Not Ready"}</span>
+            </Stack>
           </DataGridCell>
           {/* Name */}
           <DataGridCell>{preset.metadata?.name || NO_VALUE_DEFAULT}</DataGridCell>
@@ -92,7 +86,7 @@ export const DataRows = ({ colSpan }: DataRowsProps) => {
           {/* Message */}
           <DataGridCell>{getReadyCondition(preset)?.message || NO_VALUE_DEFAULT}</DataGridCell>
           {/* Actions */}
-          <DataGridCell nowrap>
+          <DataGridCell textContain="no-wrap">
             <PopupMenu onClick={(e) => e.stopPropagation()}>
               <PopupMenuOptions>
                 <PopupMenuItem label="View Details" onClick={() => handleRowClick(preset.metadata?.name || "")} />

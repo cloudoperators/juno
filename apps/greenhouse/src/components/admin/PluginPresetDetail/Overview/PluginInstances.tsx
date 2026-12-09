@@ -13,9 +13,6 @@ import {
   DataGridCell,
   Icon,
   Stack,
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
   ContentHeading,
   PopupMenu,
   PopupMenuOptions,
@@ -70,17 +67,10 @@ const DataRows = ({ colSpan }: { colSpan: number }) => {
           <DataGridRow key={plugin.metadata?.name} onClick={navigateToDetails}>
             <DataGridCell>
               <Stack gap="2" alignment="center">
-                <Tooltip triggerEvent="hover">
-                  <TooltipTrigger asChild>
-                    <span className="inline-flex">
-                      <Icon
-                        icon={ready ? "checkCircle" : "error"}
-                        color={ready ? "text-theme-success" : "text-theme-danger"}
-                      />
-                    </span>
-                  </TooltipTrigger>
-                  <TooltipContent>{ready ? "Ready" : "Not Ready"}</TooltipContent>
-                </Tooltip>
+                <Icon
+                  icon={ready ? "checkCircle" : "error"}
+                  color={ready ? "text-theme-success" : "text-theme-danger"}
+                />
                 <span>{ready ? "Ready" : "Not Ready"}</span>
               </Stack>
             </DataGridCell>

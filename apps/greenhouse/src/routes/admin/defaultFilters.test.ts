@@ -5,7 +5,7 @@
 
 import { describe, it, expect, beforeEach } from "vitest"
 import { SELECTED_FILTER_PREFIX } from "../../components/admin/constants"
-import { getDefaultSupportGroupFilters } from "../../components/admin/utils"
+import { getDefaultFilters } from "../../components/admin/utils"
 import { hasAdminTabBeenVisited, markAdminTabVisited, resetAdminTabState } from "../../components/admin/adminTabState"
 import { ADMIN_ROUTES } from "../../components/admin/adminRoutes"
 import type { AdminRoute } from "../../components/admin/adminRoutes"
@@ -20,7 +20,7 @@ import type { InitialFilters } from "../../Shell"
  * - On return visits: skip (respect whatever the user left, including an explicitly cleared state)
  * The "first visit" is tracked via adminTabState, which survives component unmounts.
  *
- * Default support-group filters are sourced from the configured appProps.initialFilters
+ * Default filters are sourced from the configured appProps.initialFilters
  * when present, falling back to the user's support groups from the auth token.
  */
 
@@ -37,33 +37,40 @@ const simulateBeforeLoad = (
 ) => {
   if (hasAdminTabBeenVisited(tab)) return "skip"
   markAdminTabVisited(tab)
-  const defaultFilters = getDefaultSupportGroupFilters(initialFilters, user.supportGroups)
+  const defaultFilters = getDefaultFilters(initialFilters, user.supportGroups)
   if (!hasAnyFilter(search) && defaultFilters.length > 0) return "redirect"
   return "pass"
 }
 
-describe("getDefaultSupportGroupFilters", () => {
+describe("getDefaultFilters", () => {
   it("maps the user's support groups to support-group filters when no config is provided", () => {
-    expect(getDefaultSupportGroupFilters(undefined, ["sci-admin", "sci-dev"])).toEqual([
+    expect(getDefaultFilters(undefined, ["sci-admin", "sci-dev"])).toEqual([
       { id: "supportGroup", value: "sci-admin" },
       { id: "supportGroup", value: "sci-dev" },
     ])
   })
 
-  it("prefers the configured initialFilters.support_group over the user's support groups", () => {
-    expect(getDefaultSupportGroupFilters({ support_group: ["config-group"] }, ["sci-admin"])).toEqual([
+  it("prefers the configured initialFilters.supportGroup over the user's support groups", () => {
+    expect(getDefaultFilters({ supportGroup: ["config-group"] }, ["sci-admin"])).toEqual([
       { id: "supportGroup", value: "config-group" },
     ])
   })
 
-  it("falls back to the user's support groups when initialFilters.support_group is empty", () => {
-    expect(getDefaultSupportGroupFilters({ support_group: [] }, ["sci-admin"])).toEqual([
+  it("falls back to the user's support groups when initialFilters.supportGroup is empty", () => {
+    expect(getDefaultFilters({ supportGroup: [] }, ["sci-admin"])).toEqual([
       { id: "supportGroup", value: "sci-admin" },
     ])
   })
 
   it("returns an empty list when neither config nor user support groups are present", () => {
-    expect(getDefaultSupportGroupFilters(undefined, [])).toEqual([])
+    expect(getDefaultFilters(undefined, [])).toEqual([])
+  })
+
+  it("applies non-supportGroup initialFilters directly without fallback", () => {
+    expect(getDefaultFilters({ region: ["eu-de-1"], supportGroup: ["sg-a"] }, [])).toEqual([
+      { id: "region", value: "eu-de-1" },
+      { id: "supportGroup", value: "sg-a" },
+    ])
   })
 })
 
@@ -77,7 +84,7 @@ describe("default filter beforeLoad logic", () => {
   })
 
   it("applies configured initialFilters on first visit", () => {
-    expect(simulateBeforeLoad(ADMIN_ROUTES.CLUSTERS, {}, mockUser, { support_group: ["config-group"] })).toBe(
+    expect(simulateBeforeLoad(ADMIN_ROUTES.CLUSTERS, {}, mockUser, { supportGroup: ["config-group"] })).toBe(
       "redirect"
     )
   })

@@ -41,9 +41,7 @@ declare module "@tanstack/react-router" {
   }
 }
 
-export type InitialFilters = {
-  support_group?: string[]
-}
+export type InitialFilters = Record<string, string[]>
 
 export type AppProps = {
   authClientId?: string

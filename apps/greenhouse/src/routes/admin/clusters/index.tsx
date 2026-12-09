@@ -11,7 +11,7 @@ import { filterSearchParamsByPrefix } from "../../../lib/helpers"
 import { SELECTED_FILTER_PREFIX } from "../../../components/admin/constants"
 import {
   extractFilterSettingsFromSearchParams,
-  getDefaultSupportGroupFilters,
+  getDefaultFilters,
   getFiltersForUrl,
 } from "../../../components/admin/utils"
 import { hasAdminTabBeenVisited, markAdminTabVisited } from "../../../components/admin/adminTabState"
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/admin/clusters/")({
 
     // Check if any filter is already applied
     const hasAnyFilter = Object.keys(search).some((key) => key.startsWith(SELECTED_FILTER_PREFIX))
-    const defaultFilters = getDefaultSupportGroupFilters(context.appProps?.initialFilters, context.user.supportGroups)
+    const defaultFilters = getDefaultFilters(context.appProps?.initialFilters, context.user.supportGroups)
     // If no filters in the url but there are some default filters to apply, redirect with default filters
     if (!hasAnyFilter && defaultFilters.length > 0) {
       // eslint-disable-next-line @typescript-eslint/only-throw-error

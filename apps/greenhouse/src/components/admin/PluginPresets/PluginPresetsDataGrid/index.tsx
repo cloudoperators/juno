@@ -18,7 +18,7 @@ export const PluginPresetsDataGrid = () => {
   return (
     <DataGrid minContentColumns={[0, 1, 7]} columns={COLUMN_SPAN}>
       <DataGridRow>
-        <DataGridHeadCell></DataGridHeadCell>
+        <DataGridHeadCell>Status</DataGridHeadCell>
         <DataGridHeadCell>Instances</DataGridHeadCell>
         <DataGridHeadCell>Name</DataGridHeadCell>
         <DataGridHeadCell>PluginDefinition</DataGridHeadCell>
