@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "root": "/Users/D063490/Documents/github/cloudoperators/juno",
+  "head": "e1328951181b6393fc00d91b250190182661ff66",
+  "base": "41408ef5091d26a7e21822c59915f55c549aba0c",
+  "recording": {
+    "outcomes": ["updated", "no-change", "out-of-scope"],
+    "planningOutcomes": ["updated", "no-change"],
+    "required": ["outcome", "reason", "evidence"],
+    "command": "intent maintainer review --record .intent/review.json"
+  },
+  "items": [
+    {
+      "id": "skill:packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md",
+      "kind": "skill",
+      "path": "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md",
+      "fingerprint": "b3b713666934e8f23c6ddc098b334ac70c55b5bdfe0ab2fd02aa875f131a9b68",
+      "changedFiles": [
+        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx",
+        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx"
+      ],
+      "problems": [],
+      "outcome": "no-change",
+      "reason": "Description-only clarification in two story files; no skill rule, example, or reference content changed.",
+      "evidence": "The edits split one ambiguous parenthetical list into two per-control lists in story doc strings. Skill rules and references are untouched."
+    },
+    {
+      "id": "planning:_artifacts",
+      "kind": "planning",
+      "path": "_artifacts",
+      "fingerprint": "1c52ed985a4ce33bd384fe59303626f9ac2582108669717f1c8250c218fbc0cd",
+      "changedFiles": [
+        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx",
+        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx"
+      ],
+      "problems": [],
+      "outcome": "no-change",
+      "reason": "Description-only clarification in two story files; no planning artifact content changed.",
+      "evidence": "Same prose-only edits as above; no artifact files were modified."
+    }
+  ]
+}
