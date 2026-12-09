@@ -6,8 +6,13 @@
 import React from "react"
 
 import { Stack } from "@cloudoperators/juno-ui-components"
+import { useGlobalsAlertJumpOffLinks } from "../../StoreProvider"
+import { resolveJumpOffLinkUrl } from "../../../lib/utils"
+import type { JumpOffLink } from "../../../App"
 
 const AlertLinks = ({ alert, className }: any) => {
+  const alertJumpOffLinks = useGlobalsAlertJumpOffLinks()
+
   return (
     <Stack gap="3" className={className}>
       {alert?.generatorURL && (
@@ -136,6 +141,22 @@ const AlertLinks = ({ alert, className }: any) => {
           Email Owner
         </a>
       )}
+      {(alertJumpOffLinks ?? []).map((link: JumpOffLink) => {
+        const resolvedUrl = resolveJumpOffLinkUrl(link.url, alert)
+        if (!resolvedUrl) return null
+        return (
+          <a
+            key={`${link.url}-${link.label}`}
+            className="underline"
+            href={resolvedUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {link.label}
+          </a>
+        )
+      })}
     </Stack>
   )
 }

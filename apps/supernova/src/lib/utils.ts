@@ -176,3 +176,41 @@ export function filterSearchParamsByPrefix(
   }
   return result
 }
+
+/**
+ * Resolves a URL template string by replacing `{labels.xxx}` and `{annotations.xxx}` placeholders
+ * with the corresponding values from the alert object.
+ *
+ * Returns null if any placeholder in the template has no corresponding value in the alert, or if
+ * the resolved URL does not use the http(s) scheme, so callers can skip rendering the link.
+ */
+export const resolveJumpOffLinkUrl = (urlTemplate: string, alert: Record<string, any>): string | null => {
+  const placeholderPattern = /\{(labels|annotations)\.([^}]+)\}/g
+  let hasUnresolved = false
+
+  // The replacer-function form is used (not a string replacement) so that `$`-sequences in
+  // the substituted value are not interpreted as special replacement patterns. The returned
+  // value is encoded so spaces, `&`, `=`, `#`, etc. cannot break or inject into the URL.
+  const resolved = urlTemplate.replace(placeholderPattern, (_match, source, key) => {
+    const value = alert?.[source]?.[key]
+    // Only null/undefined counts as missing; falsy-but-present values like 0 or "" are kept.
+    if (value == null) {
+      hasUnresolved = true
+      return ""
+    }
+    return encodeURIComponent(value)
+  })
+
+  if (hasUnresolved) return null
+
+  // Only http(s) links are allowed, so a configured `javascript:` or `data:` URL cannot be
+  // set as an href and executed on click (XSS).
+  try {
+    const { protocol } = new URL(resolved)
+    if (protocol !== "https:" && protocol !== "http:") return null
+  } catch {
+    return null
+  }
+
+  return resolved
+}
