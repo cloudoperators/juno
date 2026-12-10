@@ -146,11 +146,11 @@ export const WithFiltersSearchAndState: Story = {
           </Stack>
 
           {/* Zone 2 cont: Active filter pills */}
-          <InputRow className="jn:flex-wrap">
+          <Stack gap="2" wrap>
             <Pill pillKey="Region" pillValue="eu-west-1" closeable />
             <Pill pillKey="Status" pillValue="Running" closeable />
             <Button label="Clear filters" size="xs" />
-          </InputRow>
+          </Stack>
         </Stack>
       </DataGridToolbar>
       <DataGridToolbar>
@@ -262,10 +262,10 @@ export const FullyFeatured: Story = {
             </Stack>
 
             {/* Zone 2 cont: Active filter pills */}
-            <InputRow className="jn:flex-wrap">
+            <Stack gap="2" wrap>
               <Pill pillKey="Status" pillValue="Running" closeable />
               <Button label="Clear filters" size="xs" />
-            </InputRow>
+            </Stack>
           </Stack>
         </DataGridToolbar>
         <DataGridToolbar>
@@ -311,16 +311,16 @@ export const FullyFeatured: Story = {
       <TabBarItem label="Stopped" />
       <TabBarItem label="Error" />
     </TabBar>
-    <Stack gap="2">
-      <Stack gap="0.5">
+    <InputRow>
+      <FunctionalGroup>
         <Select width="auto" label="Sort by" className="min-w-40">
           <SelectOption value="name" label="Name" />
           <SelectOption value="status" label="Status" />
           <SelectOption value="region" label="Region" />
         </Select>
         <SortButton order={sortOrder} onChange={setSortOrder} />
-      </Stack>
-      <Stack gap="0.5">
+      </FunctionalGroup>
+      <FunctionalGroup>
         <PopupMenu>
           <PopupMenuToggle as={React.Fragment}>
             <Button icon="moreVert" title="More actions" />
@@ -331,8 +331,8 @@ export const FullyFeatured: Story = {
           </PopupMenuOptions>
         </PopupMenu>
         <Button label="Create Server" variant="primary" className="whitespace-nowrap" />
-      </Stack>
-    </Stack>
+      </FunctionalGroup>
+    </InputRow>
   </Stack>
 
   {/* Zone 2 — DataGridToolbar provides background and spacing */}
