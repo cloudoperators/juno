@@ -64,11 +64,8 @@ export const WithFunctionalGroupsAndWrap: Story = {
         <Button label="Sort by name" />
         <Button label="Ascending" />
       </FunctionalGroup>
-      <FunctionalGroup>
-        <Button icon="moreVert" title="More actions" />
-        <Button label="Create" variant="primary" />
-      </FunctionalGroup>
       <Button label="Refresh" />
+      <Button label="Create" variant="primary" />
     </InputRow>
   ),
 }
