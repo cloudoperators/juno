@@ -3328,15 +3328,15 @@
       ]
     },
     "source:packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.stories.tsx": {
-      "fingerprint": "88038f341fe13e0f6778768eff312e02f26d1650f5530cbe90bace118a7a6e35",
+      "fingerprint": "726e8c430ec4a7a13c295a28df4b3f3140e09e143cc13dc7d91bc653f3a0f552",
       "snapshot": {
-        "packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.stories.tsx": "1d569e8994896ddc62c2852c6ecda989633623baca4257479cdd00b0fdd4dafc"
+        "packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.stories.tsx": "151a592db7688ff0c9dcf09d712defa4d56fca53e4c2fea49d8b4dd56d6bc4d2"
       },
-      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "head": "5dd1a78843b0c43a1fc90ddd39cdb8deb7ea4ac5",
       "outcome": "no-change",
-      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "reason": "Story-only change: FunctionalGroup/InputRow stories show the canonical examples (sort select + direction, input + apply); no skill guidance affected.",
       "evidence": [
-        "Changed: packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+        "Changed: packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.stories.tsx at 5dd1a78843b0c43a1fc90ddd39cdb8deb7ea4ac5"
       ]
     },
     "source:packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.test.tsx": {
@@ -3376,15 +3376,15 @@
       ]
     },
     "source:packages/ui-components/src/components/InputRow/InputRow.stories.tsx": {
-      "fingerprint": "dada4e9b2a6b2d2245b916506583ca97d5f5d62009d77782a6fe8a70671b8677",
+      "fingerprint": "3bcb22c478ea70f53173a087970be24d9061a76bdd1daeb81679a0f4b5f142fa",
       "snapshot": {
-        "packages/ui-components/src/components/InputRow/InputRow.stories.tsx": "7ea34bef7fa2e1457e0379d8f5fb90bb6f9145a1deb715ded1fd1ece24073f9e"
+        "packages/ui-components/src/components/InputRow/InputRow.stories.tsx": "8d1991e01a5cd56a1a3c85d5540cc7b57ff92f01358c3ab0c3141614e47e5bbf"
       },
-      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "head": "5dd1a78843b0c43a1fc90ddd39cdb8deb7ea4ac5",
       "outcome": "no-change",
-      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "reason": "Story-only change: FunctionalGroup/InputRow stories show the canonical examples (sort select + direction, input + apply); no skill guidance affected.",
       "evidence": [
-        "Changed: packages/ui-components/src/components/InputRow/InputRow.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+        "Changed: packages/ui-components/src/components/InputRow/InputRow.stories.tsx at 5dd1a78843b0c43a1fc90ddd39cdb8deb7ea4ac5"
       ]
     },
     "source:packages/ui-components/src/components/InputRow/InputRow.test.tsx": {
