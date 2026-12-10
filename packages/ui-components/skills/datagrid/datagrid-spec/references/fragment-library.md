@@ -24,10 +24,14 @@ paraphrase or restructure them.
   {/* rightGroup wrapped in a single InputRow; each coupled set is a FunctionalGroup: */}
   <InputRow>
     {/* FRAG:sorting */}
-    {/* FunctionalGroup wrapping FRAG:overflow-menu + FRAG:primary-action */}
+    {/* FunctionalGroup wrapping FRAG:overflow-menu + FRAG:primary-action (only when both are present) */}
   </InputRow>
 </Stack>
 ```
+
+`InputRow` and `FunctionalGroup` appear only in the Zone 1 rightGroup above (see
+`INV-22`). Every other multi-control row in these fragments is a bare `Stack` on
+purpose.
 
 **FRAG:zone2-shell**
 
