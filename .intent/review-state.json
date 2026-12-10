@@ -3,7 +3,7 @@
   "baseline": "fac03386c50408123ab764ad6005e15412b58bd4",
   "items": {
     "planning:_artifacts": {
-      "fingerprint": "ab0ba3e5d1105ca4998cbf08754ea34a0faea9b26050ca2ae85fa7be83d95070",
+      "fingerprint": "84bc334b9cd1de7b0b032e9e1395ad2a718534e3e3c8b01fb51b1f8e38278d8d",
       "snapshot": {
         "_artifacts/domain_map.yaml": "839c6519bee2af52c8e03b9f6ea9cf3fd8ee2b18a039f690ca84bee517477a0b",
         "_artifacts/skill_spec.md": "a605b2a6cd2b24a090ac20b390b49ee34ab2f5cc14b5f652d44e48e36d106f19",
@@ -31,8 +31,8 @@
         "packages/ui-components/src/components/Box/Box.component.tsx": "d3f1285de707d847a1bb3a221b2b5259ba9d534e2d43513bff160c32d177326c",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
         "packages/ui-components/src/components/DataGrid/DataGrid.stories.tsx": "c1c52e3c778327d889e0c8741d09d4613fd9942dd065ddae4059592d3e2b505a",
-        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "ba80106d0dc6fdbfc80aeaa56b8fd106fa10f97c9e544e8ea429ffb63e12f12d",
-        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "49b7cfcd2b9b6bc947124fe3d56eac7819c07c50e6072426df5a52fcc8621210",
+        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "f20d9c88a0a480b7c395cb0940d7b0924e9cbe4f619f7172200d662b175d8946",
+        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "42c0555b11ecc267241ae63f19293c522bc41a0c277c1d4a0e561df535eab789",
         "packages/ui-components/src/components/Message/Message.component.tsx": "c7a594561fd75df7840f5d7b819dce410c54c51a71f8ec8501dfb925a64d01f9",
         "packages/ui-components/src/components/NotificationManager/NotificationManager.component.tsx": "501bc8ef00f6ea14483ba523c3825bd800bed6a4ac33b404f1660a57fd9248c1",
         "packages/ui-components/src/components/Status/Status.component.tsx": "c059455ddce76e658b21b940a71cbafe2271fd8dc0136d6c045fb291e565d73d",
@@ -40,11 +40,11 @@
         "packages/ui-components/src/components/Toast/Toast.component.tsx": "b6c34273713c8cbacc119205df2a6998d55bbf139a75d71450f90b204fda65f6",
         "packages/ui-components/src/components/Tooltip/ToolTip.types.ts": "0b62fbd688ca4202708fceeb73859306cd16af7bc529728bfe335f6a9b4a7c9a"
       },
-      "head": "f08256f95d21ab4ef6b15e3af24945d3e8f63f5a",
-      "outcome": "updated",
-      "reason": "Cross-reference the composite-column exception at every strict-identity statement (INV-21 opening, ColumnDef.label, DT-3/DT-4 notes, FRAG:sorting/FRAG:filter, build parse note, story notes) so agents see the carve-out before enforcing absolute identity (issue #2172).",
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-build/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md, packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx, packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx at f08256f95d21ab4ef6b15e3af24945d3e8f63f5a"
+        "Changed: packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx, packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
       ]
     },
     "source:packages/ui-components/src/components/DataGridCell/DataGridCell.component.tsx": {
@@ -84,15 +84,15 @@
       ]
     },
     "source:packages/ui-components/src/index.ts": {
-      "fingerprint": "f8e0a7af5303297eeaf379df00ac872529a91a8a14659f0b1f7994658309162b",
+      "fingerprint": "c2edfbfd3bcb8eacf1a7f70535c7b31fb61a2e3db4e938c49986aa65961aa394",
       "snapshot": {
-        "packages/ui-components/src/index.ts": "a9d9748b3ee1fb3846100707687efc35230add6ef9a25c43b0e39a58951938fc"
+        "packages/ui-components/src/index.ts": "39fae5e5779de8e601eeabfe79d84739bb8094a66d1d3202c35b04398c0365d6"
       },
-      "head": "0ccfc41dfedc0c935055a2d7effb9cffa60ef837",
-      "outcome": "updated",
-      "reason": "Add textContain prop to DataGridCell; guidance updated in datagrid skill component-props.md",
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
       "evidence": [
-        "Changed: packages/ui-components/src/index.ts at 0ccfc41dfedc0c935055a2d7effb9cffa60ef837"
+        "Changed: packages/ui-components/src/index.ts at ff7a4411bac418b958920c7199daa70635533ee4"
       ]
     },
     "source:packages/ui-components/src/shared/textContain/index.ts": {
@@ -1393,7 +1393,7 @@
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": {
-      "fingerprint": "9de2f17588e1dff775e5fef480d9dd4620d5e06311bc82aade0fe3372e3e0a09",
+      "fingerprint": "8d90d017c1362db79dc0780e1b7b74010d89ddf3772f5fb91e29f50043872be6",
       "snapshot": {
         "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "efa49d8f440b870e2c87dcbb01a36cfbf33724aeb04940b249e59f0826666850",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "ab4f49dcb1bacbd9aa6e837a7fad54481d520db9f0842b4b54324e5cedb5ae61",
@@ -1401,14 +1401,14 @@
         "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "3acc47f52b50558245508c6f3f2b1fea17637eafbfbd1af8a1f3b7d62f37b12d",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
         "packages/ui-components/src/components/DataGrid/DataGrid.stories.tsx": "c1c52e3c778327d889e0c8741d09d4613fd9942dd065ddae4059592d3e2b505a",
-        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "ba80106d0dc6fdbfc80aeaa56b8fd106fa10f97c9e544e8ea429ffb63e12f12d",
-        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "49b7cfcd2b9b6bc947124fe3d56eac7819c07c50e6072426df5a52fcc8621210"
+        "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "f20d9c88a0a480b7c395cb0940d7b0924e9cbe4f619f7172200d662b175d8946",
+        "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "42c0555b11ecc267241ae63f19293c522bc41a0c277c1d4a0e561df535eab789"
       },
-      "head": "f08256f95d21ab4ef6b15e3af24945d3e8f63f5a",
-      "outcome": "updated",
-      "reason": "Cross-reference the composite-column exception at every strict-identity statement (INV-21 opening, ColumnDef.label, DT-3/DT-4 notes, FRAG:sorting/FRAG:filter, build parse note, story notes) so agents see the carve-out before enforcing absolute identity (issue #2172).",
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md, packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx, packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx at f08256f95d21ab4ef6b15e3af24945d3e8f63f5a"
+        "Changed: packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx, packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": {
@@ -3313,6 +3313,114 @@
       "reason": "Address PR #2233 review: strip representational banner line from docs/ux/0_contents.md source (broken image in published skill); remove stale hand-maintained library_version from ux-docs SKILL.md; postpack removes parent references dir and gitignore widened to references/; skill_spec marks prepack/postpack open item resolved and documents index-only drift snapshot as an accepted blind spot.",
       "evidence": [
         "Changed: docs/ux/0_contents.md, packages/ui-components/skills/ux-docs/SKILL.md at bd265631abf5b980ea1f169e8fababfd805c907a"
+      ]
+    },
+    "source:packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.component.tsx": {
+      "fingerprint": "79f84332d8444c47b853d9cc42560230527046bb5fc0ba6cfa7c2e39faa25931",
+      "snapshot": {
+        "packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.component.tsx": "75206e37ac53a1fe688f8aed8d0751866fe016feb32e6bc799a88f7ae493a0fb"
+      },
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.component.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+      ]
+    },
+    "source:packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.stories.tsx": {
+      "fingerprint": "88038f341fe13e0f6778768eff312e02f26d1650f5530cbe90bace118a7a6e35",
+      "snapshot": {
+        "packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.stories.tsx": "1d569e8994896ddc62c2852c6ecda989633623baca4257479cdd00b0fdd4dafc"
+      },
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+      ]
+    },
+    "source:packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.test.tsx": {
+      "fingerprint": "2e1c000d4dd228d40079dfe17e3422d7882935e790b45805e1b69c37a9fe6f42",
+      "snapshot": {
+        "packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.test.tsx": "15c949c6db96cd14d1e1d0f0a67f9f293353c2b21b0a3c2a1bcaa422ccb6c3c2"
+      },
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/FunctionalGroup/FunctionalGroup.test.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+      ]
+    },
+    "source:packages/ui-components/src/components/FunctionalGroup/index.ts": {
+      "fingerprint": "c173f39f4ed3b1da9c2c12ee354f38b5c4a9ed090923abc674f336349669a6d4",
+      "snapshot": {
+        "packages/ui-components/src/components/FunctionalGroup/index.ts": "59f76dc2288554229500ed8e76f9f535c6e3fd099593ff58605cc4bf4179ff2d"
+      },
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/FunctionalGroup/index.ts at ff7a4411bac418b958920c7199daa70635533ee4"
+      ]
+    },
+    "source:packages/ui-components/src/components/InputRow/InputRow.component.tsx": {
+      "fingerprint": "b36c42f55dac9c4e59536fd63edaa12289ef530a4d6ea4d5be3b95f617c37e59",
+      "snapshot": {
+        "packages/ui-components/src/components/InputRow/InputRow.component.tsx": "329caf5a4cf9cb6eee1e950191adf640869d7fdc022ba9a78595c7a58b282770"
+      },
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/InputRow/InputRow.component.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+      ]
+    },
+    "source:packages/ui-components/src/components/InputRow/InputRow.stories.tsx": {
+      "fingerprint": "dada4e9b2a6b2d2245b916506583ca97d5f5d62009d77782a6fe8a70671b8677",
+      "snapshot": {
+        "packages/ui-components/src/components/InputRow/InputRow.stories.tsx": "7ea34bef7fa2e1457e0379d8f5fb90bb6f9145a1deb715ded1fd1ece24073f9e"
+      },
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/InputRow/InputRow.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+      ]
+    },
+    "source:packages/ui-components/src/components/InputRow/InputRow.test.tsx": {
+      "fingerprint": "3d1eb73cc0743a40487bea55e3757a1cfa2b0974e825da0ee37e3954f0b3bec4",
+      "snapshot": {
+        "packages/ui-components/src/components/InputRow/InputRow.test.tsx": "a09368ba22bb3d2c783295e01704e8033b32eaf83488e6155ca1299491b724dc"
+      },
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/InputRow/InputRow.test.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+      ]
+    },
+    "source:packages/ui-components/src/components/InputRow/index.ts": {
+      "fingerprint": "e3faf124d6a5e840e1350338d5e18ad98ae4fcab3cb3b059b56e3aee2115c320",
+      "snapshot": {
+        "packages/ui-components/src/components/InputRow/index.ts": "e05e896b6f6f8a2466660c602d5be261e2f484260464ca7f26c7cf4a0f838fdf"
+      },
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/InputRow/index.ts at ff7a4411bac418b958920c7199daa70635533ee4"
+      ]
+    },
+    "source:packages/ui-components/src/components/NotificationManager/NotificationManager.stories.tsx": {
+      "fingerprint": "a3baa13cf2b9f40bafab288286bfdd76da0071be2fa76a5b1de5ecd4ee4c6aae",
+      "snapshot": {
+        "packages/ui-components/src/components/NotificationManager/NotificationManager.stories.tsx": "d9735972f2e608f03072179ab3b57249052dc4e2550a5a70a479626150df35bd"
+      },
+      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
+      "outcome": "no-change",
+      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/NotificationManager/NotificationManager.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
       ]
     }
   }
