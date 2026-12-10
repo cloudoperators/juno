@@ -14,7 +14,7 @@ consume it.
   of truth in `references/datagrid-spec.md`: the Input Schema, the Decision Trees
   (`DT-1`–`DT-9`) that deterministically resolve structure (columns, the
   three-zone header, rows, cells, state rows), and the Invariants
-  (`INV-1`–`INV-20`). Also carries the mental model, column-sizing escalation, and
+  (`INV-1`–`INV-22`). Also carries the mental model, column-sizing escalation, and
   when NOT to use a DataGrid. Supporting references: `component-props.md`,
   `fragment-library.md`.
 - **`datagrid-build`** (`packages/ui-components`, requires `datagrid-spec`). Task:
@@ -49,6 +49,20 @@ the pattern was documented in Storybook and `docs/ux/datagrid.md`:
   `datagrid-validate` asserts the new invariants (range bumped).
 - Added `DataGridHeader.stories.tsx` and `DataGridPattern.stories.tsx` as tracked
   sources of the `datagrid-spec` skill (the header/pattern compositions now live there).
+
+#### Update: arrangement wrappers scoped to Zone 1 (2026-12, issue #2260)
+
+Adopted the `InputRow` / `FunctionalGroup` arrangement wrappers (#2249) and scoped
+where they may appear, so every bare `Stack` in the spec is intentional:
+
+- Added `INV-22` (`INV-21` is the label spelling rule from #2252): `InputRow` and `FunctionalGroup` appear only in the Zone 1
+  rightGroup (sort control plus, when both exist, the overflow-menu +
+  primary-action pair as a named exception to `docs/ux/page-level-actions.md`).
+  The Zone 2 topRow, the filter pill row and all Zone 3 groups stay bare `Stack`s.
+  Invariant range is now `INV-1`–`INV-22`.
+- `FRAG:filter-pills` stays `<Stack gap="2" wrap>`; `fragment-library.md` points to
+  `INV-22` below the Zone 1 shell; `component-props.md` documents both wrappers.
+- `datagrid-validate` flags any `InputRow` / `FunctionalGroup` outside Zone 1.
 
 #### Update — nested skill directories (2026-11, issue #2145)
 
