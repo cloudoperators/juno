@@ -3,18 +3,18 @@
   "baseline": "fac03386c50408123ab764ad6005e15412b58bd4",
   "items": {
     "planning:_artifacts": {
-      "fingerprint": "84bc334b9cd1de7b0b032e9e1395ad2a718534e3e3c8b01fb51b1f8e38278d8d",
+      "fingerprint": "4e178a1affd02c655a04b28ef3e8de9c1956f9f09fd98e63f1593ee39d654201",
       "snapshot": {
         "_artifacts/domain_map.yaml": "839c6519bee2af52c8e03b9f6ea9cf3fd8ee2b18a039f690ca84bee517477a0b",
-        "_artifacts/skill_spec.md": "a605b2a6cd2b24a090ac20b390b49ee34ab2f5cc14b5f652d44e48e36d106f19",
+        "_artifacts/skill_spec.md": "c083b349ceea075a72df4bee077ed71d11c606d88f09fa417c77724ab38080f1",
         "_artifacts/skill_tree.yaml": "ce337a613c84222b3836c77ccaaccc6c09854b10080390dbab532c5dd075b5fb",
         "docs/ux/0_contents.md": "42834c71df25a7449b35a670674d50a7ad3295c7beaeae4f332b4ddbb78e4ab4",
-        "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "b3499b8087900a4712d008c52fbde22c50a9fa581bc6f992fb16225799e144cb",
-        "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "efa49d8f440b870e2c87dcbb01a36cfbf33724aeb04940b249e59f0826666850",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "ab4f49dcb1bacbd9aa6e837a7fad54481d520db9f0842b4b54324e5cedb5ae61",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "fbb35b72a4f48a0ee46b23f5d9c0e913363f70930ea01e9cd85d0add0bb4abe2",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "3acc47f52b50558245508c6f3f2b1fea17637eafbfbd1af8a1f3b7d62f37b12d",
-        "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "2a29faacae406a6a250b29869555b620fac9062ac080581ef5f46ca50f1e606b",
+        "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "c13d1cbf9f96bb824e3fc5edbce70a27efc859548fc2c6c74ce9a91dfb5b0e0a",
+        "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "22f1344572a5ead17fe617d3d5b88183778f64d6ab4fcf4b9ba611602fc40cbd",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "d14593024b00c30c23ee643feea3ec8744e1b1c1c2fe22313d190b3f12ca5cb5",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "f67f93bc412264a34e20b4461b38b64a67f1c4edc68e7342524b7ba068da4f04",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "72aa5c7c9a0b9b6b5f0cea11f78b554b0b989ab639bec628b4edb6d71961f508",
+        "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "320e36a115e0979a92aac2a338fc31fbfc54a9e42bbc69d56d2d32449813f83e",
         "packages/ui-components/skills/messages-and-notifications/messages-and-notifications-build/SKILL.md": "1330878c0c1831c322c5aa6a7eed4dfedd0319abd540e0a2a61efec8bdf27b34",
         "packages/ui-components/skills/messages-and-notifications/messages-and-notifications-spec/SKILL.md": "e8ba9b9a32259f096e68cbabfacd1dc76ad60dbc2d9867de2ac4e3508226583a",
         "packages/ui-components/skills/messages-and-notifications/messages-and-notifications-spec/references/messages-and-notifications-spec.md": "d756cc77bd74722265dd25a70e630f99d3f1d689e54a3d91dbc0a992cccef70a",
@@ -40,11 +40,11 @@
         "packages/ui-components/src/components/Toast/Toast.component.tsx": "b6c34273713c8cbacc119205df2a6998d55bbf139a75d71450f90b204fda65f6",
         "packages/ui-components/src/components/Tooltip/ToolTip.types.ts": "0b62fbd688ca4202708fceeb73859306cd16af7bc529728bfe335f6a9b4a7c9a"
       },
-      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
-      "outcome": "no-change",
-      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "head": "a3f728ac1ec183169bde68bf6d825f8c51c689b3",
+      "outcome": "updated",
+      "reason": "Scope InputRow/FunctionalGroup to the DataGrid Zone 1 rightGroup (INV-22, issue #2260): filter pill row, Zone 2 topRow and Zone 3 stay bare Stack; overflow + primary FunctionalGroup is a named exception; datagrid-validate flags misuse; invariant ranges bumped to INV-22.",
       "evidence": [
-        "Changed: packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx, packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+        "Changed: _artifacts/skill_spec.md, packages/ui-components/skills/datagrid/datagrid-build/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md, packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md at a3f728ac1ec183169bde68bf6d825f8c51c689b3"
       ]
     },
     "source:packages/ui-components/src/components/DataGridCell/DataGridCell.component.tsx": {
@@ -1380,48 +1380,48 @@
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": {
-      "fingerprint": "740fad144c7ecd049588b6e3c931800fe71b0878aedc057ab1fec2f16761e66f",
+      "fingerprint": "b8c6827e7016ed7a5389fabef421cbad0cdea08ff9dfbf535c5bc5189be1e0ca",
       "snapshot": {
-        "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "b3499b8087900a4712d008c52fbde22c50a9fa581bc6f992fb16225799e144cb",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "fbb35b72a4f48a0ee46b23f5d9c0e913363f70930ea01e9cd85d0add0bb4abe2"
+        "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "c13d1cbf9f96bb824e3fc5edbce70a27efc859548fc2c6c74ce9a91dfb5b0e0a",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "f67f93bc412264a34e20b4461b38b64a67f1c4edc68e7342524b7ba068da4f04"
       },
-      "head": "f08256f95d21ab4ef6b15e3af24945d3e8f63f5a",
+      "head": "a3f728ac1ec183169bde68bf6d825f8c51c689b3",
       "outcome": "updated",
-      "reason": "Cross-reference the composite-column exception at every strict-identity statement (INV-21 opening, ColumnDef.label, DT-3/DT-4 notes, FRAG:sorting/FRAG:filter, build parse note, story notes) so agents see the carve-out before enforcing absolute identity (issue #2172).",
+      "reason": "Scope InputRow/FunctionalGroup to the DataGrid Zone 1 rightGroup (INV-22, issue #2260): filter pill row, Zone 2 topRow and Zone 3 stay bare Stack; overflow + primary FunctionalGroup is a named exception; datagrid-validate flags misuse; invariant ranges bumped to INV-22.",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-build/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at f08256f95d21ab4ef6b15e3af24945d3e8f63f5a"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-build/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at a3f728ac1ec183169bde68bf6d825f8c51c689b3"
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": {
-      "fingerprint": "8d90d017c1362db79dc0780e1b7b74010d89ddf3772f5fb91e29f50043872be6",
+      "fingerprint": "44699c525d3739ce557f62800c17458074187e0b7fab42092db9f49559e23352",
       "snapshot": {
-        "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "efa49d8f440b870e2c87dcbb01a36cfbf33724aeb04940b249e59f0826666850",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "ab4f49dcb1bacbd9aa6e837a7fad54481d520db9f0842b4b54324e5cedb5ae61",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "fbb35b72a4f48a0ee46b23f5d9c0e913363f70930ea01e9cd85d0add0bb4abe2",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "3acc47f52b50558245508c6f3f2b1fea17637eafbfbd1af8a1f3b7d62f37b12d",
+        "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "22f1344572a5ead17fe617d3d5b88183778f64d6ab4fcf4b9ba611602fc40cbd",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "d14593024b00c30c23ee643feea3ec8744e1b1c1c2fe22313d190b3f12ca5cb5",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "f67f93bc412264a34e20b4461b38b64a67f1c4edc68e7342524b7ba068da4f04",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "72aa5c7c9a0b9b6b5f0cea11f78b554b0b989ab639bec628b4edb6d71961f508",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
         "packages/ui-components/src/components/DataGrid/DataGrid.stories.tsx": "c1c52e3c778327d889e0c8741d09d4613fd9942dd065ddae4059592d3e2b505a",
         "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "f20d9c88a0a480b7c395cb0940d7b0924e9cbe4f619f7172200d662b175d8946",
         "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "42c0555b11ecc267241ae63f19293c522bc41a0c277c1d4a0e561df535eab789"
       },
-      "head": "ff7a4411bac418b958920c7199daa70635533ee4",
-      "outcome": "no-change",
-      "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
+      "head": "a3f728ac1ec183169bde68bf6d825f8c51c689b3",
+      "outcome": "updated",
+      "reason": "Scope InputRow/FunctionalGroup to the DataGrid Zone 1 rightGroup (INV-22, issue #2260): filter pill row, Zone 2 topRow and Zone 3 stay bare Stack; overflow + primary FunctionalGroup is a named exception; datagrid-validate flags misuse; invariant ranges bumped to INV-22.",
       "evidence": [
-        "Changed: packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx, packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md at a3f728ac1ec183169bde68bf6d825f8c51c689b3"
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": {
-      "fingerprint": "6c09ab68ae8740a1ba58ccb8c992128c36d846fd921569a7332c3f2c838da192",
+      "fingerprint": "c4d2b0301a180e459c44c33d6fb66c7708a70a8b2f4cab0d09a3d393ef95d08d",
       "snapshot": {
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "fbb35b72a4f48a0ee46b23f5d9c0e913363f70930ea01e9cd85d0add0bb4abe2",
-        "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "2a29faacae406a6a250b29869555b620fac9062ac080581ef5f46ca50f1e606b"
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "f67f93bc412264a34e20b4461b38b64a67f1c4edc68e7342524b7ba068da4f04",
+        "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "320e36a115e0979a92aac2a338fc31fbfc54a9e42bbc69d56d2d32449813f83e"
       },
-      "head": "f08256f95d21ab4ef6b15e3af24945d3e8f63f5a",
+      "head": "a3f728ac1ec183169bde68bf6d825f8c51c689b3",
       "outcome": "updated",
-      "reason": "Cross-reference the composite-column exception at every strict-identity statement (INV-21 opening, ColumnDef.label, DT-3/DT-4 notes, FRAG:sorting/FRAG:filter, build parse note, story notes) so agents see the carve-out before enforcing absolute identity (issue #2172).",
+      "reason": "Scope InputRow/FunctionalGroup to the DataGrid Zone 1 rightGroup (INV-22, issue #2260): filter pill row, Zone 2 topRow and Zone 3 stay bare Stack; overflow + primary FunctionalGroup is a named exception; datagrid-validate flags misuse; invariant ranges bumped to INV-22.",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at f08256f95d21ab4ef6b15e3af24945d3e8f63f5a"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md at a3f728ac1ec183169bde68bf6d825f8c51c689b3"
       ]
     },
     "source:packages/ui-components/skills/datagrid-build/SKILL.md": {
