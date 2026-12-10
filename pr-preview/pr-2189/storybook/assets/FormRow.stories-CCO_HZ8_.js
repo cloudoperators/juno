@@ -1,5 +1,0 @@
-import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{K as t,it as n}from"./iframe-CB4vTFQF.js";import{n as r,t as i}from"./FormRow.component-BKAAfnks.js";import{n as a,t as o}from"./TextInput.component-CleKpUr3.js";var s,c,l,u;function d(){return(d=e((()=>{n(),r(),a(),s=t(),c={title:`Forms/FormRow`,component:i,argTypes:{children:{control:!1,table:{type:{summary:`ReactNode`}}}}},l={args:{children:[(0,s.jsx)(o,{label:`TextInput in a FormRow`,placeholder:`Your input here…`},`1`)]}},u=[`Default`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
-  args: {
-    children: [<TextInput label="TextInput in a FormRow" placeholder="Your input here…" key="1" />]
-  }
-}`,...l.parameters?.docs?.source}}}})))()}d();export{l as Default,u as __namedExportsOrder,c as default};
