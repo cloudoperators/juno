@@ -28,6 +28,7 @@ update_json_field "filterLabels" "$FILTER_LABELS"
 update_json_field "silenceExcludedLabels" "$SILENCE_EXCLUDED_LABELS"
 update_json_field "silenceTemplates" "$SILENCE_TEMPLATES"
 update_json_field "predefinedFilters" "$PREDEFINED_FILTERS"
+update_json_field "alertJumpOffLinks" "$ALERT_JUMP_OFF_LINKS"
 
 echo "$APP_PROPS_FILE has been updated."
 
