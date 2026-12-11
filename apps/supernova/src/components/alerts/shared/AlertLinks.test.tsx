@@ -6,7 +6,7 @@
 import React from "react"
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import AlertLinks from "./AlertLinks"
+import AlertLinks, { PLAYBOOK_LINK_LABEL } from "./AlertLinks"
 import type { JumpOffLink } from "../../../App"
 
 const mockUseGlobalsAlertJumpOffLinks = vi.fn<() => JumpOffLink[]>(() => [])
@@ -20,95 +20,85 @@ describe("AlertLinks", () => {
     mockUseGlobalsAlertJumpOffLinks.mockReturnValue([])
   })
 
-  describe("Perses regional dashboard link", () => {
-    it("renders when both persesDashboard and region labels are present", () => {
-      const alert = {
-        labels: {
-          persesDashboard: "observability/dashboards/blackbox-overview",
-          region: "region-1",
-        },
-      }
+  describe("Playbook link", () => {
+    it("uses labels.playbook directly when it is a fully qualified URL", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
+      ])
+      const alert = { labels: { playbook: "https://example.com/runbook" } }
       render(<AlertLinks alert={alert} />)
-      const link = screen.getByText("Perses")
-      expect(link).toBeInTheDocument()
-      expect(link).toHaveAttribute(
-        "href",
-        "https://perses.region-1.cloud.sap/projects/observability/dashboards/blackbox-overview"
-      )
-      expect(link).toHaveAttribute("target", "_blank")
-      expect(link).toHaveAttribute("rel", "noopener noreferrer")
+      const link = screen.getByText("Playbook")
+      expect(link).toHaveAttribute("href", "https://example.com/runbook")
     })
 
-    it("does not render when persesDashboard is present but region is missing", () => {
-      const alert = {
-        labels: {
-          persesDashboard: "observability/dashboards/blackbox-overview",
-        },
-      }
+    it("renders the template URL with the relative path percent-encoded", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
+      ])
+      const alert = { labels: { playbook: "some/runbook" } }
       render(<AlertLinks alert={alert} />)
-      expect(screen.queryByText("Perses")).not.toBeInTheDocument()
+      const link = screen.getByText("Playbook")
+      expect(link).toHaveAttribute("href", "https://playbooks.example.com/some%2Frunbook")
     })
 
-    it("does not render when region is present but persesDashboard is missing", () => {
-      const alert = {
-        labels: {
-          region: "region-1",
-        },
-      }
+    it("renders only one Playbook link when labels.playbook is a full URL (no duplicate)", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
+      ])
+      const alert = { labels: { playbook: "https://other.example.com/runbook" } }
       render(<AlertLinks alert={alert} />)
-      expect(screen.queryByText("Perses")).not.toBeInTheDocument()
-    })
-  })
-
-  describe("Perses Global dashboard link", () => {
-    it("renders when persesGlobalDashboard label is present", () => {
-      const alert = {
-        labels: {
-          persesGlobalDashboard: "observability/dashboards/global-sci-logs",
-        },
-      }
-      render(<AlertLinks alert={alert} />)
-      const link = screen.getByText("Perses Global")
-      expect(link).toBeInTheDocument()
-      expect(link).toHaveAttribute(
-        "href",
-        "https://perses.global.cloud.sap/projects/observability/dashboards/global-sci-logs"
-      )
-      expect(link).toHaveAttribute("target", "_blank")
-      expect(link).toHaveAttribute("rel", "noopener noreferrer")
+      const links = screen.getAllByText("Playbook")
+      expect(links).toHaveLength(1)
+      expect(links[0]).toHaveAttribute("href", "https://other.example.com/runbook")
     })
 
-    it("does not render when persesGlobalDashboard label is missing", () => {
-      const alert = {
-        labels: {},
-      }
+    it("does not render Playbook at all when labels.playbook is absent", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
+      ])
+      const alert = { labels: {} }
       render(<AlertLinks alert={alert} />)
-      expect(screen.queryByText("Perses Global")).not.toBeInTheDocument()
+      expect(screen.queryByText("Playbook")).not.toBeInTheDocument()
     })
-  })
 
-  describe("both Perses links together", () => {
-    it("renders both links when both labels are present", () => {
-      const alert = {
-        labels: {
-          persesDashboard: "compute/dashboards/nova-health",
-          persesGlobalDashboard: "observability/dashboards/global-sci-logs",
-          region: "region-1",
-        },
-      }
+    it("does not use labels.playbook directly when it is not a valid http(s) URL", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
+      ])
+      const alert = { labels: { playbook: "http.evil://something" } }
       render(<AlertLinks alert={alert} />)
-      const regionalLink = screen.getByText("Perses")
-      const globalLink = screen.getByText("Perses Global")
-      expect(regionalLink).toBeInTheDocument()
-      expect(regionalLink).toHaveAttribute(
-        "href",
-        "https://perses.region-1.cloud.sap/projects/compute/dashboards/nova-health"
-      )
-      expect(globalLink).toBeInTheDocument()
-      expect(globalLink).toHaveAttribute(
-        "href",
-        "https://perses.global.cloud.sap/projects/observability/dashboards/global-sci-logs"
-      )
+      const link = screen.getByText("Playbook")
+      expect(link).not.toHaveAttribute("href", "http.evil://something")
+      expect(link).toHaveAttribute("href", "https://playbooks.example.com/http.evil%3A%2F%2Fsomething")
+    })
+
+    it("matches the Playbook label case-insensitively", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "playbook", url: "https://playbooks.example.com/{labels.playbook}" },
+      ])
+      const alert = { labels: { playbook: "https://example.com/runbook" } }
+      render(<AlertLinks alert={alert} />)
+      const link = screen.getByText("playbook")
+      expect(link).toHaveAttribute("href", "https://example.com/runbook")
+    })
+
+    it("does not bypass a static Playbook URL that has no {labels.playbook} placeholder", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: PLAYBOOK_LINK_LABEL, url: "https://internal-wiki.example.com/all-runbooks" },
+      ])
+      const alert = { labels: { playbook: "https://other.example.com/runbook" } }
+      render(<AlertLinks alert={alert} />)
+      const link = screen.getByText(PLAYBOOK_LINK_LABEL)
+      expect(link).toHaveAttribute("href", "https://other.example.com/runbook")
+    })
+
+    it("does not render a static Playbook URL when labels.playbook is absent", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: PLAYBOOK_LINK_LABEL, url: "https://internal-wiki.example.com/all-runbooks" },
+      ])
+      const alert = { labels: {} }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText(PLAYBOOK_LINK_LABEL)).not.toBeInTheDocument()
     })
   })
 

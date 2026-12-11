@@ -10,8 +10,22 @@ import { useGlobalsAlertJumpOffLinks } from "../../StoreProvider"
 import { resolveJumpOffLinkUrl } from "../../../lib/utils"
 import type { JumpOffLink } from "../../../App"
 
+// Label name that triggers direct-URL resolution for the playbook label.
+export const PLAYBOOK_LINK_LABEL = "Playbook"
+
+const isValidHttpUrl = (url: string): boolean => {
+  try {
+    const { protocol } = new URL(url)
+    return protocol === "https:" || protocol === "http:"
+  } catch {
+    return false
+  }
+}
+
 const AlertLinks = ({ alert, className }: any) => {
   const alertJumpOffLinks = useGlobalsAlertJumpOffLinks()
+  const playbookUrl = alert?.labels?.playbook
+  const playbookLabelLower = PLAYBOOK_LINK_LABEL.toLowerCase()
 
   return (
     <Stack gap="3" className={className}>
@@ -26,109 +40,24 @@ const AlertLinks = ({ alert, className }: any) => {
           Prometheus
         </a>
       )}
-      {alert?.labels?.playbook && (
-        <a
-          className="underline"
-          href={
-            alert.labels.playbook.startsWith("http")
-              ? alert.labels.playbook
-              : `https://operations.global.cloud.sap/${alert.labels.playbook}`
-          }
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Playbook
-        </a>
-      )}
-      {alert?.labels?.kibana && (
-        <a
-          className="underline"
-          href={`https://logs.${alert?.labels?.region}.cloud.sap/${alert?.labels?.kibana}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Logs
-        </a>
-      )}
-      {alert?.labels?.persesDashboard && alert?.labels?.region && (
-        <a
-          className="underline"
-          href={`https://perses.${alert?.labels?.region}.cloud.sap/projects/${alert?.labels?.persesDashboard}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Perses
-        </a>
-      )}
-      {alert?.labels?.persesGlobalDashboard && (
-        <a
-          className="underline"
-          href={`https://perses.global.cloud.sap/projects/${alert?.labels?.persesGlobalDashboard}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Perses Global
-        </a>
-      )}
-      {alert?.labels?.dashboard && (
-        <a
-          className="underline"
-          href={`https://plutono.${alert?.labels?.region}.cloud.sap/d/${alert?.labels?.dashboard}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Plutono
-        </a>
-      )}
-      {alert?.labels?.spc && (
-        <a
-          className="underline"
-          href={`https://spc.ondemand.com/ticket_create/?${alert?.labels?.spc}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          SPC Ticket
-        </a>
-      )}
-      {alert?.labels?.sentry && (
-        <a
-          className="underline"
-          href={`https://sentry.${alert?.labels?.region}.cloud.sap/monsoon/${alert?.labels?.sentry}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Sentry
-        </a>
-      )}
-      {alert?.labels?.cloudops && (
-        <a
-          className="underline"
-          href={`https://dashboard.${alert?.labels?.region}.cloud.sap/ccadmin/cloud_admin/cloudops#/universal-search/${alert?.labels?.cloudops}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          CloudOps
-        </a>
-      )}
-      {alert?.labels?.report && (
-        <a
-          className="underline"
-          href={`https://dashboard.${alert?.labels?.region}.cloud.sap/${alert?.labels?.report}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Report
-        </a>
-      )}
+      {(alertJumpOffLinks ?? []).map((link: JumpOffLink) => {
+        const isPlaybook = link.label.toLowerCase() === playbookLabelLower
+        if (isPlaybook && !playbookUrl) return null
+        const href = isPlaybook && isValidHttpUrl(playbookUrl) ? playbookUrl : resolveJumpOffLinkUrl(link.url, alert)
+        if (!href) return null
+        return (
+          <a
+            key={`${link.url}-${link.label}`}
+            className="underline"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {link.label}
+          </a>
+        )
+      })}
       {alert?.annotations?.mail_subject && (
         <a
           className="underline"
@@ -141,22 +70,6 @@ const AlertLinks = ({ alert, className }: any) => {
           Email Owner
         </a>
       )}
-      {(alertJumpOffLinks ?? []).map((link: JumpOffLink) => {
-        const resolvedUrl = resolveJumpOffLinkUrl(link.url, alert)
-        if (!resolvedUrl) return null
-        return (
-          <a
-            key={`${link.url}-${link.label}`}
-            className="underline"
-            href={resolvedUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {link.label}
-          </a>
-        )
-      })}
     </Stack>
   )
 }
