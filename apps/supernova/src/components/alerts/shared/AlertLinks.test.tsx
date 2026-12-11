@@ -31,7 +31,7 @@ describe("AlertLinks", () => {
       expect(link).toHaveAttribute("href", "https://example.com/runbook")
     })
 
-    it("does not render the static link when labels.playbook is a relative path", () => {
+    it("renders the template URL with the relative path percent-encoded", () => {
       mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
         { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
       ])
