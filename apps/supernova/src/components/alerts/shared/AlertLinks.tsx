@@ -24,6 +24,8 @@ const isValidHttpUrl = (url: string): boolean => {
 
 const AlertLinks = ({ alert, className }: any) => {
   const alertJumpOffLinks = useGlobalsAlertJumpOffLinks()
+  const playbookUrl = alert?.labels?.playbook
+  const playbookLabelLower = PLAYBOOK_LINK_LABEL.toLowerCase()
 
   return (
     <Stack gap="3" className={className}>
@@ -39,8 +41,7 @@ const AlertLinks = ({ alert, className }: any) => {
         </a>
       )}
       {(alertJumpOffLinks ?? []).map((link: JumpOffLink) => {
-        const playbookUrl = alert?.labels?.playbook
-        const isPlaybook = link.label.toLowerCase() === PLAYBOOK_LINK_LABEL.toLowerCase()
+        const isPlaybook = link.label.toLowerCase() === playbookLabelLower
         if (isPlaybook && !playbookUrl) return null
         const href = isPlaybook && isValidHttpUrl(playbookUrl) ? playbookUrl : resolveJumpOffLinkUrl(link.url, alert)
         if (!href) return null
