@@ -40,8 +40,10 @@ const AlertLinks = ({ alert, className }: any) => {
       )}
       {(alertJumpOffLinks ?? []).map((link: JumpOffLink) => {
         const playbookUrl = alert?.labels?.playbook
+        const isPlaybook = link.label.toLowerCase() === PLAYBOOK_LINK_LABEL.toLowerCase()
+        if (isPlaybook && !playbookUrl) return null
         const href =
-          link.label.toLowerCase() === PLAYBOOK_LINK_LABEL.toLowerCase() && playbookUrl && isValidHttpUrl(playbookUrl)
+          isPlaybook && isValidHttpUrl(playbookUrl)
             ? playbookUrl
             : resolveJumpOffLinkUrl(link.url, alert)
         if (!href) return null
