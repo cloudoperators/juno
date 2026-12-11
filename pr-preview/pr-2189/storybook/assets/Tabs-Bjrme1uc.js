@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{a as t}from"./TabList.component-DA0XeWe0.js";function n(){return(n=e((()=>{t()})))()}export{n as t};
