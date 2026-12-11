@@ -69,6 +69,7 @@ describe("AlertLinks", () => {
       render(<AlertLinks alert={alert} />)
       const link = screen.getByText("Playbook")
       expect(link).not.toHaveAttribute("href", "http.evil://something")
+      expect(link).toHaveAttribute("href", "https://playbooks.example.com/http.evil%3A%2F%2Fsomething")
     })
 
     it("matches the Playbook label case-insensitively", () => {
