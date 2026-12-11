@@ -42,6 +42,24 @@ Prop reference for the DataGrid components referenced by
 
 No props beyond `children` and `className`. Use only for Zone 2 and Zone 3.
 
+### InputRow
+
+Layout wrapper that arranges loosely related, independent controls (`FunctionalGroup`s, `InputGroup`s, buttons) side by side with `gap-2`. In a DataGrid it is used only for the Zone 1 rightGroup (`INV-22`).
+
+| Prop        | Type        | Notes                                                |
+| ----------- | ----------- | ---------------------------------------------------- |
+| `className` | `string`    | Extra classes, e.g. `jn:flex-wrap` to allow wrapping |
+| `children`  | `ReactNode` | Controls to arrange                                  |
+
+### FunctionalGroup
+
+Layout wrapper for a tightly coupled control whose parts act as one unit, with `gap-0.5`. In a DataGrid it is used only for the Zone 1 sort control (`Select` + `SortButton`) and, as a named exception, the co-located overflow-menu + primary-action pair (`INV-22`).
+
+| Prop        | Type        | Notes            |
+| ----------- | ----------- | ---------------- |
+| `className` | `string`    | Extra classes    |
+| `children`  | `ReactNode` | Coupled controls |
+
 ### TabBar / TabBarItem (predefined filter tabs)
 
 Used only for Zone 1 predefined filter tabs (`FRAG:filter-tabs`). See `INV-18`/`INV-19`/`INV-20`.

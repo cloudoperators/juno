@@ -19,7 +19,7 @@ Decision Trees, not by judgement.
 ## Source of truth — do not restate
 
 All structural rules live in the **datagrid-spec** skill (`requires: [datagrid-spec]`):
-Input Schema, Decision Trees `DT-1`…`DT-9`, Invariants `INV-1`…`INV-21`, the
+Input Schema, Decision Trees `DT-1`…`DT-9`, Invariants `INV-1`…`INV-22`, the
 Fragment Library, and the Component Props Reference. Read
 `../datagrid-spec/references/datagrid-spec.md` before emitting anything. This skill adds
 only the build-specific procedure. If you are tempted to write a structural rule
@@ -113,6 +113,6 @@ After the code block, append a **Setup Notes** section:
 
 ## Self-check before returning
 
-The output must satisfy every Invariant (`INV-1`…`INV-21`). If a requirement
+The output must satisfy every Invariant (`INV-1`…`INV-22`). If a requirement
 cannot be met with the documented components (`INV-17`), say so explicitly and
 leave that part to the consuming component.
