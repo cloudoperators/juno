@@ -14,7 +14,7 @@ A single component family under `src/components/` (e.g. `Button`, `Select`, `Des
 
 1. **Gather** every file belonging to the family: component source, `index.ts`, tests, stories, and any colocated `.css` / `.module.css` files. Include related sub-components, which live in their own sibling directories sharing a name prefix (e.g. for `DescriptionList`, also `DescriptionTerm` and `DescriptionDefinition`).
 2. **Read** all gathered files before forming any conclusion.
-3. **Apply every check** defined in [component-checks.md](component-checks.md) in **deep (single-component) mode**. Deep mode means the Depth Constraint's deep behaviour applies: consuming-component validation is in scope — look across the wider codebase (`apps/`, other packages) for call sites and flag any the current interface would break.
+3. **Apply every check** defined in [component-checks.md](component-checks.md) in **deep (single-component) mode**. Deep mode means the Depth Constraint's deep behaviour applies: consuming-component validation is in scope — look across the wider codebase (`apps/`, other packages) for call sites and flag any the current interface would break. The **Skill Drift** check also runs in this mode — search `skills/` for skills that own or reference the component (via each `-spec`'s `sources:` frontmatter first, then a name search) and flag divergence between what those skills assert and the component's actual API and behaviour.
 4. **Verify before asserting.** Apply the Verification Requirement from `component-checks.md`: any claim about TypeScript type compatibility or runtime behaviour must be confirmed empirically (`tsc --noEmit` / a test run) before being stated as fact, or else labelled "unverified — worth a quick check". Apply the same filter to any findings gathered from delegated work before relaying them.
 
 ## Report Format
@@ -28,5 +28,6 @@ After all check sections, add a **Summary** — one entry per topic below, each 
 - **Accessibility**
 - **Stories**
 - **Tests**
+- **Skill Drift** — name the owning and referencing skills, or state that there are none; summarise any divergence, conflict, duplication, or redundancy found.
 
 Close with a **Verdict**: a one- or two-sentence overall assessment of component quality.

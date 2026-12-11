@@ -120,13 +120,36 @@ Flag props that are not demonstrated in any story — a prop with no story cover
 
 ---
 
+### Skill Drift
+
+**Deep mode only** (see the Depth Constraint). Skills shipped with the package live under `skills/` and are managed by TanStack Intent. Intent tracks skill files against one another, but nothing tracks a skill's content against the component it describes — so a skill can silently drift from the component's actual API and behaviour. This check closes that gap.
+
+This analysis has no diff: it reports the component's current divergence from the skills, which may predate the change under review rather than having been introduced by it. The goal is to surface drift wherever it exists, not to attribute it to a particular edit.
+
+Skills are organised by **topic**, not strictly one-per-component: a topic may be a single component (`status/`, `datagrid/`) or a cross-cutting concern spanning several (`semantic-variants/`, `messages-and-notifications/`). Each `-spec` skill's `SKILL.md` carries a `sources:` frontmatter list naming the component files it documents — this is the primary, reliable anchor for relating a component to a skill. A plain name search across `skills/` is a secondary sweep to catch references outside `sources:`.
+
+Perform, in order:
+
+1. **Owning skills.** Determine whether any `-spec` skill lists a file under `src/components/<Component>/` in its `sources:`. If so, this component owns (or is a primary subject of) that skill.
+2. **Referencing skills.** Determine whether any _other_ topic's skill names the component or its files — via `sources:` first, then a name search across `skills/`. A component can be referenced by a topic skill (e.g. `semantic-variants`, `messages-and-notifications`) without owning a directory of its own. The sweep is for rule-bearing component and topic skills; incidental name mentions, and non-component meta skills (e.g. `ux-docs`), are not references for this purpose.
+3. **Drift.** For every owning and referencing skill found, compare the rules the skill asserts — prop API, accepted values, invariants, copy defaults, placement rules — against the component source already read in this analysis. For a cross-cutting topic skill that names many components, compare only the rules that pertain to this component, not the whole spec. Flag every divergence between what the skill states and what the component actually does. Do not assume which side is correct: a `-spec` generally encodes intended design, so a divergence may mean either the component has drifted from its spec (a component defect) or the spec is stale (the skill needs updating). Report the divergence and both readings, and leave the judgment to the maintainer.
+4. **Conflicts.** Within and across the affected skills, flag contradictions (two skills stating incompatible rules for the same component), duplications, and redundancies (the same rule restated where it should be cited from a single `-spec`).
+
+Apply the Verification Requirement: any claim about the component's current API or behaviour must be confirmed against the source, never asserted from the skill text alone.
+
+A component owning no skill, and being referenced by none, is normal — only a few components have skills by design. Absence is informational and never a finding. Always report the result even when clean: state explicitly that the component owns no skills and is referenced by none when that is the case.
+
+This check is read-only and reports drift only. Remediation goes through the TanStack Intent maintainer workflow (`pnpm exec intent …`); never hand-edit skills under `skills/` to resolve a drift finding.
+
+---
+
 ## Severity Guide
 
-| Level        | When to use                                                                                                                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Critical** | Broken or non-functional behaviour: missing `useId` in an ID-generating component, an inaccessible interaction element, a prop defined but silently ignored in render, a Rules of Hooks violation |
-| **Moderate** | Missing required convention: no identifier class, no `...props` spread without justification, missing `index.ts` export, external CSS conflicting with Tailwind                                   |
-| **Minor**    | Style/naming inconsistency, undocumented group marker, missing story, test quality issue, unused import                                                                                           |
+| Level        | When to use                                                                                                                                                                                                                        |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Critical** | Broken or non-functional behaviour: missing `useId` in an ID-generating component, an inaccessible interaction element, a prop defined but silently ignored in render, a Rules of Hooks violation                                  |
+| **Moderate** | Missing required convention: no identifier class, no `...props` spread without justification, missing `index.ts` export, external CSS conflicting with Tailwind, a skill that contradicts the component's current API or behaviour |
+| **Minor**    | Style/naming inconsistency, undocumented group marker, missing story, test quality issue, unused import, duplicated or redundant rule across skills                                                                                |
 
 ---
 
@@ -145,6 +168,6 @@ If verification is not feasible, label the finding explicitly as "unverified —
 
 Checks run in one of two modes. Each consuming skill declares which mode it operates in.
 
-**Horizontal (shallow) mode** — used when auditing many components at once. Flag only what is directly and unambiguously observable from reading the component's own files. Do not follow import chains, do not search the wider codebase for call sites (consuming-component validation is out of scope here), and do not make inferences that require running code to confirm.
+**Horizontal (shallow) mode** — used when auditing many components at once. Flag only what is directly and unambiguously observable from reading the component's own files. Do not follow import chains, do not search the wider codebase for call sites (consuming-component validation is out of scope here), and do not make inferences that require running code to confirm. The Skill Drift check does not run in this mode.
 
-**Deep (single-component) mode** — used when analysing one named component family. In addition to the checks above, consuming-component validation is in scope: search `apps/`, other packages, and any location outside the component's own directory for usages of each component in the family. For each call site, check whether the props it passes are still valid against the current interface, whether any removed or renamed props would silently break it, and whether behavioural changes identified elsewhere in the analysis would affect the consumer's expected outcome. Flag any call site that appears broken or materially at risk.
+**Deep (single-component) mode** — used when analysing one named component family. In addition to the checks above, consuming-component validation is in scope: search `apps/`, other packages, and any location outside the component's own directory for usages of each component in the family. For each call site, check whether the props it passes are still valid against the current interface, whether any removed or renamed props would silently break it, and whether behavioural changes identified elsewhere in the analysis would affect the consumer's expected outcome. Flag any call site that appears broken or materially at risk. The Skill Drift check also runs only in this mode: it searches `skills/` for skills that own or reference the component.
