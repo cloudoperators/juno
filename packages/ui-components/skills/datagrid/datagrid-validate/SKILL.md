@@ -18,7 +18,7 @@ This skill never defines what is correct — it only checks, locates, and explai
 ## Source of truth — do not restate
 
 All structural rules live in the **datagrid-spec** skill (`requires: [datagrid-spec]`):
-Input Schema, Decision Trees `DT-1`…`DT-9`, Invariants `INV-1`…`INV-21`. Read
+Input Schema, Decision Trees `DT-1`…`DT-9`, Invariants `INV-1`…`INV-22`. Read
 `../datagrid-spec/references/datagrid-spec.md` first. Cite these IDs in every finding. If
 a check is not backed by a spec rule, it is not a finding — do not invent rules.
 
@@ -33,8 +33,11 @@ a check is not backed by a spec rule, it is not a finding — do not invent rule
    rendering.
 3. **Diff expected vs. actual.** Every divergence from a Decision-Tree output is a
    finding, tagged with the `DT-n` that produced the expectation.
-4. **Assert the Invariants.** Check `INV-1`…`INV-21` directly against the code.
-   These hold unconditionally and need no reconstructed spec.
+4. **Assert the Invariants.** Check `INV-1`…`INV-22` directly against the code.
+   These hold unconditionally and need no reconstructed spec. For `INV-22`,
+   locate every `InputRow` and `FunctionalGroup` in the DataGrid tree and flag
+   each one outside the Zone 1 rightGroup as an error (for example around
+   filter + search, the filter pills, or any Zone 3 group).
 
 ## Finding format
 
@@ -52,7 +55,7 @@ One entry per violation:
 ## Reporting rules
 
 - Rank **errors** before **warnings**; within a severity, group by rule ID.
-- Report a clean pass explicitly — e.g. "Conforms to DataGridSpec; `INV-1`…`INV-21`
+- Report a clean pass explicitly — e.g. "Conforms to DataGridSpec; `INV-1`…`INV-22`
   hold and the structure matches `DT-1`…`DT-9`." Never answer with silence.
 - Validation **reports**, it does not regenerate. Give the minimal fix per
   finding; do not rewrite the whole implementation. If the user then wants it
