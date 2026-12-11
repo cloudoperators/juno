@@ -1,5 +1,15 @@
 # @cloudoperators/juno-app-supernova
 
+## 0.20.26
+
+### Patch Changes
+
+- 109acc0: Add `alertJumpOffLinks` appProp to enable dynamic jump-off links in alerts. Accepts an array of `{ label, url }` objects where the URL supports `{labels.xxx}` and `{annotations.xxx}` placeholders resolved per alert at render time.
+- Updated dependencies [3e27c76]
+- Updated dependencies [3e27c76]
+  - @cloudoperators/juno-ui-components@9.13.0
+  - @cloudoperators/juno-messages-provider@0.2.67
+
 ## 0.20.25
 
 ### Patch Changes
