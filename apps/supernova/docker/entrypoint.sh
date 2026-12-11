@@ -21,14 +21,23 @@ update_json_field() {
   fi
 }
 
+# Function to update JSON fields that expect a JSON value (array or object) using jq
+update_json_field_raw() {
+  field="$1"
+  value="$2"
+  if [ -n "$value" ]; then
+    jq --argjson v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >tmp.json && mv tmp.json "$APP_PROPS_FILE"
+  fi
+}
+
 # Update fields if corresponding environment variables are set
 update_json_field "endpoint" "$ENDPOINT"
 update_json_field "theme" "$THEME"
-update_json_field "filterLabels" "$FILTER_LABELS"
-update_json_field "silenceExcludedLabels" "$SILENCE_EXCLUDED_LABELS"
-update_json_field "silenceTemplates" "$SILENCE_TEMPLATES"
-update_json_field "predefinedFilters" "$PREDEFINED_FILTERS"
-update_json_field "alertJumpOffLinks" "$ALERT_JUMP_OFF_LINKS"
+update_json_field_raw "filterLabels" "$FILTER_LABELS"
+update_json_field_raw "silenceExcludedLabels" "$SILENCE_EXCLUDED_LABELS"
+update_json_field_raw "silenceTemplates" "$SILENCE_TEMPLATES"
+update_json_field_raw "predefinedFilters" "$PREDEFINED_FILTERS"
+update_json_field_raw "alertJumpOffLinks" "$ALERT_JUMP_OFF_LINKS"
 
 echo "$APP_PROPS_FILE has been updated."
 
