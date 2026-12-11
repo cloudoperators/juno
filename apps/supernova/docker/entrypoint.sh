@@ -22,11 +22,16 @@ update_json_field() {
 }
 
 # Function to update JSON fields that expect a JSON value (array or object) using jq
+# Falls back to treating the value as a plain string if it is not valid JSON.
 update_json_field_raw() {
   field="$1"
   value="$2"
   if [ -n "$value" ]; then
-    jq --argjson v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >tmp.json && mv tmp.json "$APP_PROPS_FILE"
+    if echo "$value" | jq -e . >/dev/null 2>&1; then
+      jq --argjson v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >tmp.json && mv tmp.json "$APP_PROPS_FILE"
+    else
+      jq --arg v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >tmp.json && mv tmp.json "$APP_PROPS_FILE"
+    fi
   fi
 }
 
