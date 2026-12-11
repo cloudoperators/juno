@@ -7,8 +7,10 @@ import React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { FunctionalGroup } from "./index"
 import { Button } from "../Button"
-import { PopupMenu, PopupMenuOptions, PopupMenuItem, PopupMenuToggle } from "../PopupMenu"
-import { PortalProvider } from "../PortalProvider"
+import { Select } from "../Select"
+import { SelectOption } from "../SelectOption"
+import { SortButton } from "../SortButton"
+import { TextInput } from "../TextInput"
 
 const meta: Meta<typeof FunctionalGroup> = {
   title: "Layout/FunctionalGroup",
@@ -38,24 +40,33 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          "A FunctionalGroup couples controls that act as one unit, here an overflow menu sitting right beside its primary action.",
+          "A FunctionalGroup couples controls that act as one unit: here a sort select and its direction button. Without the select, the direction button has nothing to sort.",
       },
     },
   },
   render: () => (
-    <PortalProvider>
-      <FunctionalGroup>
-        <PopupMenu>
-          <PopupMenuToggle as={React.Fragment}>
-            <Button icon="moreVert" title="More actions" />
-          </PopupMenuToggle>
-          <PopupMenuOptions>
-            <PopupMenuItem label="Export CSV" />
-            <PopupMenuItem label="Refresh all" />
-          </PopupMenuOptions>
-        </PopupMenu>
-        <Button label="Create" variant="primary" className="jn:whitespace-nowrap" />
-      </FunctionalGroup>
-    </PortalProvider>
+    <FunctionalGroup>
+      <Select width="auto" label="Sort by" className="jn:min-w-40">
+        <SelectOption value="name" label="Name" />
+        <SelectOption value="status" label="Status" />
+      </Select>
+      <SortButton />
+    </FunctionalGroup>
+  ),
+}
+
+export const InputWithApplyButton: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: "An input paired with the button that applies its value. Either part alone has no purpose.",
+      },
+    },
+  },
+  render: () => (
+    <FunctionalGroup>
+      <TextInput label="Page size" width="auto" />
+      <Button label="Apply" />
+    </FunctionalGroup>
   ),
 }
