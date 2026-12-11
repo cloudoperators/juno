@@ -43,8 +43,8 @@ EOF
 
 COPY --from=build /app/apps/supernova/build /usr/share/nginx/html/
 
-COPY apps/greenhouse/docker/nginx.conf /etc/nginx/conf.d/default.conf
-COPY apps/greenhouse/docker/entrypoint.sh /usr/local/bin/entrypoint.sh 
+COPY apps/supernova/docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY apps/supernova/docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
