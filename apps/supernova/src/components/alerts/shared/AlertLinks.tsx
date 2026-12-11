@@ -10,6 +10,15 @@ import { useGlobalsAlertJumpOffLinks } from "../../StoreProvider"
 import { resolveJumpOffLinkUrl } from "../../../lib/utils"
 import type { JumpOffLink } from "../../../App"
 
+const isValidHttpUrl = (url: string): boolean => {
+  try {
+    const { protocol } = new URL(url)
+    return protocol === "https:" || protocol === "http:"
+  } catch {
+    return false
+  }
+}
+
 const AlertLinks = ({ alert, className }: any) => {
   const alertJumpOffLinks = useGlobalsAlertJumpOffLinks()
 
@@ -27,9 +36,10 @@ const AlertLinks = ({ alert, className }: any) => {
         </a>
       )}
       {(alertJumpOffLinks ?? []).map((link: JumpOffLink) => {
+        const playbookUrl = alert?.labels?.playbook
         const href =
-          link.label === "Playbook" && alert?.labels?.playbook?.startsWith("http")
-            ? alert.labels.playbook
+          link.label === "Playbook" && playbookUrl && isValidHttpUrl(playbookUrl)
+            ? playbookUrl
             : resolveJumpOffLinkUrl(link.url, alert)
         if (!href) return null
         return (
