@@ -34,3 +34,7 @@ claude.md
 
 # Local toolchain managers (personal; CI uses .nvmrc)
 .tool-versions
+
+# BRD and output artifacts
+.brd/
+output/
