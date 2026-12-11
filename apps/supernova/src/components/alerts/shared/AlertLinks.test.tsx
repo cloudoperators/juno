@@ -60,6 +60,16 @@ describe("AlertLinks", () => {
       render(<AlertLinks alert={alert} />)
       expect(screen.queryByText("Playbook")).not.toBeInTheDocument()
     })
+
+    it("does not use labels.playbook directly when it is not a valid http(s) URL", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Playbook", url: "https://playbooks.example.com/{labels.playbook}" },
+      ])
+      const alert = { labels: { playbook: "http.evil://something" } }
+      render(<AlertLinks alert={alert} />)
+      const link = screen.getByText("Playbook")
+      expect(link).not.toHaveAttribute("href", "http.evil://something")
+    })
   })
 
   describe("alertJumpOffLinks (dynamic links)", () => {
