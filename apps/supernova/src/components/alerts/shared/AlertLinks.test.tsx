@@ -80,6 +80,25 @@ describe("AlertLinks", () => {
       const link = screen.getByText("playbook")
       expect(link).toHaveAttribute("href", "https://example.com/runbook")
     })
+
+    it("does not bypass a static Playbook URL that has no {labels.playbook} placeholder", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: PLAYBOOK_LINK_LABEL, url: "https://internal-wiki.example.com/all-runbooks" },
+      ])
+      const alert = { labels: { playbook: "https://other.example.com/runbook" } }
+      render(<AlertLinks alert={alert} />)
+      const link = screen.getByText(PLAYBOOK_LINK_LABEL)
+      expect(link).toHaveAttribute("href", "https://other.example.com/runbook")
+    })
+
+    it("does not render a static Playbook URL when labels.playbook is absent", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: PLAYBOOK_LINK_LABEL, url: "https://internal-wiki.example.com/all-runbooks" },
+      ])
+      const alert = { labels: {} }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText(PLAYBOOK_LINK_LABEL)).not.toBeInTheDocument()
+    })
   })
 
   describe("alertJumpOffLinks (dynamic links)", () => {
