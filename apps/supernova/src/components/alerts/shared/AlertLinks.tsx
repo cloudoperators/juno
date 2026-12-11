@@ -10,6 +10,9 @@ import { useGlobalsAlertJumpOffLinks } from "../../StoreProvider"
 import { resolveJumpOffLinkUrl } from "../../../lib/utils"
 import type { JumpOffLink } from "../../../App"
 
+// Label name that triggers direct-URL resolution for the playbook label.
+export const PLAYBOOK_LINK_LABEL = "Playbook"
+
 const isValidHttpUrl = (url: string): boolean => {
   try {
     const { protocol } = new URL(url)
@@ -38,7 +41,7 @@ const AlertLinks = ({ alert, className }: any) => {
       {(alertJumpOffLinks ?? []).map((link: JumpOffLink) => {
         const playbookUrl = alert?.labels?.playbook
         const href =
-          link.label === "Playbook" && playbookUrl && isValidHttpUrl(playbookUrl)
+          link.label.toLowerCase() === PLAYBOOK_LINK_LABEL.toLowerCase() && playbookUrl && isValidHttpUrl(playbookUrl)
             ? playbookUrl
             : resolveJumpOffLinkUrl(link.url, alert)
         if (!href) return null

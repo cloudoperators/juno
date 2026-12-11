@@ -6,7 +6,7 @@
 import React from "react"
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import AlertLinks from "./AlertLinks"
+import AlertLinks, { PLAYBOOK_LINK_LABEL } from "./AlertLinks"
 import type { JumpOffLink } from "../../../App"
 
 const mockUseGlobalsAlertJumpOffLinks = vi.fn<() => JumpOffLink[]>(() => [])
@@ -23,7 +23,7 @@ describe("AlertLinks", () => {
   describe("Playbook link", () => {
     it("uses labels.playbook directly when it is a fully qualified URL", () => {
       mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
-        { label: "Playbook", url: "https://playbooks.example.com/{labels.playbook}" },
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
       ])
       const alert = { labels: { playbook: "https://example.com/runbook" } }
       render(<AlertLinks alert={alert} />)
@@ -33,7 +33,7 @@ describe("AlertLinks", () => {
 
     it("does not render the static link when labels.playbook is a relative path", () => {
       mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
-        { label: "Playbook", url: "https://playbooks.example.com/{labels.playbook}" },
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
       ])
       const alert = { labels: { playbook: "some/runbook" } }
       render(<AlertLinks alert={alert} />)
@@ -43,7 +43,7 @@ describe("AlertLinks", () => {
 
     it("renders only one Playbook link when labels.playbook is a full URL (no duplicate)", () => {
       mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
-        { label: "Playbook", url: "https://playbooks.example.com/{labels.playbook}" },
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
       ])
       const alert = { labels: { playbook: "https://other.example.com/runbook" } }
       render(<AlertLinks alert={alert} />)
@@ -54,7 +54,7 @@ describe("AlertLinks", () => {
 
     it("does not render Playbook at all when labels.playbook is absent", () => {
       mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
-        { label: "Playbook", url: "https://playbooks.example.com/{labels.playbook}" },
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
       ])
       const alert = { labels: {} }
       render(<AlertLinks alert={alert} />)
@@ -63,12 +63,22 @@ describe("AlertLinks", () => {
 
     it("does not use labels.playbook directly when it is not a valid http(s) URL", () => {
       mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
-        { label: "Playbook", url: "https://playbooks.example.com/{labels.playbook}" },
+        { label: PLAYBOOK_LINK_LABEL, url: "https://playbooks.example.com/{labels.playbook}" },
       ])
       const alert = { labels: { playbook: "http.evil://something" } }
       render(<AlertLinks alert={alert} />)
       const link = screen.getByText("Playbook")
       expect(link).not.toHaveAttribute("href", "http.evil://something")
+    })
+
+    it("matches the Playbook label case-insensitively", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "playbook", url: "https://playbooks.example.com/{labels.playbook}" },
+      ])
+      const alert = { labels: { playbook: "https://example.com/runbook" } }
+      render(<AlertLinks alert={alert} />)
+      const link = screen.getByText("playbook")
+      expect(link).toHaveAttribute("href", "https://example.com/runbook")
     })
   })
 
