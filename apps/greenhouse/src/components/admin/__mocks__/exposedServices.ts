@@ -35,13 +35,13 @@ export const mockExposedServices: MockPluginsWithExposedServicesResponse = {
       status: {
         description: "A test plugin with multiple services exposed via Greenhouse",
         exposedServices: {
-          "https://demo-service1.sci.greenhouse-qa.eu-nl-1.cloud.sap": {
+          "https://demo-service1.sci.greenhouse-qa.eu-nl-1.example.com": {
             name: "service1",
             namespace: "multi-service",
             port: 8080,
             type: "service",
           },
-          "https://demo-service2.sci.greenhouse-qa.eu-nl-1.cloud.sap": {
+          "https://demo-service2.sci.greenhouse-qa.eu-nl-1.example.com": {
             name: "service2",
             namespace: "multi-service",
             port: 9090,
