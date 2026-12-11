@@ -3,9 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import type { InitialFilters } from "../../Shell"
 import { PluginPresetSearchParams } from "../../routes/admin/plugin-presets"
-import { FilterSettings } from "./common/types"
-import { SELECTED_FILTER_PREFIX } from "./constants"
+import { FilterSettings, SelectedFilter } from "./common/types"
+import { FILTER_IDS, SELECTED_FILTER_PREFIX } from "./constants"
 import { Cluster, PluginPreset } from "./types/k8sTypes"
 
 // Get the "Ready" condition from a PluginPreset
@@ -126,4 +127,26 @@ export const getSafeExternalUrl = (url: string) => {
     return null
   }
   return null
+}
+
+/**
+ * Build the default filters applied on first load of an admin tab.
+ * All entries in appProps.initialFilters are applied directly.
+ * Falls back to the user's support groups from the auth token if no support-group
+ * filter is present in initialFilters.
+ */
+export const getDefaultFilters = (
+  initialFilters: InitialFilters | undefined,
+  userSupportGroups: string[]
+): SelectedFilter[] => {
+  const filters: SelectedFilter[] = Object.entries(initialFilters ?? {}).flatMap(([id, values]) =>
+    (values ?? []).map((value) => ({ id, value }))
+  )
+
+  const hasSupportGroup = filters.some((f) => f.id === FILTER_IDS.SUPPORT_GROUP)
+  if (!hasSupportGroup) {
+    filters.push(...userSupportGroups.map((value) => ({ id: FILTER_IDS.SUPPORT_GROUP, value })))
+  }
+
+  return filters
 }

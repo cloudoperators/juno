@@ -54,6 +54,20 @@ These are the customizable application properties (appProps) that you can define
   **Note:** This is ignored if `mockAuth` is set.
 - **basePath** (optional, default: `/`):  
   Specifies the root path under which the application is served. Useful for deploying the app to a subdirectory. If not provided, defaults to the root path `/`.
+- **initialFilters** (optional): `Record<string, string[]>`. Pre-applies one or more filters when a tab is visited for the first time. Each key is a filter ID (camelCase) and each value is a list of filter values to activate. If no `supportGroup` key is present, the signed-in user's support groups are used as the default. The filter IDs accepted by each page are:
+  - **Clusters**: `supportGroup`, `clusterType`, `region`
+  - **Plugin Presets**: `supportGroup`, `pluginPresetDefinition`
+  - **Exposed Services**: `supportGroup`, `cluster`, `plugin`
+
+  Example:
+  ```json
+  {
+    "initialFilters": {
+      "supportGroup": ["sci-admin", "sci-ops"],
+      "region": ["eu-de-1"]
+    }
+  }
+  ```
 
 ## Contributing
 
