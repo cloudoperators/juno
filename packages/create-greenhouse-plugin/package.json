@@ -36,7 +36,7 @@
   "devDependencies": {
     "@cloudoperators/juno-config": "workspace:*",
     "@types/node": "26.6.6",
-    "create-vite": "9.3.4",
+    "create-vite": "9.4.0",
     "typescript": "6.0.3",
     "vitest": "5.1.1"
   }
