@@ -18,7 +18,7 @@
   "peerDependencies": {
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "zustand": "5.0.16"
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@cloudoperators/juno-config": "workspace:*",
@@ -30,10 +30,10 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "6.0.3",
-    "vite": "8.3.8",
+    "vite": "8.4.1",
     "vite-plugin-dts": "5.1.2",
     "vitest": "5.1.1",
-    "zustand": "5.0.16"
+    "zustand": "5.1.0"
   },
   "dependencies": {
     "@cloudoperators/juno-ui-components": "workspace:*"
