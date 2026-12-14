@@ -89,8 +89,8 @@ describe("ExposedServicesDataGrid", () => {
     const service1Link = screen.getByRole("link", { name: /service1/i })
     const service2Link = screen.getByRole("link", { name: /service2/i })
 
-    expect(service1Link).toHaveAttribute("href", "https://demo-service1.sci.greenhouse-qa.eu-nl-1.cloud.sap/")
-    expect(service2Link).toHaveAttribute("href", "https://demo-service2.sci.greenhouse-qa.eu-nl-1.cloud.sap/")
+    expect(service1Link).toHaveAttribute("href", "https://demo-service1.sci.greenhouse-qa.eu-nl-1.example.com/")
+    expect(service2Link).toHaveAttribute("href", "https://demo-service2.sci.greenhouse-qa.eu-nl-1.example.com/")
 
     // Ensure no link rendered without URL
     const service3Link = screen.queryByRole("link", { name: /service3/i })

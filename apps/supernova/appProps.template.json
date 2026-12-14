@@ -8,5 +8,6 @@
   "theme": "theme-dark",
   "username": "Jane Doe",
   "enableHashedRouting": false,
-  "basePath": "/"
+  "basePath": "/",
+  "alertJumpOffLinks": []
 }
