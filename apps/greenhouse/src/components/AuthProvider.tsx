@@ -293,6 +293,9 @@ export const AuthProvider = ({ options, children }: any) => {
     oidcInstance.current = initializeOidc()
   }, [options])
 
+  // Normalize once so consumers (e.g. PluginNav) don't each re-strip the trailing slash
+  const avatarBaseUrl = useMemo(() => options?.avatarBaseUrl?.replace(/\/$/, ""), [options?.avatarBaseUrl])
+
   const contextValue = useMemo(
     () => ({
       isProcessing: authData ? authData?.isProcessing : false,
@@ -301,11 +304,11 @@ export const AuthProvider = ({ options, children }: any) => {
       data: authData ? authData?.auth : null,
       pluginAuth,
       isDemoMode,
-      avatarBaseUrl: options?.avatarBaseUrl,
+      avatarBaseUrl,
       login,
       logout,
     }),
-    [authData, pluginAuth, isDemoMode, login, logout, options?.avatarBaseUrl]
+    [authData, pluginAuth, isDemoMode, login, logout, avatarBaseUrl]
   )
 
   return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
