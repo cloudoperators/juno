@@ -82,7 +82,7 @@ describe("AlertLinks", () => {
       expect(link).toHaveAttribute("href", "https://example.com/runbook")
     })
 
-    it("does not bypass a static Playbook URL that has no {labels.playbook} placeholder", () => {
+    it("uses labels.playbook directly even when config URL has no {labels.playbook} placeholder", () => {
       mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
         { label: PLAYBOOK_LINK_LABEL, url: "https://internal-wiki.example.com/all-runbooks" },
       ])

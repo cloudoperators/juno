@@ -11,6 +11,17 @@ import { resolveJumpOffLinkUrl } from "../../../lib/utils"
 import type { JumpOffLink } from "../../../App"
 
 // Label name that triggers direct-URL resolution for the playbook label.
+//
+// Playbook link resolution rules (isPlaybook = link.label matches this constant):
+//
+// config URL                                  labels.playbook            result
+// ------------------------------------------  -------------------------  ------------------------------------------
+// https://example.com/{labels.playbook}        https://full-url.com       https://full-url.com  (used directly)
+// https://example.com/{labels.playbook}        some/relative              https://example.com/some%2Frelative
+// https://example.com/{labels.playbook}        http.evil://something      https://example.com/http.evil%3A%2F%2Fsomething
+// https://example.com/{labels.playbook}        (absent)                   not rendered
+// https://my-wiki.example.com/all-runbooks     https://full-url.com       https://full-url.com  (label used directly)
+// https://my-wiki.example.com/all-runbooks     (absent)                   not rendered
 export const PLAYBOOK_LINK_LABEL = "Playbook"
 
 const isValidHttpUrl = (url: string): boolean => {
