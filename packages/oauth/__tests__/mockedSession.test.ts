@@ -22,7 +22,7 @@ describe("mockedSession", () => {
     mockedSession({ onUpdate: () => null, test: "test", test2: "test" })
 
     expect(globalThis.console.warn).toHaveBeenLastCalledWith(
-      "WARNING: (OAUTH) unknown options: test,test2. Allowed options are token, initialLogin, onUpdate"
+      "WARNING: (OAUTH) unknown options: test,test2. Allowed options are token, initialLogin, onUpdate, avatarBaseUrl"
     )
   })
 

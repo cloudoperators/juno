@@ -32,7 +32,8 @@ docker run -v /path/to/your/appProps.json:/appProps.json -p 8000:80 greenhouse
   "currentHost": "origin",
   "apiEndpoint": "https://api.endpoint.com",
   "authIssuerUrl": "https://auth.endpoint.com",
-  "authClientId": "clientID"
+  "authClientId": "clientID",
+  "avatarBaseUrl": ""
 }
 ```
 
@@ -60,6 +61,7 @@ You can customize the Greenhouse application using the following environment var
 - **`OIDC_ISSUER_URL`**: The URL of the OIDC issuer.
 - **`OIDC_CLIENT_ID`**: The client ID for OIDC authentication.
 - **`K8S_API_ENDPOINT`**: The URL for the Kubernetes API endpoint.
+- **`AVATAR_BASE_URL`**: Base URL for user avatar images (e.g. `https://avatars.example.com/avatar`). When omitted, avatar images are not shown.
 - **`THEME`**: Determines the visual theme of the application. Available options:
   - `theme-light`: Light theme.
   - `theme-dark`: Dark theme.

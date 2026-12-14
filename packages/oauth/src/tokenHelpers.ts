@@ -64,7 +64,7 @@ const extractNameFromEmail = (email: string): EmailName | null | undefined => {
  * @param tokenData - Raw ID token payload
  * @returns Parsed token data with user information
  */
-export function parseIdTokenData(tokenData: IdTokenData): ParsedTokenData {
+export function parseIdTokenData(tokenData: IdTokenData, avatarBaseUrl?: string): ParsedTokenData {
   const email = tokenData.mail || tokenData.email || ""
   const loginName = tokenData.login_name || tokenData.name || tokenData.subject || tokenData.sub || ""
   let firstName = tokenData.first_name
@@ -90,9 +90,9 @@ export function parseIdTokenData(tokenData: IdTokenData): ParsedTokenData {
     groups: tokenData.groups,
     userId: userId,
     avatarUrl: {
-      small: `https://avatars.wdf.sap.corp/avatar/${userId || loginName}?size=24`,
-      large: `https://avatars.wdf.sap.corp/avatar/${userId || loginName}?size=256`,
-      default: `https://avatars.wdf.sap.corp/avatar/${userId || loginName}`,
+      small: avatarBaseUrl ? `${avatarBaseUrl}/${userId || loginName}?size=24` : "",
+      large: avatarBaseUrl ? `${avatarBaseUrl}/${userId || loginName}?size=256` : "",
+      default: avatarBaseUrl ? `${avatarBaseUrl}/${userId || loginName}` : "",
     },
   }
 

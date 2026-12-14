@@ -2,5 +2,6 @@
   "currentHost": "origin",
   "apiEndpoint": "https://api.endpoint.com",
   "authIssuerUrl": "https://auth.endpoint.com",
-  "authClientId": "clientID"
+  "authClientId": "clientID",
+  "avatarBaseUrl": ""
 }
