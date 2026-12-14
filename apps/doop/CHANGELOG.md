@@ -1,5 +1,15 @@
 # @cloudoperators/juno-app-doop
 
+## 2.6.57
+
+### Patch Changes
+
+- 791f7b8: Remove deployment-specific Plutono dashboard link from Header to comply with OSPO contribution policy.
+- Updated dependencies [3e27c76]
+- Updated dependencies [3e27c76]
+  - @cloudoperators/juno-ui-components@9.13.0
+  - @cloudoperators/juno-messages-provider@0.2.67
+
 ## 2.6.56
 
 ### Patch Changes
