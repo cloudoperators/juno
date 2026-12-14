@@ -299,6 +299,18 @@ describe("AlertLinks", () => {
       expect(screen.queryByText("Dashboard")).not.toBeInTheDocument()
     })
 
+    it("does not render the link when the label value has an http(s):// prefix but no host", () => {
+      const alert = { labels: { dashboard_url: "https://" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("Dashboard")).not.toBeInTheDocument()
+    })
+
+    it("does not render the link when the label value has an http(s):// prefix but is a malformed URL", () => {
+      const alert = { labels: { dashboard_url: "https://invalid host/d/overview" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("Dashboard")).not.toBeInTheDocument()
+    })
+
     it("does not render the link when the label value uses a javascript: scheme (XSS guard)", () => {
       const alert = { labels: { dashboard_url: "javascript:alert(document.cookie)" } }
       render(<AlertLinks alert={alert} />)
