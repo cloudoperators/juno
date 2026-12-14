@@ -152,7 +152,12 @@ describe("parseIdTokenData", () => {
   test("should return empty avatarUrl strings when avatarBaseUrl is set but token has no user identifier", () => {
     // token with only aud/exp/iat/iss — no name, sub, login_name
     const data = parseIdTokenData(
-      { aud: "client-id", exp: Math.floor(Date.now() / 1000) + 3600, iat: Math.floor(Date.now() / 1000), iss: "https://issuer.example.com" },
+      {
+        aud: "client-id",
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        iat: Math.floor(Date.now() / 1000),
+        iss: "https://issuer.example.com",
+      },
       "https://avatars.example.com/avatar"
     )
     expect(data.avatarUrl).toEqual({ small: "", large: "", default: "" })
