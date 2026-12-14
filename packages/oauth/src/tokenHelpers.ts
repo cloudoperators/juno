@@ -78,6 +78,8 @@ export function parseIdTokenData(tokenData: IdTokenData, avatarBaseUrl?: string)
   // Use the name claim for userId (SAP employee ID like D123456)
   // The sub claim is an opaque identifier per OIDC spec, not a user ID
   const userId = tokenData?.name?.match?.(regex) ? tokenData.name : null
+  // strip trailing slash to avoid double slashes in constructed URLs
+  const baseUrl = avatarBaseUrl?.replace(/\/$/, "")
 
   const parsedData: ParsedTokenData = {
     loginName,
@@ -90,9 +92,9 @@ export function parseIdTokenData(tokenData: IdTokenData, avatarBaseUrl?: string)
     groups: tokenData.groups,
     userId: userId,
     avatarUrl: {
-      small: avatarBaseUrl ? `${avatarBaseUrl}/${userId || loginName}?size=24` : "",
-      large: avatarBaseUrl ? `${avatarBaseUrl}/${userId || loginName}?size=256` : "",
-      default: avatarBaseUrl ? `${avatarBaseUrl}/${userId || loginName}` : "",
+      small: baseUrl ? `${baseUrl}/${userId || loginName}?size=24` : "",
+      large: baseUrl ? `${baseUrl}/${userId || loginName}?size=256` : "",
+      default: baseUrl ? `${baseUrl}/${userId || loginName}` : "",
     },
   }
 
