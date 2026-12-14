@@ -239,4 +239,77 @@ describe("AlertLinks", () => {
       expect(() => render(<AlertLinks alert={alert} />)).not.toThrow()
     })
   })
+
+  describe("alertJumpOffLinks with a single-placeholder URL (value holds the full URL)", () => {
+    beforeEach(() => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([{ label: "Dashboard", url: "{labels.dashboard_url}" }])
+    })
+
+    it("uses the label value directly as the href without encoding it", () => {
+      const alert = { labels: { dashboard_url: "https://dashboards.example.com/projects/team-a/dashboards/overview" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.getByText("Dashboard")).toHaveAttribute(
+        "href",
+        "https://dashboards.example.com/projects/team-a/dashboards/overview"
+      )
+    })
+
+    it("keeps query strings in the label value intact", () => {
+      const alert = { labels: { dashboard_url: "https://dashboards.example.com/d/overview?start=1h&var-host=a" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.getByText("Dashboard")).toHaveAttribute(
+        "href",
+        "https://dashboards.example.com/d/overview?start=1h&var-host=a"
+      )
+    })
+
+    it("renders each single-placeholder link from its own label", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
+        { label: "Dashboard", url: "{labels.dashboard_url}" },
+        { label: "Global Dashboard", url: "{labels.global_dashboard_url}" },
+      ])
+      const alert = {
+        labels: {
+          dashboard_url: "https://dashboards.example.com/d/regional",
+          global_dashboard_url: "https://global-dashboards.example.com/d/global",
+        },
+      }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.getByText("Dashboard")).toHaveAttribute("href", "https://dashboards.example.com/d/regional")
+      expect(screen.getByText("Global Dashboard")).toHaveAttribute(
+        "href",
+        "https://global-dashboards.example.com/d/global"
+      )
+    })
+
+    it("does not render the link when the label is missing", () => {
+      render(<AlertLinks alert={{ labels: {} }} />)
+      expect(screen.queryByText("Dashboard")).not.toBeInTheDocument()
+    })
+
+    it("does not render the link when the label value is not an absolute URL", () => {
+      const alert = { labels: { dashboard_url: "projects/team-a/dashboards/overview" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("Dashboard")).not.toBeInTheDocument()
+    })
+
+    it("does not render the link when the scheme is not followed by // (would resolve relative to the page)", () => {
+      const alert = { labels: { dashboard_url: "https:dashboards.example.com/d/overview" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("Dashboard")).not.toBeInTheDocument()
+    })
+
+    it("does not render the link when the label value uses a javascript: scheme (XSS guard)", () => {
+      const alert = { labels: { dashboard_url: "javascript:alert(document.cookie)" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.queryByText("Dashboard")).not.toBeInTheDocument()
+    })
+
+    it("supports annotations as a single placeholder", () => {
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([{ label: "Runbook", url: "{annotations.runbook_url}" }])
+      const alert = { labels: {}, annotations: { runbook_url: "https://runbooks.example.com/a/b?x=1" } }
+      render(<AlertLinks alert={alert} />)
+      expect(screen.getByText("Runbook")).toHaveAttribute("href", "https://runbooks.example.com/a/b?x=1")
+    })
+  })
 })

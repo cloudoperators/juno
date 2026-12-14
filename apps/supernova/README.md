@@ -420,6 +420,17 @@ Given an alert with the following data:
 - `Tracker` resolves to `https://tracker.example.com/search?q=pod-oom-killed` and is shown.
 - An alert missing any of the referenced labels or annotations will not show that link.
 
+Placeholder values are URL-encoded when they are inserted into a URL template. If a label or annotation already holds the complete URL, set `url` to that single placeholder only. The value is then used as the link as-is, without encoding, and is only shown if it is an absolute `http://` or `https://` URL:
+
+```json
+[
+  { "label": "Dashboard", "url": "{labels.dashboard_url}" },
+  { "label": "Runbook", "url": "{annotations.runbook_url}" }
+]
+```
+
+With `dashboard_url: "https://dashboards.example.com/projects/team-a/dashboards/overview"`, the `Dashboard` link points to exactly that URL.
+
 ## Contributing
 
 We welcome contributions from the community. Please follow our [contribution guidelines](https://github.com/cloudoperators/juno/blob/main/CONTRIBUTING.md) to contribute to this project.

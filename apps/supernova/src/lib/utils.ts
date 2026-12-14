@@ -177,14 +177,37 @@ export function filterSearchParamsByPrefix(
   return result
 }
 
+// Only http(s) links are allowed, so a configured `javascript:` or `data:` URL cannot be
+// set as an href and executed on click (XSS).
+const isHttpUrl = (url: string): boolean => {
+  try {
+    const { protocol } = new URL(url)
+    return protocol === "https:" || protocol === "http:"
+  } catch {
+    return false
+  }
+}
+
 /**
  * Resolves a URL template string by replacing `{labels.xxx}` and `{annotations.xxx}` placeholders
  * with the corresponding values from the alert object.
+ *
+ * A template consisting of a single placeholder only (e.g. `{labels.dashboard_url}`) uses the
+ * value as the complete URL, without encoding it.
  *
  * Returns null if any placeholder in the template has no corresponding value in the alert, or if
  * the resolved URL does not use the http(s) scheme, so callers can skip rendering the link.
  */
 export const resolveJumpOffLinkUrl = (urlTemplate: string, alert: Record<string, any>): string | null => {
+  // Encoding a complete URL would turn `https://` into `https%3A%2F%2F`, so it could never resolve.
+  // The value must be absolute with an explicit `//`: browsers resolve e.g. `https:host/path` relative
+  // to the current page when it is used as an href, even though `new URL()` accepts it.
+  const singlePlaceholder = /^\{(labels|annotations)\.([^}]+)\}$/.exec(urlTemplate)
+  if (singlePlaceholder) {
+    const value = alert?.[singlePlaceholder[1]]?.[singlePlaceholder[2]]
+    return typeof value === "string" && /^https?:\/\//i.test(value) && isHttpUrl(value) ? value : null
+  }
+
   const placeholderPattern = /\{(labels|annotations)\.([^}]+)\}/g
   let hasUnresolved = false
 
@@ -203,14 +226,5 @@ export const resolveJumpOffLinkUrl = (urlTemplate: string, alert: Record<string,
 
   if (hasUnresolved) return null
 
-  // Only http(s) links are allowed, so a configured `javascript:` or `data:` URL cannot be
-  // set as an href and executed on click (XSS).
-  try {
-    const { protocol } = new URL(resolved)
-    if (protocol !== "https:" && protocol !== "http:") return null
-  } catch {
-    return null
-  }
-
-  return resolved
+  return isHttpUrl(resolved) ? resolved : null
 }
