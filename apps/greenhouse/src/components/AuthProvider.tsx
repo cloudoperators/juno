@@ -301,10 +301,11 @@ export const AuthProvider = ({ options, children }: any) => {
       data: authData ? authData?.auth : null,
       pluginAuth,
       isDemoMode,
+      avatarBaseUrl: options?.avatarBaseUrl,
       login,
       logout,
     }),
-    [authData, pluginAuth, login, logout]
+    [authData, pluginAuth, login, logout, options?.avatarBaseUrl]
   )
 
   return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>

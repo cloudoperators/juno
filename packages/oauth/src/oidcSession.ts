@@ -284,7 +284,7 @@ const oidcSession = (params: OidcSessionParams): OidcSessionInstance => {
     console.warn(
       `WARNING: (OAUTH) unknown options: ${Object.keys(unknownProps).join(
         ","
-      )}. Allowed options are issuerURL, clientID, initialLogin, refresh, flowType, onUpdate, requestParams, callbackURL`
+      )}. Allowed options are issuerURL, clientID, initialLogin, refresh, flowType, onUpdate, requestParams, callbackURL, avatarBaseUrl`
     )
   }
 

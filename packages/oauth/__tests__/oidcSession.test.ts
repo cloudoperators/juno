@@ -25,7 +25,7 @@ describe("oidcSession", () => {
       test: "test",
     })
     expect(globalThis.console.warn).toHaveBeenLastCalledWith(
-      "WARNING: (OAUTH) unknown options: unknown,test. Allowed options are issuerURL, clientID, initialLogin, refresh, flowType, onUpdate, requestParams, callbackURL"
+      "WARNING: (OAUTH) unknown options: unknown,test. Allowed options are issuerURL, clientID, initialLogin, refresh, flowType, onUpdate, requestParams, callbackURL, avatarBaseUrl"
     )
   })
 

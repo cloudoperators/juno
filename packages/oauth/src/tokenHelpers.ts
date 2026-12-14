@@ -92,9 +92,9 @@ export function parseIdTokenData(tokenData: IdTokenData, avatarBaseUrl?: string)
     groups: tokenData.groups,
     userId: userId,
     avatarUrl: {
-      small: baseUrl ? `${baseUrl}/${userId || loginName}?size=24` : "",
-      large: baseUrl ? `${baseUrl}/${userId || loginName}?size=256` : "",
-      default: baseUrl ? `${baseUrl}/${userId || loginName}` : "",
+      small: baseUrl && (userId || loginName) ? `${baseUrl}/${userId || loginName}?size=24` : "",
+      large: baseUrl && (userId || loginName) ? `${baseUrl}/${userId || loginName}?size=256` : "",
+      default: baseUrl && (userId || loginName) ? `${baseUrl}/${userId || loginName}` : "",
     },
   }
 

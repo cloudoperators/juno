@@ -93,6 +93,7 @@ export interface AuthContextValue {
   data: AuthData | null
   pluginAuth: AuthStore
   isDemoMode: boolean
+  avatarBaseUrl?: string
   login: () => void
   logout: () => void
 }
