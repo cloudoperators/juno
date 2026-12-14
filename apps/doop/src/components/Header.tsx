@@ -22,14 +22,6 @@ const Header = () => (
       <a href="https://open-policy-agent.github.io/gatekeeper/website/docs/howto/" target="_blank" rel="noreferrer">
         this guide from the Gatekeeper documentation.
       </a>
-      <br />
-      <br />
-      <b>Did we improve over time? </b>
-      <br />
-      To see historical trends, check out the{" "}
-      <a href="https://plutono.global.cloud.sap/d/doop-overview/doop-overview?orgId=1" target="_blank" rel="noreferrer">
-        Plutono dashboard.
-      </a>
     </p>
   </IntroBox>
 )
