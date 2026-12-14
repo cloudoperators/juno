@@ -10,7 +10,7 @@ describe("organizationResolver", () => {
   describe("resolveOrganization", () => {
     it("should extract organization from subdomain", () => {
       const result = resolveOrganization({
-        url: new URL("https://demo.dashboard.cloud.sap/admin"),
+        url: new URL("https://demo.dashboard.example.com/admin"),
       })
 
       expect(result).toEqual({
@@ -100,7 +100,7 @@ describe("organizationResolver", () => {
 
     it("should prioritize subdomain over path", () => {
       const result = resolveOrganization({
-        url: new URL("https://prod.dashboard.cloud.sap/demo/admin"),
+        url: new URL("https://prod.dashboard.example.com/demo/admin"),
       })
 
       expect(result).toEqual({
