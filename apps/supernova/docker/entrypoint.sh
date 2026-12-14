@@ -16,8 +16,8 @@ update_json_field() {
   field="$1"
   value="$2"
   if [ -n "$value" ]; then
-    # Ensure jq and temporary file handling are POSIX compliant
-    jq --arg v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >tmp.json && mv tmp.json "$APP_PROPS_FILE"
+    tmpfile=$(mktemp)
+    jq --arg v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >"$tmpfile" && mv "$tmpfile" "$APP_PROPS_FILE"
   fi
 }
 
@@ -27,10 +27,11 @@ update_json_field_raw() {
   field="$1"
   value="$2"
   if [ -n "$value" ]; then
+    tmpfile=$(mktemp)
     if echo "$value" | jq -e . >/dev/null 2>&1; then
-      jq --argjson v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >tmp.json && mv tmp.json "$APP_PROPS_FILE"
+      jq --argjson v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >"$tmpfile" && mv "$tmpfile" "$APP_PROPS_FILE"
     else
-      jq --arg v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >tmp.json && mv tmp.json "$APP_PROPS_FILE"
+      jq --arg v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >"$tmpfile" && mv "$tmpfile" "$APP_PROPS_FILE"
     fi
   fi
 }
