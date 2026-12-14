@@ -420,7 +420,11 @@ Given an alert with the following data:
 - `Tracker` resolves to `https://tracker.example.com/search?q=pod-oom-killed` and is shown.
 - An alert missing any of the referenced labels or annotations will not show that link.
 
-Placeholder values are URL-encoded when they are inserted into a URL template. If a label or annotation already holds the complete URL, set `url` to that single placeholder only. The value is then used as the link as-is, without encoding, and is only shown if it is an absolute `http://` or `https://` URL:
+Placeholder values are URL-encoded when they are inserted into a URL template. If a label or annotation already holds the complete URL, set `url` to that single placeholder. The value is used as-is, without encoding, if it is an absolute `http://` or `https://` URL.
+
+The `Playbook` link label is an exception (case-insensitive). The link is hidden if `labels.playbook` is missing or empty, and a value in `labels.playbook` that parses as an HTTP(S) URL takes precedence over the configured `url`. Use a different link label, such as `Runbook`, to resolve a placeholder independently of `labels.playbook`.
+
+For example:
 
 ```json
 [
