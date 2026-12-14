@@ -18,6 +18,8 @@ update_json_field() {
   if [ -n "$value" ]; then
     # same directory as APP_PROPS_FILE to avoid cross-device mv failures; XXXXXX is replaced by mktemp with a random suffix to ensure a unique filename
     tmpfile=$(mktemp "${APP_PROPS_FILE}.XXXXXX")
+    # always remove the temp file on exit, even if jq fails
+    trap "rm -f \"$tmpfile\"" EXIT
     jq --arg v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >"$tmpfile" && mv "$tmpfile" "$APP_PROPS_FILE"
   fi
 }

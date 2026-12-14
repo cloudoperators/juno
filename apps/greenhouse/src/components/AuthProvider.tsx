@@ -305,7 +305,7 @@ export const AuthProvider = ({ options, children }: any) => {
       login,
       logout,
     }),
-    [authData, pluginAuth, login, logout, options?.avatarBaseUrl]
+    [authData, pluginAuth, isDemoMode, login, logout, options?.avatarBaseUrl]
   )
 
   return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
