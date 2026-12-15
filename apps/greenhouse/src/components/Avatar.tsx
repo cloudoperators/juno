@@ -33,7 +33,7 @@ const Avatar = ({ userName, url, fallback }: AvatarProps) => {
       {url && !imgError ? (
         <img src={url} alt={userName ?? "User avatar"} className={avatarCss} onError={() => setImgError(true)} />
       ) : (
-        fallback ?? null
+        (fallback ?? null)
       )}
       {userName && <span className="ml-2">{userName}</span>}
     </Stack>
