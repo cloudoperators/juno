@@ -10,6 +10,7 @@ import { Stack } from "@cloudoperators/juno-ui-components"
 const avatarCss = `
 h-8
 w-8
+bg-theme-background-lvl-2
 rounded-full
 object-cover
 `
