@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{K as t,it as n}from"./iframe-aVOdJ_Sp.js";import{t as r}from"./ButtonRow.component-BhT_7HtG.js";import{t as i}from"./ButtonRow-z7wsoyOS.js";import{t as a}from"./Button.component-eijiTK_E.js";import{t as o}from"./Button-CKX9NwHP.js";var s,c,l,u;function d(){return(d=e((()=>{n(),i(),o(),s=t(),c={title:`Forms/ButtonRow`,component:r,argTypes:{children:{control:!1}}},l={args:{children:[(0,s.jsx)(a,{label:`Cancel`,title:`Cancel`},`1`),(0,s.jsx)(a,{label:`Save`,title:`Save`,variant:`primary`},`2`)]}},u=[`Default`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  args: {
+    children: [<Button key="1" label="Cancel" title="Cancel" />, <Button key="2" label="Save" title="Save" variant="primary" />]
+  }
+}`,...l.parameters?.docs?.source}}}})))()}d();export{l as Default,u as __namedExportsOrder,c as default};
