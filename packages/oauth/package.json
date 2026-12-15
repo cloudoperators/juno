@@ -1,6 +1,6 @@
 {
   "name": "@cloudoperators/juno-oauth",
-  "version": "1.5.1",
+  "version": "2.0.0",
   "author": "UI-Team",
   "description": "Authenticates user via OIDC",
   "main": "build/index.js",

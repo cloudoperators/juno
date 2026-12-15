@@ -1,5 +1,11 @@
 # @cloudoperators/juno-oauth
 
+## 2.0.0
+
+### Major Changes
+
+- 71acaaa: Add optional `avatarBaseUrl` parameter to `oidcSession`, `tokenSession`, and `mockedSession`. The URL is threaded through to `parseIdTokenData` and used to construct `avatarUrl` in parsed token data. When omitted, `avatarUrl` fields are empty strings. This removes the hardcoded deployment-specific avatar service URL from the package source.
+
 ## 1.5.1
 
 ### Patch Changes
