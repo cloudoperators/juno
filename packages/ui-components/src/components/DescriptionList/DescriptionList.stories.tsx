@@ -97,7 +97,7 @@ export const TermWidth: Story = {
     },
   },
   render: (args) => (
-    <DL termWidth="33%" {...args}>
+    <DL termWidth="50%" {...args}>
       <DT>Shipping Method</DT>
       <DD>Standard shipping: 5-7 business days.</DD>
       <DT>Payment Options</DT>
