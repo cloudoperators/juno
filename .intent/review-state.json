@@ -1140,15 +1140,15 @@
       ]
     },
     "source:packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx": {
-      "fingerprint": "fd7cc274097b08a319a04dff158d2eba00cf8588e6b98428264bbec1ef947244",
+      "fingerprint": "b2aacd38e35b9a68f5b8608e85937487fc804eba52012c8a6a4aba4818e25a67",
       "snapshot": {
-        "packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx": "6e76297cd9f9db3dd53bd1f7ea8dc43f5d8b856fa72dab9de7e44d08d433c738"
+        "packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx": "2863d7682ff54d724300607749b7c181905d4bd3d0ff3144626804a4c80ec4f1"
       },
-      "head": "0d5081715d259367feaa4709a7102b1ff179c26e",
+      "head": "ac1c1dde11c3587547d571df78c76fdcc46f7db6",
       "outcome": "no-change",
-      "reason": "Adds termWidth prop to DescriptionList/DL (two-track grid, default 25%, non-breaking) plus matching DT/DD col-span removal, stories and tests. No intent skill documents DescriptionList, so no skill guidance is affected. Resolves #1967.",
+      "reason": "TermWidth story now uses 50% instead of 33% to make the termWidth effect visually obvious against the 25% default. Story-only change; no intent skill documents DescriptionList, so no skill guidance is affected.",
       "evidence": [
-        "Changed: packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx at 0d5081715d259367feaa4709a7102b1ff179c26e"
+        "Changed: packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx at ac1c1dde11c3587547d571df78c76fdcc46f7db6"
       ]
     },
     "source:packages/ui-components/src/components/DescriptionTerm/DescriptionTerm.component.tsx": {
