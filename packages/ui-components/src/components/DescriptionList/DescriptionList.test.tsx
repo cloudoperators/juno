@@ -81,6 +81,36 @@ describe("DescriptionList", () => {
     expect(screen.getByText("Definition 5")).toBeInTheDocument()
   })
 
+  it("applies a 25% term column by default", () => {
+    const { container } = render(
+      <DescriptionList>
+        <DescriptionTerm>Term</DescriptionTerm>
+        <DescriptionDefinition>Definition</DescriptionDefinition>
+      </DescriptionList>
+    )
+    expect(container.querySelector("dl")).toHaveStyle({ gridTemplateColumns: "25% 1fr" })
+  })
+
+  it("applies a custom termWidth as the term column width", () => {
+    const { container } = render(
+      <DescriptionList termWidth="200px">
+        <DescriptionTerm>Term</DescriptionTerm>
+        <DescriptionDefinition>Definition</DescriptionDefinition>
+      </DescriptionList>
+    )
+    expect(container.querySelector("dl")).toHaveStyle({ gridTemplateColumns: "200px 1fr" })
+  })
+
+  it("supports an auto term column that sizes to its content", () => {
+    const { container } = render(
+      <DescriptionList termWidth="auto">
+        <DescriptionTerm>Term</DescriptionTerm>
+        <DescriptionDefinition>Definition</DescriptionDefinition>
+      </DescriptionList>
+    )
+    expect(container.querySelector("dl")).toHaveStyle({ gridTemplateColumns: "auto 1fr" })
+  })
+
   it("receives and applies arbitrary props", () => {
     render(
       <DescriptionList data-testid={"custom-id"} data-arbitrary-prop={"data-madeup-content"}>

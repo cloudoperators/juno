@@ -1116,15 +1116,15 @@
       ]
     },
     "source:packages/ui-components/src/components/DescriptionDefinition/DescriptionDefinition.component.tsx": {
-      "fingerprint": "17562cee0896c81fcc3125089a738990db8e1d063305e1008b967e8a21f01c84",
+      "fingerprint": "5b8bf71da66da989daee793aa89077f2935f41b04803c12c905c24fc3775d7de",
       "snapshot": {
-        "packages/ui-components/src/components/DescriptionDefinition/DescriptionDefinition.component.tsx": "c1c77f47f2f03fbecc015ce75c07efb5f2960060155e5d4c523989bf25bcae48"
+        "packages/ui-components/src/components/DescriptionDefinition/DescriptionDefinition.component.tsx": "99eefbcd82906ae181970c179652e370c9f302f8cab051d13eb1ac8b0ab33c6b"
       },
-      "head": "aa2060bf122d8077eb168710314290c83fa86941",
+      "head": "0d5081715d259367feaa4709a7102b1ff179c26e",
       "outcome": "no-change",
-      "reason": "source-only fixes for break-word overflow and truncate-start alignment — no guidance items affected",
+      "reason": "Adds termWidth prop to DescriptionList/DL (two-track grid, default 25%, non-breaking) plus matching DT/DD col-span removal, stories and tests. No intent skill documents DescriptionList, so no skill guidance is affected. Resolves #1967.",
       "evidence": [
-        "Changed: packages/ui-components/src/components/DescriptionDefinition/DescriptionDefinition.component.tsx at aa2060bf122d8077eb168710314290c83fa86941"
+        "Changed: packages/ui-components/src/components/DescriptionDefinition/DescriptionDefinition.component.tsx at 0d5081715d259367feaa4709a7102b1ff179c26e"
       ]
     },
     "source:packages/ui-components/src/components/DescriptionDefinition/DescriptionDefinition.test.tsx": {
@@ -1140,27 +1140,27 @@
       ]
     },
     "source:packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx": {
-      "fingerprint": "efc4b36c115b7afd2e0c816044dff5957e19f08b4eb0708d0b608f576946f89c",
+      "fingerprint": "b2aacd38e35b9a68f5b8608e85937487fc804eba52012c8a6a4aba4818e25a67",
       "snapshot": {
-        "packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx": "35cbee7dec3b5a5bd0b07ada65362e236ba430bd9ec7b457c316ea9b30306398"
+        "packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx": "2863d7682ff54d724300607749b7c181905d4bd3d0ff3144626804a4c80ec4f1"
       },
-      "head": "7e032554a6cbf4f562dce6266df1e65fc5e4b2df",
+      "head": "ac1c1dde11c3587547d571df78c76fdcc46f7db6",
       "outcome": "no-change",
-      "reason": "source-only changes — no guidance items affected; DT/DD/DescriptionList files follow the existing shared textContain pattern, all other files are out of scope for this branch",
+      "reason": "TermWidth story now uses 50% instead of 33% to make the termWidth effect visually obvious against the 25% default. Story-only change; no intent skill documents DescriptionList, so no skill guidance is affected.",
       "evidence": [
-        "Changed: packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx at 7e032554a6cbf4f562dce6266df1e65fc5e4b2df"
+        "Changed: packages/ui-components/src/components/DescriptionList/DescriptionList.stories.tsx at ac1c1dde11c3587547d571df78c76fdcc46f7db6"
       ]
     },
     "source:packages/ui-components/src/components/DescriptionTerm/DescriptionTerm.component.tsx": {
-      "fingerprint": "b0b820ef0478eb49d6795b4460968d8bd6b4c15b13e3c13f4383a40fdaac8b26",
+      "fingerprint": "139a6fb49cf794a58ebf956d1dc2c32090b96c0e2ebe5af31dbf4fb8b738524a",
       "snapshot": {
-        "packages/ui-components/src/components/DescriptionTerm/DescriptionTerm.component.tsx": "95bea79853353878727b3183b1332b42882d7e2c74a5d1e3adcf20fdea78a490"
+        "packages/ui-components/src/components/DescriptionTerm/DescriptionTerm.component.tsx": "7168024decd20cddf6d9fd2851ed73f4b093a0654f0378c373cc1aadcefdaf2c"
       },
-      "head": "aa2060bf122d8077eb168710314290c83fa86941",
+      "head": "0d5081715d259367feaa4709a7102b1ff179c26e",
       "outcome": "no-change",
-      "reason": "source-only fixes for break-word overflow and truncate-start alignment — no guidance items affected",
+      "reason": "Adds termWidth prop to DescriptionList/DL (two-track grid, default 25%, non-breaking) plus matching DT/DD col-span removal, stories and tests. No intent skill documents DescriptionList, so no skill guidance is affected. Resolves #1967.",
       "evidence": [
-        "Changed: packages/ui-components/src/components/DescriptionTerm/DescriptionTerm.component.tsx at aa2060bf122d8077eb168710314290c83fa86941"
+        "Changed: packages/ui-components/src/components/DescriptionTerm/DescriptionTerm.component.tsx at 0d5081715d259367feaa4709a7102b1ff179c26e"
       ]
     },
     "source:packages/ui-components/src/components/DescriptionTerm/DescriptionTerm.test.tsx": {
@@ -3421,6 +3421,30 @@
       "reason": "Adds FunctionalGroup/InputRow components and adopts them in the DataGrid Zone 1 story renders and source samples; filter pill row unchanged. The DataGrid skill guidance is updated in the stacked PR #2251 (INV-22).",
       "evidence": [
         "Changed: packages/ui-components/src/components/NotificationManager/NotificationManager.stories.tsx at ff7a4411bac418b958920c7199daa70635533ee4"
+      ]
+    },
+    "source:packages/ui-components/src/components/DescriptionList/DescriptionList.component.tsx": {
+      "fingerprint": "386adf34569bbe506b474fee91144febd03c5f587a10096b9ede454ef7fa7354",
+      "snapshot": {
+        "packages/ui-components/src/components/DescriptionList/DescriptionList.component.tsx": "1574ef3212db8003853ebfc3a1f2ac0f2b4d6acbe509405d0682ce76710e925e"
+      },
+      "head": "0d5081715d259367feaa4709a7102b1ff179c26e",
+      "outcome": "no-change",
+      "reason": "Adds termWidth prop to DescriptionList/DL (two-track grid, default 25%, non-breaking) plus matching DT/DD col-span removal, stories and tests. No intent skill documents DescriptionList, so no skill guidance is affected. Resolves #1967.",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/DescriptionList/DescriptionList.component.tsx at 0d5081715d259367feaa4709a7102b1ff179c26e"
+      ]
+    },
+    "source:packages/ui-components/src/components/DescriptionList/DescriptionList.test.tsx": {
+      "fingerprint": "e1f8d37cd0b8089b9e0c4591028f2c9c37ff5c31fe6c8f177f20117662e4222c",
+      "snapshot": {
+        "packages/ui-components/src/components/DescriptionList/DescriptionList.test.tsx": "43a98ef6b99518ac7c46cea0afc2403115ccb529f388e3d3b05b4dc35a483938"
+      },
+      "head": "0d5081715d259367feaa4709a7102b1ff179c26e",
+      "outcome": "no-change",
+      "reason": "Adds termWidth prop to DescriptionList/DL (two-track grid, default 25%, non-breaking) plus matching DT/DD col-span removal, stories and tests. No intent skill documents DescriptionList, so no skill guidance is affected. Resolves #1967.",
+      "evidence": [
+        "Changed: packages/ui-components/src/components/DescriptionList/DescriptionList.test.tsx at 0d5081715d259367feaa4709a7102b1ff179c26e"
       ]
     }
   }
