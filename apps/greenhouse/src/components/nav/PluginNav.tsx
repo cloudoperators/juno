@@ -71,10 +71,7 @@ const PluginNav = () => {
   const isAdminRoute = matches.some((match) => match.routeId.startsWith("/admin"))
   // If we're on /admin route, set activeApp to "admin", otherwise use extension ID
   const activeApp = isAdminRoute ? "admin" : extensionIdMatch
-  const { data: authData, loggedIn, login, logout, avatarBaseUrl } = useAuth()
-  const avatarUrl =
-    authData?.parsed?.avatarUrl?.small || (avatarBaseUrl ? `${avatarBaseUrl}/default?size=24` : undefined)
-
+  const { data: authData, loggedIn, login, logout } = useAuth()
   const navigateToApp = (appId: string) => {
     // Save the current app's URL state to restore it later
     if (activeApp) {
@@ -157,7 +154,10 @@ const PluginNav = () => {
         <Stack direction="vertical" alignment="center" gap="3">
           {loggedIn ? (
             <>
-              <Avatar url={avatarUrl} />
+              <Avatar
+                url={authData?.parsed?.avatarUrl?.small}
+                fallback={<Icon color="jn-global-text" icon="accountCircle" size="32" />}
+              />
               <Button variant="subdued" size="small" onClick={() => logout()}>
                 Logout
               </Button>
