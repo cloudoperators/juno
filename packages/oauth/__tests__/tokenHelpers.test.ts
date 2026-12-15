@@ -98,22 +98,25 @@ describe("parseIdTokenData", () => {
   })
 
   test("should convert oidc token data including groups and login_name", () => {
-    const data = parseIdTokenData({
-      aud: "12a34b5c-6d78-9e1f-g345-67h89ijkl123",
-      sub: "CgdQMTIzNDU2EgNzY2k", // base64 encoded opaque identifier
-      name: "P123456", // SAP employee ID in name claim
-      mail: "dona.moore@example.com",
-      iss: "https://my-tenant.accounts.ondemand.com",
-      last_name: "Moore",
-      sap_uid: "123456abc7de8-fghi-9123-j456-78912kl34m56",
-      exp: Math.floor((Date.now() + 8 * 60 * 60 * 1000) / 1000),
-      iat: Math.floor(Date.now() / 1000),
-      first_name: "Dona",
-      jti: "38e42330-de7a-4130-a3a1-b582b528da98",
-      nonce: "12345",
-      groups: ["test"],
-      login_name: "test",
-    })
+    const data = parseIdTokenData(
+      {
+        aud: "12a34b5c-6d78-9e1f-g345-67h89ijkl123",
+        sub: "CgdQMTIzNDU2EgNzY2k", // base64 encoded opaque identifier
+        name: "P123456", // SAP employee ID in name claim
+        mail: "dona.moore@example.com",
+        iss: "https://my-tenant.accounts.ondemand.com",
+        last_name: "Moore",
+        sap_uid: "123456abc7de8-fghi-9123-j456-78912kl34m56",
+        exp: Math.floor((Date.now() + 8 * 60 * 60 * 1000) / 1000),
+        iat: Math.floor(Date.now() / 1000),
+        first_name: "Dona",
+        jti: "38e42330-de7a-4130-a3a1-b582b528da98",
+        nonce: "12345",
+        groups: ["test"],
+        login_name: "test",
+      },
+      "https://avatars.example.com/avatar"
+    )
     expect(data).toEqual(
       expect.objectContaining({
         loginName: "test",
@@ -124,9 +127,9 @@ describe("parseIdTokenData", () => {
         groups: ["test"],
         userId: "P123456",
         avatarUrl: {
-          small: `https://avatars.wdf.sap.corp/avatar/P123456?size=24`,
-          large: `https://avatars.wdf.sap.corp/avatar/P123456?size=256`,
-          default: `https://avatars.wdf.sap.corp/avatar/P123456`,
+          small: `https://avatars.example.com/avatar/P123456?size=24`,
+          large: `https://avatars.example.com/avatar/P123456?size=256`,
+          default: `https://avatars.example.com/avatar/P123456`,
         },
       })
     )
@@ -139,6 +142,25 @@ describe("parseIdTokenData", () => {
         userId: "P123456", // From name claim
       })
     )
+  })
+
+  test("should return empty avatarUrl strings when no avatarBaseUrl is provided", () => {
+    const data = parseIdTokenData({ name: "P123456" })
+    expect(data.avatarUrl).toEqual({ small: "", large: "", default: "" })
+  })
+
+  test("should return empty avatarUrl strings when avatarBaseUrl is set but token has no user identifier", () => {
+    // token with only aud/exp/iat/iss — no name, sub, login_name
+    const data = parseIdTokenData(
+      {
+        aud: "client-id",
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        iat: Math.floor(Date.now() / 1000),
+        iss: "https://issuer.example.com",
+      },
+      "https://avatars.example.com/avatar"
+    )
+    expect(data.avatarUrl).toEqual({ small: "", large: "", default: "" })
   })
 
   test("shouldn't map invalid userId from sub", () => {

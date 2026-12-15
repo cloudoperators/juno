@@ -98,12 +98,14 @@ const initializeDemoAuth = (
   setAuthData: any,
   setOidcError: any,
   setOrganizationToUrl: any,
-  pluginAuth: AuthStore
+  pluginAuth: AuthStore,
+  avatarBaseUrl?: string
 ) => {
   return tokenSession({
     token: demoUserToken,
     options: { groups: [`organization:${demoOrg}`] },
     initialLogin: true,
+    avatarBaseUrl,
     onUpdate: (data: any) => {
       if (data?.error) {
         const error = `Error in demo mode: ${data.error}`
@@ -129,7 +131,8 @@ const initializeMockAuth = (
   orgName: any,
   enableHashedRouting: boolean,
   setAuthData: any,
-  setOrganizationToUrl: any
+  setOrganizationToUrl: any,
+  avatarBaseUrl?: string
 ) => {
   if (orgName) {
     parsedAuth.groups = [`organization:${orgName}`]
@@ -138,6 +141,7 @@ const initializeMockAuth = (
   return mockedSession({
     token: parsedAuth,
     initialLogin: true,
+    avatarBaseUrl,
     onUpdate: (data: any) => {
       setAuthData(data)
       // set the organization name in the URL
@@ -153,7 +157,8 @@ const initializeRealOidc = (
   enableHashedRouting: boolean,
   setAuthData: any,
   setOrganizationToUrl: any,
-  pluginAuth: AuthStore
+  pluginAuth: AuthStore,
+  avatarBaseUrl?: string
 ) => {
   const requestParams = JSON.stringify({
     connector_id: !orgName ? undefined : orgName,
@@ -166,6 +171,7 @@ const initializeRealOidc = (
     refresh: true,
     requestParams,
     flowType: "code",
+    avatarBaseUrl,
     onUpdate: (data: any) => {
       setAuthData(data)
       pluginAuth.setAuthState({
@@ -206,6 +212,7 @@ export const AuthProvider = ({ options, children }: any) => {
       demoUserToken,
       enableHashedRouting,
       basePath,
+      avatarBaseUrl,
     } = options || {}
 
     const orgName = extractOrganizationName(enableHashedRouting, basePath)
@@ -225,7 +232,8 @@ export const AuthProvider = ({ options, children }: any) => {
         setAuthData,
         setOidcError,
         setOrganizationToUrl,
-        pluginAuth
+        pluginAuth,
+        avatarBaseUrl
       )
       return oidcInstance.current
     }
@@ -238,7 +246,8 @@ export const AuthProvider = ({ options, children }: any) => {
         orgName,
         enableHashedRouting,
         setAuthData,
-        setOrganizationToUrl
+        setOrganizationToUrl,
+        avatarBaseUrl
       )
       return oidcInstance.current
     }
@@ -253,7 +262,8 @@ export const AuthProvider = ({ options, children }: any) => {
         enableHashedRouting,
         setAuthData,
         setOrganizationToUrl,
-        pluginAuth
+        pluginAuth,
+        avatarBaseUrl
       )
       return oidcInstance.current
     }
@@ -294,7 +304,7 @@ export const AuthProvider = ({ options, children }: any) => {
       login,
       logout,
     }),
-    [authData, pluginAuth, login, logout]
+    [authData, pluginAuth, isDemoMode, login, logout]
   )
 
   return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>

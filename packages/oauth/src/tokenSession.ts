@@ -15,7 +15,8 @@ interface AuthData {
 
 export const composeAuthData = (
   token: string,
-  options?: Record<string, unknown>
+  options?: Record<string, unknown>,
+  avatarBaseUrl?: string
 ): { authData: AuthData | null; error: Error | null } => {
   let tokenData: IdTokenData
 
@@ -32,7 +33,7 @@ export const composeAuthData = (
 
   let parsedData: ParsedTokenData
   try {
-    parsedData = parseIdTokenData(tokenData)
+    parsedData = parseIdTokenData(tokenData, avatarBaseUrl)
   } catch (e) {
     return {
       authData: null,
@@ -83,9 +84,9 @@ export const composeAuthData = (
  * });
  */
 export default function tokenSession(params: TokenSessionParams): TokenSessionInstance {
-  const { token, onUpdate, initialLogin, options } = params || {}
+  const { token, onUpdate, initialLogin, options, avatarBaseUrl } = params || {}
 
-  const { authData, error } = composeAuthData(token, options)
+  const { authData, error } = composeAuthData(token, options, avatarBaseUrl)
 
   const state = { auth: authData, error: error, loggedIn: false, isProcessing: false }
 

@@ -110,11 +110,16 @@ const createOidcRequest = async ({
 interface HandleOidcResponseParams {
   issuerURL: string
   clientID: string
+  avatarBaseUrl?: string
 }
 
 //################################ RESPONSE #################################
 // handle the response from ID provider
-const handleOidcResponse = async ({ issuerURL, clientID }: HandleOidcResponseParams): Promise<AuthData | null> => {
+const handleOidcResponse = async ({
+  issuerURL,
+  clientID,
+  avatarBaseUrl,
+}: HandleOidcResponseParams): Promise<AuthData | null> => {
   const oidcState = getResponseState()
   // no oidc state presented or it does not match the stored one -> return null
   if (!oidcState) {
@@ -145,7 +150,7 @@ const handleOidcResponse = async ({ issuerURL, clientID }: HandleOidcResponsePar
       JWT: idToken,
       raw: tokenData,
       refreshToken: refreshToken || undefined,
-      parsed: parseIdTokenData(tokenData),
+      parsed: parseIdTokenData(tokenData, avatarBaseUrl),
     }
 
     if (oidcState.lastUrl) {
@@ -168,6 +173,7 @@ interface RefreshOidcTokenParams {
   clientID: string
   flowType: FlowType
   refreshToken: string
+  avatarBaseUrl?: string
 }
 
 // Refresh token works only for the code flow!
@@ -176,6 +182,7 @@ const refreshOidcToken = async ({
   clientID,
   flowType,
   refreshToken,
+  avatarBaseUrl,
 }: RefreshOidcTokenParams): Promise<AuthData | null> => {
   if (flowType !== FLOW_TYPE.CODE) return null
   try {
@@ -193,7 +200,7 @@ const refreshOidcToken = async ({
       JWT: idToken,
       raw: tokenData,
       refreshToken: newRefreshToken || undefined,
-      parsed: parseIdTokenData(tokenData),
+      parsed: parseIdTokenData(tokenData, avatarBaseUrl),
     }
   } catch (error: unknown) {
     if (error instanceof Error) {
@@ -256,6 +263,7 @@ const oidcSession = (params: OidcSessionParams): OidcSessionInstance => {
     onUpdate,
     requestParams,
     callbackURL,
+    avatarBaseUrl,
     ...unknownProps
   } = params || {}
   let flowType = flowTypeParam
@@ -276,7 +284,7 @@ const oidcSession = (params: OidcSessionParams): OidcSessionInstance => {
     console.warn(
       `WARNING: (OAUTH) unknown options: ${Object.keys(unknownProps).join(
         ","
-      )}. Allowed options are issuerURL, clientID, initialLogin, refresh, flowType, onUpdate, requestParams, callbackURL`
+      )}. Allowed options are issuerURL, clientID, initialLogin, refresh, flowType, onUpdate, requestParams, callbackURL, avatarBaseUrl`
     )
   }
 
@@ -369,6 +377,7 @@ const oidcSession = (params: OidcSessionParams): OidcSessionInstance => {
         clientID,
         flowType,
         refreshToken,
+        avatarBaseUrl,
       })
       receiveNewData(promise).then(
         () => {},
@@ -399,7 +408,7 @@ const oidcSession = (params: OidcSessionParams): OidcSessionInstance => {
     update({ isProcessing: true })
     // try to get auth infos from the URL if current page load is a redirect from ID Provider
     // Initial auth state!
-    receiveNewData(handleOidcResponse({ issuerURL, clientID })).then(
+    receiveNewData(handleOidcResponse({ issuerURL, clientID, avatarBaseUrl })).then(
       () => {},
       () => {}
     )

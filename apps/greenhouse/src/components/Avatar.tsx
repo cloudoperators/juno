@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from "react"
+import React, { useState, useEffect } from "react"
 
 import { Stack } from "@cloudoperators/juno-ui-components"
 
@@ -12,20 +12,29 @@ h-8
 w-8
 bg-theme-background-lvl-2
 rounded-full
-bg-cover 
+object-cover
 `
 
-const Avatar = ({ userName, url }: any) => {
+interface AvatarProps {
+  userName?: string
+  url?: string
+  fallback?: React.ReactNode
+}
+
+const Avatar = ({ userName, url, fallback }: AvatarProps) => {
+  const [imgError, setImgError] = useState(false)
+
+  // Reset error state when the URL changes so a new URL is always attempted
+  useEffect(() => {
+    setImgError(false)
+  }, [url])
+
   return (
     <Stack alignment="center">
-      {url && (
-        <div
-          style={{
-            background: `url(${url}) no-repeat`,
-            backgroundSize: `cover`,
-          }}
-          className={avatarCss}
-        />
+      {url && !imgError ? (
+        <img src={url} alt={userName ?? "User avatar"} className={avatarCss} onError={() => setImgError(true)} />
+      ) : (
+        (fallback ?? null)
       )}
       {userName && <span className="ml-2">{userName}</span>}
     </Stack>

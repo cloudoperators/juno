@@ -87,7 +87,7 @@ This JavaScript module provides a token-based session management system for a cl
 
 ### Token Session (JWT)
 
-The default exported function tokenSession is responsible for creating and managing an authentication session based on the provided JWT token. It takes an object params as an argument, which can include properties like token, onUpdate, options, and additional unknown properties.
+The default exported function tokenSession is responsible for creating and managing an authentication session based on the provided JWT token. It takes an object params as an argument, which can include properties like token, onUpdate, options, avatarBaseUrl, and additional unknown properties.
 
 The function processes the JWT token to parse and extend it with any provided options. It initializes the session state with properties like `auth`, `error`, `loggedIn`, and `isProcessing`. The session provides methods such as `login` and `logout` to simulate login and logout actions, while `onUpdate` is called with the updated session state.
 
@@ -138,7 +138,7 @@ export default function tokenSession(token, params) {
 
 #### Mocked Session
 
-The default exported function `mockedSession` is responsible for creating and managing a mocked authentication session. It takes in an object `params` as an argument, which can include properties like `token`, `initialLogin`, `onUpdate`, and additional unknown properties.
+The default exported function `mockedSession` is responsible for creating and managing a mocked authentication session. It takes in an object `params` as an argument, which can include properties like `token`, `initialLogin`, `onUpdate`, `avatarBaseUrl`, and additional unknown properties.
 
 The function initializes the `state` object with properties like `auth` (representing the authentication data), `error`, `loggedIn`, and `isProcessing`. It defines methods such as `login`, `logout`, and `refresh` to simulate login, logout, and token refresh actions, respectively. If `initialLogin` is true, it calls the `login` function to set the initial state.
 
@@ -165,6 +165,7 @@ Create a oidc session object
 | refresh (optional) | <code>boolean</code> | true or false (default) |
 | requestParams (optional) | <code>object</code> | additional parameters that are initially sent to the ID provider (oidc redirect) |
 | callbackURL (optional) | <code>string</code> | default callback URL is `window.location.origin` |
+| avatarBaseUrl (optional) | <code>string</code> | base URL for avatar images, e.g. `https://avatars.example.com/avatar`. When omitted, `avatarUrl` fields in parsed token data are empty strings. |
 | onUpdate (optional) | <code>function</code> | onUpdate should be specified. Otherwise you won't get the notification about login, logout or refresh |
 
 **returns**

@@ -50,6 +50,7 @@ export type AppProps = {
   currentHost?: string
   enableHashedRouting?: boolean
   basePath?: string
+  avatarBaseUrl?: string
 }
 
 const getUser = (auth: AuthContextValue) => ({

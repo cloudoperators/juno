@@ -268,6 +268,8 @@ export interface OidcSessionParams {
   requestParams?: string | Record<string, string>
   /** Callback URL override for OAuth redirect */
   callbackURL?: string
+  /** Base URL for avatar images (e.g. "https://avatars.example.com/avatar"). No avatarUrl is set when omitted. */
+  avatarBaseUrl?: string
 }
 
 /**
@@ -311,6 +313,8 @@ export interface TokenSessionParams {
   initialLogin?: boolean
   /** Callback function called on auth state updates */
   onUpdate: (_state: TokenSessionState) => void
+  /** Base URL for avatar images (e.g. "https://avatars.example.com/avatar"). No avatarUrl is set when omitted. */
+  avatarBaseUrl?: string
 }
 
 /**
@@ -335,6 +339,8 @@ export interface MockedSessionParams {
   initialLogin?: boolean
   /** Callback function called on auth state updates */
   onUpdate: (_state: SessionState) => void
+  /** Base URL for avatar images (e.g. "https://avatars.example.com/avatar"). No avatarUrl is set when omitted. */
+  avatarBaseUrl?: string
 }
 
 /**

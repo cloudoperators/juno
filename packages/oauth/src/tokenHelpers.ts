@@ -64,7 +64,7 @@ const extractNameFromEmail = (email: string): EmailName | null | undefined => {
  * @param tokenData - Raw ID token payload
  * @returns Parsed token data with user information
  */
-export function parseIdTokenData(tokenData: IdTokenData): ParsedTokenData {
+export function parseIdTokenData(tokenData: IdTokenData, avatarBaseUrl?: string): ParsedTokenData {
   const email = tokenData.mail || tokenData.email || ""
   const loginName = tokenData.login_name || tokenData.name || tokenData.subject || tokenData.sub || ""
   let firstName = tokenData.first_name
@@ -78,6 +78,8 @@ export function parseIdTokenData(tokenData: IdTokenData): ParsedTokenData {
   // Use the name claim for userId (SAP employee ID like D123456)
   // The sub claim is an opaque identifier per OIDC spec, not a user ID
   const userId = tokenData?.name?.match?.(regex) ? tokenData.name : null
+  // strip trailing slash to avoid double slashes in constructed URLs
+  const baseUrl = avatarBaseUrl?.replace(/\/$/, "")
 
   const parsedData: ParsedTokenData = {
     loginName,
@@ -90,9 +92,9 @@ export function parseIdTokenData(tokenData: IdTokenData): ParsedTokenData {
     groups: tokenData.groups,
     userId: userId,
     avatarUrl: {
-      small: `https://avatars.wdf.sap.corp/avatar/${userId || loginName}?size=24`,
-      large: `https://avatars.wdf.sap.corp/avatar/${userId || loginName}?size=256`,
-      default: `https://avatars.wdf.sap.corp/avatar/${userId || loginName}`,
+      small: baseUrl && (userId || loginName) ? `${baseUrl}/${encodeURIComponent(userId || loginName)}?size=24` : "",
+      large: baseUrl && (userId || loginName) ? `${baseUrl}/${encodeURIComponent(userId || loginName)}?size=256` : "",
+      default: baseUrl && (userId || loginName) ? `${baseUrl}/${encodeURIComponent(userId || loginName)}` : "",
     },
   }
 

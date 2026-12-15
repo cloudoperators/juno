@@ -16,8 +16,15 @@ update_json_field() {
   field="$1"
   value="$2"
   if [ -n "$value" ]; then
-    # Ensure jq and temporary file handling are POSIX compliant
-    jq --arg v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >tmp.json && mv tmp.json "$APP_PROPS_FILE"
+    # same directory as APP_PROPS_FILE to avoid cross-device mv failures; XXXXXX is replaced by mktemp with a random suffix to ensure a unique filename
+    tmpfile=$(mktemp "${APP_PROPS_FILE}.XXXXXX")
+    # remove the temp file if jq fails; on success mv consumes it. Scoped locally so the global EXIT trap stays free.
+    if jq --arg v "$value" ".${field} = \$v" "$APP_PROPS_FILE" >"$tmpfile"; then
+      mv "$tmpfile" "$APP_PROPS_FILE"
+    else
+      rm -f "$tmpfile"
+      return 1
+    fi
   fi
 }
 
@@ -27,6 +34,7 @@ update_json_field "theme" "$THEME"
 update_json_field "apiEndpoint" "$K8S_API_ENDPOINT"
 update_json_field "authIssuerUrl" "$OIDC_ISSUER_URL"
 update_json_field "authClientId" "$OIDC_CLIENT_ID"
+update_json_field "avatarBaseUrl" "$AVATAR_BASE_URL"
 
 echo "$APP_PROPS_FILE has been updated."
 

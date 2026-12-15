@@ -3,5 +3,6 @@
   "authClientId": "client-id",
   "currentHost": "https://assets.server.com/",
   "apiEndpoint": "https://api.greenhouse.com/",
-  "enableHashedRouting": false
+  "enableHashedRouting": false,
+  "avatarBaseUrl": ""
 }
