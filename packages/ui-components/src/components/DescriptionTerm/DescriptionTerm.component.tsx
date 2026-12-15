@@ -30,7 +30,6 @@ const baseStyles = (textContain: TextContainType | undefined) => {
     jn:font-bold
     jn:gap-y-[0.25rem]
     jn:p-2
-    jn:col-span-1
     jn:group-[.align-right]:text-right
     jn:group-[.align-left]:text-left
     ${dtTextContain}

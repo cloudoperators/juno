@@ -28,7 +28,6 @@ const baseStyles = (textContain: TextContainType | undefined) => {
     jn:bg-dd-background
     jn:text-dd-text
     jn:p-2
-    jn:col-span-3
     ${ddTextContain}
     ${ddMinWidth}
     ${ddGridCols}

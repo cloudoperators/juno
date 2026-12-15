@@ -17,19 +17,19 @@ const meta: Meta<typeof DL> = {
     docs: {
       description: {
         component: `
-A component that contains a list of terms and their corresponding descriptions. 
+A component that contains a list of terms and their corresponding descriptions.
 
 This component enforces structure by expecting child elements of \`DescriptionTerm\` and \`DescriptionDefinition\`.
 
 ### Grid Layout
-- By default, the component uses a 4-column grid layout where each \`DescriptionTerm\` spans 1 column and each \`DescriptionDefinition\` spans 3 columns.
-- Customise the grid template by passing other Tailwind CSS grid classes via the \`className\` prop to override the defaults.
+- The component uses a two-column grid: the term column and the definition column, which takes the remaining space.
+- By default the term column is \`"25%"\` wide (a 1:3 term-to-definition ratio). Use the \`termWidth\` prop to change it — it accepts any valid CSS grid track width, such as a percentage (\`"33%"\`), a length (\`"200px"\`, \`"12rem"\`), or \`"auto"\` to size the term column to its content.
 
 #### Example
 \`\`\`jsx
-<DL className="grid-cols-2">
-  <DT className="col-span-1">Shipping Method</DT>
-  <DD className="col-span-1">Standard shipping: 5-7 business days.</DD>
+<DL termWidth="200px">
+  <DT>Shipping Method</DT>
+  <DD>Standard shipping: 5-7 business days.</DD>
 </DL>
 \`\`\`
         `,
@@ -83,6 +83,29 @@ export const LeftAligned: Story = {
         Available via phone, email, and live chat from 9 AM to 6 PM, Monday to Friday. Our support team is ready to
         assist with any inquiries.
       </DD>
+    </DL>
+  ),
+}
+
+export const TermWidth: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `termWidth` to set the width of the term column. Accepts any valid CSS grid track width — a percentage (e.g. `"33%"`), a length (e.g. `"200px"`, `"12rem"`), or `"auto"` to size the term column to its content. The definition column takes the remaining space. Defaults to `"25%"`.',
+      },
+    },
+  },
+  render: (args) => (
+    <DL termWidth="50%" {...args}>
+      <DT>Shipping Method</DT>
+      <DD>Standard shipping: 5-7 business days.</DD>
+      <DT>Payment Options</DT>
+      <DD>
+        Credit/Debit cards, PayPal, and bank transfer. Lots and lots and lots of options. Oh so many, many options.
+      </DD>
+      <DT>Delivery Time</DT>
+      <DD>1 day, 2 days, 3 days.</DD>
     </DL>
   ),
 }
