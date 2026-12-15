@@ -12,6 +12,13 @@ export interface DescriptionListProps {
      */
     alignTerms?: "left" | "right";
     /**
+     * Controls the width of the term column. Accepts any valid CSS grid track width — a percentage
+     * (e.g. `"25%"`, `"33%"`), a length (e.g. `"200px"`, `"12rem"`), or `"auto"` to size the column
+     * to its content. The definition column always takes the remaining space (`1fr`).
+     * Defaults to `"25%"`, matching the component's previous fixed 1:3 layout.
+     */
+    termWidth?: string;
+    /**
      * Additional custom class names to apply styles to the <dl> element or to extend styling from the design system.
      */
     className?: string;
