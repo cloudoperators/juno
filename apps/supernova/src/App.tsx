@@ -20,6 +20,7 @@ import { convertAppStateToUrlState, extractSearchStringFromHashFragment, readLeg
 export interface JumpOffLink {
   label: string
   url: string
+  absoluteUrl?: string
 }
 
 export interface AppProps extends PluginProps {
