@@ -362,7 +362,18 @@ Example value:
 
 ### Alert Jump-Off Links (**optional**)
 
-Defines a list of dynamic links that appear alongside each alert in both the alert list and the alert detail panel. Each entry has a `label` (the link text) and a `url` (the link target). URLs support `{labels.xxx}` and `{annotations.xxx}` placeholders that are resolved against the individual alert's data at render time. If any placeholder in a URL cannot be resolved for a given alert, that link is silently omitted for that alert.
+Defines a list of dynamic links that appear alongside each alert in both the alert list and the alert detail panel. Each entry has a `label` (the link text) and a `url` (the link target). URLs support the following placeholders, resolved against the individual alert's data at render time. If any placeholder in a URL cannot be resolved for a given alert, that link is silently omitted for that alert. Supported URL schemes are `https://`, `http://`, and `mailto:`.
+
+| Placeholder          | Resolves to                                              |
+| -------------------- | -------------------------------------------------------- |
+| `{labels.xxx}`       | `alert.labels.xxx` — percent-encoded                     |
+| `{annotations.xxx}`  | `alert.annotations.xxx` — percent-encoded                |
+| `{alert.xxx}`        | `alert.xxx` (root-level string field) — percent-encoded  |
+| `{labels.xxx!}`      | `alert.labels.xxx` — raw, no encoding                    |
+| `{annotations.xxx!}` | `alert.annotations.xxx` — raw, no encoding               |
+| `{alert.xxx!}`       | `alert.xxx` (root-level string field) — raw, no encoding |
+
+The `!` modifier injects the value as-is without percent-encoding. Use it when the value is already URL-safe and must not be encoded — for example when `generatorURL` contains a path and query string that would be broken by encoding (`?` → `%3F`, `&` → `%26`). Only use it with values from trusted sources; arbitrary label values could otherwise alter the constructed URL.
 
 To set the alert jump-off links:
 
@@ -372,6 +383,11 @@ Example value:
 
 ```json
 [
+  {
+    "label": "Prometheus",
+    "url": "https://prometheus.{labels.region}.example.com{alert.generatorURL!}",
+    "absoluteUrl": "{alert.generatorURL}"
+  },
   {
     "label": "My Tool",
     "url": "https://mytool.{labels.region}.example.com/alerts/{labels.alertname}"
@@ -383,35 +399,19 @@ Example value:
 ]
 ```
 
-In the example above, the first link only appears for alerts that have both a `region` and an `alertname` label. The second link only appears for alerts that have a `summary` annotation.
+In the example above, `Prometheus` resolves using `absoluteUrl` when `generatorURL` is already a full `https://` URL (e.g. from a remote Prometheus), and falls back to the `url` template with raw injection for relative `generatorURL` values (e.g. `/graph?...` from a local Prometheus). It is omitted when `generatorURL` is absent. The second link only appears for alerts that have both a `region` and an `alertname` label. The third link only appears for alerts that have a `summary` annotation.
 
 Given an alert with the following data:
 
 ```json
 {
-  "fingerprint": "50ba17b3ba9f2947",
-  "startsAt": "2026-12-08T11:10:50.379Z",
-  "endsAt": "2026-12-08T11:16:20.379Z",
-  "updatedAt": "2026-12-08T11:12:20.389Z",
   "generatorURL": "https://prometheus.example.com/graph?...",
-  "receivers": [{ "name": "slack-notifications" }, { "name": "pagerduty" }],
-  "status": {
-    "state": "active",
-    "inhibitedBy": [],
-    "silencedBy": [],
-    "mutedBy": []
-  },
   "labels": {
     "alertname": "PodOOMKilled",
-    "cluster": "eu-de-1",
-    "cluster_type": "metal",
-    "region": "eu-de-1",
-    "severity": "critical",
-    "service": "compute"
+    "region": "eu-de-1"
   },
   "annotations": {
-    "summary": "pod-oom-killed",
-    "description": "A pod in the compute namespace ran out of memory and was killed by the kernel."
+    "summary": "pod-oom-killed"
   }
 }
 ```
@@ -419,6 +419,44 @@ Given an alert with the following data:
 - `My Tool` resolves to `https://mytool.eu-de-1.example.com/alerts/PodOOMKilled` and is shown.
 - `Tracker` resolves to `https://tracker.example.com/search?q=pod-oom-killed` and is shown.
 - An alert missing any of the referenced labels or annotations will not show that link.
+
+### absoluteUrl — label that already holds a full URL
+
+Some labels may already contain a fully qualified `https://` URL rather than a relative path. Passing such a value through the `url` template would produce a broken double-URL. The optional `absoluteUrl` field handles this case:
+
+```json
+{
+  "label": "My Tool",
+  "url": "https://mytool.{labels.region}.example.com/{labels.dashboard}",
+  "absoluteUrl": "{labels.dashboard}"
+}
+```
+
+When `absoluteUrl` is set, it is checked first. If the resolved label value is a valid `https://` or `http://` URL it is used directly and the `url` template is ignored. Otherwise the template is resolved as normal.
+
+| `labels.dashboard` value                    | result                                                                  |
+| ------------------------------------------- | ----------------------------------------------------------------------- |
+| `https://mytool.example.com/dashboards/foo` | used directly (`absoluteUrl` wins)                                      |
+| `dashboards/foo` (relative path)            | template is used: `https://mytool.eu-de-1.example.com/dashboards%2Ffoo` |
+| absent                                      | link is not rendered                                                    |
+| `javascript:...` or any non-http(s) value   | treated as relative; template is used                                   |
+
+The `absoluteUrl` value must be a single `{labels.xxx}`, `{annotations.xxx}`, or `{alert.xxx}` placeholder. The `!` raw-injection modifier is **not valid** here — `absoluteUrl` resolves to a complete URL, not a fragment to inject, so the modifier is rejected and the link is treated as absent.
+
+This field is a **transitional mechanism** for labels that are migrating from relative paths to full URLs. Once all alert rules emit full URLs the `url` template and `absoluteUrl` can both be dropped.
+
+### Email Owner
+
+To add a pre-filled email link, use a `mailto:` URL with annotation placeholders:
+
+```json
+{
+  "label": "Email Owner",
+  "url": "mailto:?subject={annotations.mail_subject}&body={annotations.mail_body}"
+}
+```
+
+The link is omitted for any alert where either annotation is absent.
 
 ## Contributing
 

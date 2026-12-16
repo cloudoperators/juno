@@ -3,26 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from "react"
+import React, { useEffect } from "react"
 
 import { Stack } from "@cloudoperators/juno-ui-components"
 import { useGlobalsAlertJumpOffLinks } from "../../StoreProvider"
 import { resolveJumpOffLinkUrl } from "../../../lib/utils"
 import type { JumpOffLink } from "../../../App"
-
-// Label name that triggers direct-URL resolution for the playbook label.
-//
-// Playbook link resolution rules (isPlaybook = link.label matches this constant):
-//
-// config URL                                  labels.playbook            result
-// ------------------------------------------  -------------------------  ------------------------------------------
-// https://example.com/{labels.playbook}        https://full-url.com       https://full-url.com  (used directly)
-// https://example.com/{labels.playbook}        some/relative              https://example.com/some%2Frelative
-// https://example.com/{labels.playbook}        http.evil://something      https://example.com/http.evil%3A%2F%2Fsomething
-// https://example.com/{labels.playbook}        (absent)                   not rendered
-// https://my-wiki.example.com/all-runbooks     https://full-url.com       https://full-url.com  (label used directly)
-// https://my-wiki.example.com/all-runbooks     (absent)                   not rendered
-export const PLAYBOOK_LINK_LABEL = "Playbook"
 
 const isValidHttpUrl = (url: string): boolean => {
   try {
@@ -33,29 +19,67 @@ const isValidHttpUrl = (url: string): boolean => {
   }
 }
 
+// Resolves a single {labels.xxx}, {annotations.xxx}, or {alert.xxx} placeholder to its string value.
+// Returns null if the template is not exactly one placeholder, the value is missing, or (when
+// rejectRawModifier is true) the placeholder uses the ! modifier — which is not valid for absoluteUrl
+// since the resolved value must already be a full URL, not a URL fragment to inject.
+const resolveSinglePlaceholder = (
+  template: string,
+  alert: Record<string, any>,
+  { rejectRawModifier = false }: { rejectRawModifier?: boolean } = {}
+): string | null => {
+  const match = template.match(/^\{(labels|annotations|alert)\.([^}!]+)(!?)\}$/)
+  if (!match) return null
+  if (rejectRawModifier && match[3] === "!") return null
+  const value = match[1] === "alert" ? alert?.[match[2]] : alert?.[match[1]]?.[match[2]]
+  if (value == null) return null
+  if (match[1] === "alert" && typeof value !== "string") return null
+  return String(value)
+}
+
+const ABSOLUTE_URL_PLACEHOLDER = /^\{(labels|annotations|alert)\.[^}!]+(!?)\}$/
+
 const AlertLinks = ({ alert, className }: any) => {
   const alertJumpOffLinks = useGlobalsAlertJumpOffLinks()
-  const playbookUrl = alert?.labels?.playbook
-  const playbookLabelLower = PLAYBOOK_LINK_LABEL.toLowerCase()
+
+  useEffect(() => {
+    ;(alertJumpOffLinks ?? []).forEach((link: JumpOffLink) => {
+      if (link.absoluteUrl && !ABSOLUTE_URL_PLACEHOLDER.test(link.absoluteUrl)) {
+        console.warn(
+          `[AlertLinks] absoluteUrl "${link.absoluteUrl}" (link: "${link.label}") is not a single {labels.xxx}, {annotations.xxx}, or {alert.xxx} placeholder and will be ignored.`
+        )
+      }
+    })
+  }, [alertJumpOffLinks])
 
   return (
     <Stack gap="3" className={className}>
-      {alert?.generatorURL && (
-        <a
-          className="underline"
-          href={alert?.generatorURL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Prometheus
-        </a>
-      )}
       {(alertJumpOffLinks ?? []).map((link: JumpOffLink) => {
-        const isPlaybook = link.label.toLowerCase() === playbookLabelLower
-        if (isPlaybook && !playbookUrl) return null
-        const href = isPlaybook && isValidHttpUrl(playbookUrl) ? playbookUrl : resolveJumpOffLinkUrl(link.url, alert)
+        let href: string | null = null
+
+        // absoluteUrl wins when the resolved value is already a fully qualified http(s) URL.
+        // The ! modifier is not valid here — absoluteUrl resolves to a full URL, not a fragment to inject.
+        if (link.absoluteUrl) {
+          const candidate = resolveSinglePlaceholder(link.absoluteUrl, alert, { rejectRawModifier: true })
+          if (candidate && isValidHttpUrl(candidate)) {
+            href = candidate
+          }
+        }
+
+        if (!href) {
+          // if url is itself a single placeholder resolving to a full URL, use it directly
+          const candidate = resolveSinglePlaceholder(link.url, alert)
+          if (candidate && isValidHttpUrl(candidate)) {
+            href = candidate
+          }
+        }
+
+        if (!href) {
+          href = resolveJumpOffLinkUrl(link.url, alert)
+        }
+
         if (!href) return null
+
         return (
           <a
             key={`${link.url}-${link.label}`}
@@ -69,18 +93,6 @@ const AlertLinks = ({ alert, className }: any) => {
           </a>
         )
       })}
-      {alert?.annotations?.mail_subject && (
-        <a
-          className="underline"
-          href={`mailto:?subject=${encodeURIComponent(
-            alert?.annotations?.mail_subject
-          )}&body=${encodeURIComponent(alert?.annotations?.mail_body)}`}
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          Email Owner
-        </a>
-      )}
     </Stack>
   )
 }

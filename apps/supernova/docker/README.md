@@ -22,6 +22,8 @@ To provide a custom configuration file, mount your `appProps.json` via a Docker 
 docker run -v /path/to/your/appProps.json:/appProps.json -p 3010:80 supernova
 ```
 
+A template with all available fields can be found at [`appProps.template.json`](../appProps.template.json).
+
 ### 2. Using Environment Variables
 
 Alternatively, you can configure the application directly using environment variables:
@@ -109,3 +111,24 @@ Example:
 - **`USERNAME`**:
 
 Username used for forms and API requests.
+
+- **`ALERT_JUMP_OFF_LINKS`**:
+
+A list of dynamic links shown alongside each alert. Each entry requires a `label` (link text) and a `url` (link target). Supported URL schemes are `https://`, `http://`, and `mailto:`. Supported placeholders: `{labels.xxx}`, `{annotations.xxx}`, and `{alert.xxx}` (any root-level string field, e.g. `{alert.generatorURL}`, `{alert.fingerprint}`). An entry is omitted for a given alert if any placeholder cannot be resolved. The optional `absoluteUrl` field (a single `{labels.xxx}`, `{annotations.xxx}`, or `{alert.xxx}` placeholder) causes the link to use that value directly when it is already a fully qualified `https://` URL, falling back to the `url` template otherwise.
+
+Append `!` before the closing `}` to inject a placeholder value **without** percent-encoding — e.g. `{alert.generatorURL!}`. Use this when the value already contains URL-safe characters that must not be escaped (such as `?` and `&` in `generatorURL`).
+
+Example:
+
+```json
+[
+  {
+    "label": "Prometheus",
+    "url": "https://prometheus.{labels.region}.example.com{alert.generatorURL!}",
+    "absoluteUrl": "{alert.generatorURL}"
+  },
+  { "label": "Playbook", "url": "https://playbooks.example.com/{labels.playbook}", "absoluteUrl": "{labels.playbook}" },
+  { "label": "Logs", "url": "https://logs.{labels.region}.example.com/{labels.kibana}" },
+  { "label": "Email Owner", "url": "mailto:?subject={annotations.mail_subject}&body={annotations.mail_body}" }
+]
+```
