@@ -1,5 +1,13 @@
 # @cloudoperators/juno-app-doop
 
+## 2.6.58
+
+### Patch Changes
+
+- Updated dependencies [37d3354]
+  - @cloudoperators/juno-ui-components@9.13.1
+  - @cloudoperators/juno-messages-provider@0.2.68
+
 ## 2.6.57
 
 ### Patch Changes

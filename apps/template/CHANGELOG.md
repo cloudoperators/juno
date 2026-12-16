@@ -1,5 +1,12 @@
 # @cloudoperators/juno-app-template
 
+## 2.1.4
+
+### Patch Changes
+
+- Updated dependencies [37d3354]
+  - @cloudoperators/juno-ui-components@9.13.1
+
 ## 2.1.3
 
 ### Patch Changes
