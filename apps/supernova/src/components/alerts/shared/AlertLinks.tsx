@@ -78,4 +78,3 @@ const AlertLinks = ({ alert, className }: any) => {
 }
 
 export default AlertLinks
-

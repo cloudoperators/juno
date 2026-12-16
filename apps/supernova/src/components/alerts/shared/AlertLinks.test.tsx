@@ -63,9 +63,7 @@ describe("AlertLinks", () => {
     })
 
     it("injects {labels.xxx!} raw without encoding", () => {
-      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([
-        { label: "Tool", url: "https://example.com/{labels.path!}" },
-      ])
+      mockUseGlobalsAlertJumpOffLinks.mockReturnValue([{ label: "Tool", url: "https://example.com/{labels.path!}" }])
       const alert = { labels: { path: "some/path?foo=bar" } }
       render(<AlertLinks alert={alert} />)
       expect(screen.getByText("Tool")).toHaveAttribute("href", "https://example.com/some/path?foo=bar")
@@ -159,10 +157,7 @@ describe("AlertLinks", () => {
       ])
       const alert = { labels: { region: "eu-de-1", persesDashboard: "dashboards/foo" } }
       render(<AlertLinks alert={alert} />)
-      expect(screen.getByText("Perses")).toHaveAttribute(
-        "href",
-        "https://perses.eu-de-1.example.com/dashboards%2Ffoo"
-      )
+      expect(screen.getByText("Perses")).toHaveAttribute("href", "https://perses.eu-de-1.example.com/dashboards%2Ffoo")
     })
 
     it("falls back to the url template when the label value is not a valid URL", () => {
@@ -175,10 +170,7 @@ describe("AlertLinks", () => {
       ])
       const alert = { labels: { region: "eu-de-1", persesDashboard: "not-a-url" } }
       render(<AlertLinks alert={alert} />)
-      expect(screen.getByText("Perses")).toHaveAttribute(
-        "href",
-        "https://perses.eu-de-1.example.com/not-a-url"
-      )
+      expect(screen.getByText("Perses")).toHaveAttribute("href", "https://perses.eu-de-1.example.com/not-a-url")
     })
 
     it("does not render when absoluteUrl label is absent and url template is unresolvable", () => {

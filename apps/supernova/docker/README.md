@@ -122,7 +122,11 @@ Example:
 
 ```json
 [
-  { "label": "Prometheus", "url": "https://prometheus.{labels.region}.example.com{alert.generatorURL!}", "absoluteUrl": "{alert.generatorURL}" },
+  {
+    "label": "Prometheus",
+    "url": "https://prometheus.{labels.region}.example.com{alert.generatorURL!}",
+    "absoluteUrl": "{alert.generatorURL}"
+  },
   { "label": "Playbook", "url": "https://playbooks.example.com/{labels.playbook}", "absoluteUrl": "{labels.playbook}" },
   { "label": "Logs", "url": "https://logs.{labels.region}.example.com/{labels.kibana}" },
   { "label": "Email Owner", "url": "mailto:?subject={annotations.mail_subject}&body={annotations.mail_body}" }

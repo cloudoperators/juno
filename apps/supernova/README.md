@@ -364,14 +364,14 @@ Example value:
 
 Defines a list of dynamic links that appear alongside each alert in both the alert list and the alert detail panel. Each entry has a `label` (the link text) and a `url` (the link target). URLs support the following placeholders, resolved against the individual alert's data at render time. If any placeholder in a URL cannot be resolved for a given alert, that link is silently omitted for that alert. Supported URL schemes are `https://`, `http://`, and `mailto:`.
 
-| Placeholder | Resolves to |
-|---|---|
-| `{labels.xxx}` | `alert.labels.xxx` — percent-encoded |
-| `{annotations.xxx}` | `alert.annotations.xxx` — percent-encoded |
-| `{alert.xxx}` | `alert.xxx` (root-level string field) — percent-encoded |
-| `{labels.xxx!}` | `alert.labels.xxx` — raw, no encoding |
-| `{annotations.xxx!}` | `alert.annotations.xxx` — raw, no encoding |
-| `{alert.xxx!}` | `alert.xxx` (root-level string field) — raw, no encoding |
+| Placeholder          | Resolves to                                              |
+| -------------------- | -------------------------------------------------------- |
+| `{labels.xxx}`       | `alert.labels.xxx` — percent-encoded                     |
+| `{annotations.xxx}`  | `alert.annotations.xxx` — percent-encoded                |
+| `{alert.xxx}`        | `alert.xxx` (root-level string field) — percent-encoded  |
+| `{labels.xxx!}`      | `alert.labels.xxx` — raw, no encoding                    |
+| `{annotations.xxx!}` | `alert.annotations.xxx` — raw, no encoding               |
+| `{alert.xxx!}`       | `alert.xxx` (root-level string field) — raw, no encoding |
 
 The `!` modifier injects the value as-is without percent-encoding. Use it when the value is already URL-safe and must not be encoded — for example when `generatorURL` contains a path and query string that would be broken by encoding (`?` → `%3F`, `&` → `%26`). Only use it with values from trusted sources; arbitrary label values could otherwise alter the constructed URL.
 
@@ -434,12 +434,12 @@ Some labels may already contain a fully qualified `https://` URL rather than a r
 
 When `absoluteUrl` is set, it is checked first. If the resolved label value is a valid `https://` or `http://` URL it is used directly and the `url` template is ignored. Otherwise the template is resolved as normal.
 
-| `labels.dashboard` value | result |
-|---|---|
-| `https://mytool.example.com/dashboards/foo` | used directly (`absoluteUrl` wins) |
-| `dashboards/foo` (relative path) | template is used: `https://mytool.eu-de-1.example.com/dashboards%2Ffoo` |
-| absent | link is not rendered |
-| `javascript:...` or any non-http(s) value | treated as relative; template is used |
+| `labels.dashboard` value                    | result                                                                  |
+| ------------------------------------------- | ----------------------------------------------------------------------- |
+| `https://mytool.example.com/dashboards/foo` | used directly (`absoluteUrl` wins)                                      |
+| `dashboards/foo` (relative path)            | template is used: `https://mytool.eu-de-1.example.com/dashboards%2Ffoo` |
+| absent                                      | link is not rendered                                                    |
+| `javascript:...` or any non-http(s) value   | treated as relative; template is used                                   |
 
 The `absoluteUrl` value must be a single `{labels.xxx}`, `{annotations.xxx}`, or `{alert.xxx}` placeholder.
 
