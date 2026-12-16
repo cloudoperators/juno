@@ -22,7 +22,7 @@ const isValidHttpUrl = (url: string): boolean => {
 // Resolves a single {labels.xxx}, {annotations.xxx}, or {alert.xxx} placeholder to its string value.
 // Returns null if the template is not exactly one placeholder or the value is missing.
 const resolveSinglePlaceholder = (template: string, alert: Record<string, any>): string | null => {
-  const match = template.match(/^\{(labels|annotations|alert)\.([^}]+)\}$/)
+  const match = template.match(/^\{(labels|annotations|alert)\.([^}!]+)!?\}$/)
   if (!match) return null
   const value = match[1] === "alert" ? alert?.[match[2]] : alert?.[match[1]]?.[match[2]]
   if (value == null) return null
