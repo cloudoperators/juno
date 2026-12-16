@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from "react"
+import React, { useEffect } from "react"
 
 import { Stack } from "@cloudoperators/juno-ui-components"
 import { useGlobalsAlertJumpOffLinks } from "../../StoreProvider"
@@ -37,8 +37,20 @@ const resolveSinglePlaceholder = (
   return String(value)
 }
 
+const ABSOLUTE_URL_PLACEHOLDER = /^\{(labels|annotations|alert)\.[^}!]+(!?)\}$/
+
 const AlertLinks = ({ alert, className }: any) => {
   const alertJumpOffLinks = useGlobalsAlertJumpOffLinks()
+
+  useEffect(() => {
+    ;(alertJumpOffLinks ?? []).forEach((link) => {
+      if (link.absoluteUrl && !ABSOLUTE_URL_PLACEHOLDER.test(link.absoluteUrl)) {
+        console.warn(
+          `[AlertLinks] absoluteUrl "${link.absoluteUrl}" (link: "${link.label}") is not a single {labels.xxx}, {annotations.xxx}, or {alert.xxx} placeholder and will be ignored.`
+        )
+      }
+    })
+  }, [alertJumpOffLinks])
 
   return (
     <Stack gap="3" className={className}>

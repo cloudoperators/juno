@@ -267,6 +267,8 @@ describe("AlertLinks", () => {
       ])
       const alert = { labels: { cost: "$200" } }
       render(<AlertLinks alert={alert} />)
+      // The value is encoded faithfully ($ -> %24); it must not be mangled by $-substitution
+      // (a naive string replace would interpret sequences like $& / $` / $' in the value).
       expect(screen.getByText("Cost")).toHaveAttribute("href", "https://tracker.example.com/search?q=%24200")
     })
 
