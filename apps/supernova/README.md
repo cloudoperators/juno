@@ -441,7 +441,7 @@ When `absoluteUrl` is set, it is checked first. If the resolved label value is a
 | absent                                      | link is not rendered                                                    |
 | `javascript:...` or any non-http(s) value   | treated as relative; template is used                                   |
 
-The `absoluteUrl` value must be a single `{labels.xxx}`, `{annotations.xxx}`, or `{alert.xxx}` placeholder.
+The `absoluteUrl` value must be a single `{labels.xxx}`, `{annotations.xxx}`, or `{alert.xxx}` placeholder. The `!` raw-injection modifier is **not valid** here — `absoluteUrl` resolves to a complete URL, not a fragment to inject, so the modifier is rejected and the link is treated as absent.
 
 This field is a **transitional mechanism** for labels that are migrating from relative paths to full URLs. Once all alert rules emit full URLs the `url` template and `absoluteUrl` can both be dropped.
 

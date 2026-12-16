@@ -20,10 +20,17 @@ const isValidHttpUrl = (url: string): boolean => {
 }
 
 // Resolves a single {labels.xxx}, {annotations.xxx}, or {alert.xxx} placeholder to its string value.
-// Returns null if the template is not exactly one placeholder or the value is missing.
-const resolveSinglePlaceholder = (template: string, alert: Record<string, any>): string | null => {
-  const match = template.match(/^\{(labels|annotations|alert)\.([^}!]+)!?\}$/)
+// Returns null if the template is not exactly one placeholder, the value is missing, or (when
+// rejectRawModifier is true) the placeholder uses the ! modifier — which is not valid for absoluteUrl
+// since the resolved value must already be a full URL, not a URL fragment to inject.
+const resolveSinglePlaceholder = (
+  template: string,
+  alert: Record<string, any>,
+  { rejectRawModifier = false }: { rejectRawModifier?: boolean } = {}
+): string | null => {
+  const match = template.match(/^\{(labels|annotations|alert)\.([^}!]+)(!?)\}$/)
   if (!match) return null
+  if (rejectRawModifier && match[3] === "!") return null
   const value = match[1] === "alert" ? alert?.[match[2]] : alert?.[match[1]]?.[match[2]]
   if (value == null) return null
   if (match[1] === "alert" && typeof value !== "string") return null
@@ -38,9 +45,10 @@ const AlertLinks = ({ alert, className }: any) => {
       {(alertJumpOffLinks ?? []).map((link: JumpOffLink) => {
         let href: string | null = null
 
-        // absoluteUrl wins when the resolved value is already a fully qualified http(s) URL
+        // absoluteUrl wins when the resolved value is already a fully qualified http(s) URL.
+        // The ! modifier is not valid here — absoluteUrl resolves to a full URL, not a fragment to inject.
         if (link.absoluteUrl) {
-          const candidate = resolveSinglePlaceholder(link.absoluteUrl, alert)
+          const candidate = resolveSinglePlaceholder(link.absoluteUrl, alert, { rejectRawModifier: true })
           if (candidate && isValidHttpUrl(candidate)) {
             href = candidate
           }
