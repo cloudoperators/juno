@@ -1,5 +1,22 @@
 # @cloudoperators/juno-app-greenhouse
 
+## 1.0.0
+
+### Major Changes
+
+- 71acaaa: Add optional `avatarBaseUrl` app prop and thread it through `AuthProvider` to `oidcSession`, `tokenSession`, and `mockedSession`. Deployments must set this prop to restore avatar image URLs. When omitted, `avatarUrl` fields in parsed token data are empty strings.
+
+### Patch Changes
+
+- Updated dependencies [37d3354]
+- Updated dependencies [71acaaa]
+  - @cloudoperators/juno-ui-components@9.13.1
+  - @cloudoperators/juno-oauth@2.0.0
+  - @cloudoperators/juno-app-doop@2.6.58
+  - @cloudoperators/juno-app-heureka@1.1.33
+  - @cloudoperators/juno-app-supernova@0.20.27
+  - @cloudoperators/juno-messages-provider@0.2.68
+
 ## 0.15.3
 
 ### Patch Changes
