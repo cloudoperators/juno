@@ -25,7 +25,7 @@ export const FilterSelect = ({ filters, selectedFilters, isLoading, error, onCha
   const selectedValuesByFilterId = (selectedFilters ?? []).reduce<Record<string, Set<string>>>((acc, filter) => {
     ;(acc[filter.id] ??= new Set()).add(filter.value)
     return acc
-  }, {})
+  }, Object.create(null) as Record<string, Set<string>>)
 
   // only offer filter types that still have at least one unselected value
   const availableFilters = filters?.filter((filter) => {
