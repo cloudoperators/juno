@@ -22,7 +22,7 @@ const applyFilterSettings = (clusters: Cluster[], filterSettings?: FilterSetting
     const valuesByFilterId = filterSettings.selectedFilters.reduce<Record<string, string[]>>((acc, filter) => {
       ;(acc[filter.id] ||= []).push(filter.value)
       return acc
-    }, {})
+    }, Object.create(null) as Record<string, string[]>)
 
     for (const [filterId, label] of Object.entries(CLUSTER_FILTER_LABELS)) {
       const values = valuesByFilterId[filterId]
