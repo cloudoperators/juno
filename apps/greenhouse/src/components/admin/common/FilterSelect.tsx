@@ -19,7 +19,10 @@ type FilterSelectProps = {
 
 // Returns the set of already-selected values for a given filter ID.
 // Inactive filters are skipped so their values remain available for re-selection.
-export const getSelectedValuesForFilter = (selectedFilters: SelectedFilter[] | undefined, filterId: string): Set<string> => {
+export const getSelectedValuesForFilter = (
+  selectedFilters: SelectedFilter[] | undefined,
+  filterId: string
+): Set<string> => {
   const result = new Set<string>()
   for (const f of selectedFilters ?? []) {
     if (f.id === filterId && !f.inactive) result.add(f.value)
@@ -35,12 +38,15 @@ export const FilterSelect = ({ filters, selectedFilters, isLoading, error, onCha
   // inactive filters are skipped so their values remain available for re-selection
   const selectedValuesByFilterId = useMemo(
     () =>
-      (selectedFilters ?? []).reduce<Record<string, Set<string>>>((acc, filter) => {
-        if (!filter.inactive) {
-          ;(acc[filter.id] ??= new Set()).add(filter.value)
-        }
-        return acc
-      }, Object.create(null) as Record<string, Set<string>>),
+      (selectedFilters ?? []).reduce<Record<string, Set<string>>>(
+        (acc, filter) => {
+          if (!filter.inactive) {
+            ;(acc[filter.id] ??= new Set()).add(filter.value)
+          }
+          return acc
+        },
+        Object.create(null) as Record<string, Set<string>>
+      ),
     [selectedFilters]
   )
 
