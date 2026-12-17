@@ -54,3 +54,36 @@ describe("Details", () => {
     expect(screen.getByText("v1.20.0")).toBeInTheDocument()
   })
 })
+
+describe("Details node status", () => {
+  const renderWithNodes = (ready: number, total: number) => {
+    const cluster: Cluster = {
+      metadata: { name: "c" },
+      status: { nodes: { ready, total } },
+    } as unknown as Cluster
+    return render(<Details clusters={cluster} />)
+  }
+
+  const nodeText = (expected: string) =>
+    screen.getByText((_, el) => el?.classList.contains("inline-block") === true && el.textContent === expected)
+
+  it("shows both counts when some are ready and some are not", () => {
+    renderWithNodes(7, 8)
+    expect(nodeText("8 nodes (7 ready, 1 not ready)")).toBeInTheDocument()
+  })
+
+  it("omits the ready count when none are ready", () => {
+    renderWithNodes(0, 8)
+    expect(nodeText("8 nodes (8 not ready)")).toBeInTheDocument()
+  })
+
+  it("omits the not-ready count when all are ready", () => {
+    renderWithNodes(8, 8)
+    expect(nodeText("8 nodes (8 ready)")).toBeInTheDocument()
+  })
+
+  it("shows no brackets when there are no nodes", () => {
+    renderWithNodes(0, 0)
+    expect(nodeText("0 nodes")).toBeInTheDocument()
+  })
+})
