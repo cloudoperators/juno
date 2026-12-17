@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useState } from "react"
+import React, { useCallback, useMemo, useState } from "react"
 import { InputGroup, ComboBox, ComboBoxOption, SelectOption, Select, Stack } from "@cloudoperators/juno-ui-components"
 import { isEmpty } from "../utils"
 import { Filter, SelectedFilter } from "./types"
@@ -17,21 +17,32 @@ type FilterSelectProps = {
   onChange: (filter: SelectedFilter) => void
 }
 
+// Returns the set of already-selected values for a given filter ID.
+// Inactive filters are skipped so their values remain available for re-selection.
+export const getSelectedValuesForFilter = (selectedFilters: SelectedFilter[] | undefined, filterId: string): Set<string> => {
+  const result = new Set<string>()
+  for (const f of selectedFilters ?? []) {
+    if (f.id === filterId && !f.inactive) result.add(f.value)
+  }
+  return result
+}
+
 export const FilterSelect = ({ filters, selectedFilters, isLoading, error, onChange }: FilterSelectProps) => {
   const [selectedFilterId, setSelectedFilterId] = useState<string>("")
   const [selectedFilterValue, setSelectedFilterValue] = useState<string>("")
 
-  // group already-selected values by filter ID so we can hide them from options
-  const selectedValuesByFilterId = (selectedFilters ?? []).reduce<Record<string, Set<string>>>(
-    (acc, filter) => {
-      ;(acc[filter.id] ??= new Set()).add(filter.value)
-      return acc
-    },
-    Object.create(null) as Record<string, Set<string>>
+  // group already-selected active values by filter ID so we can hide them from options
+  // inactive filters are skipped so their values remain available for re-selection
+  const selectedValuesByFilterId = useMemo(
+    () =>
+      (selectedFilters ?? []).reduce<Record<string, Set<string>>>((acc, filter) => {
+        if (!filter.inactive) {
+          ;(acc[filter.id] ??= new Set()).add(filter.value)
+        }
+        return acc
+      }, Object.create(null) as Record<string, Set<string>>),
+    [selectedFilters]
   )
-
-  // filter types are always shown; only individual already-selected values are hidden from the value dropdown
-  const availableFilters = filters
 
   // first filter gets the values, second one filters empty and already-selected values
   const filterValues = filters
@@ -71,7 +82,7 @@ export const FilterSelect = ({ filters, selectedFilters, isLoading, error, onCha
             setSelectedFilterId(String(value))
           }}
         >
-          {availableFilters?.map(({ label, id }) => (
+          {filters?.map(({ label, id }) => (
             <SelectOption value={id} label={label} key={id} data-testid={id} />
           ))}
         </Select>
