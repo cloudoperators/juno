@@ -26,6 +26,7 @@ export const ExternalLink: React.FC<LinkElementProps> = ({ url, label }) => {
       className="cursor-pointer self-start"
     >
       {displayName}
+      {/* nudge the icon down to visually align it with the text baseline */}
       <Icon size="16" icon="openInNew" className="inline-flex align-middle ml-1 relative top-[2px]" />
     </a>
   ) : (

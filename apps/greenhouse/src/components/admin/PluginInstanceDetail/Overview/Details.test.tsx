@@ -16,6 +16,7 @@ const mockPlugin: Plugin = {
       "greenhouse.sap/pluginpreset": "test-preset",
       "greenhouse.sap/owned-by": "test-team",
     },
+    ownerReferences: [{ kind: "PluginPreset", name: "test-preset", apiVersion: "greenhouse.sap/v1alpha1", uid: "123" }],
   },
   spec: {
     clusterName: "test-cluster",

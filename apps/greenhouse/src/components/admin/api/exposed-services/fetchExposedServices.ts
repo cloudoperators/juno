@@ -25,7 +25,7 @@ const flattenExposedServices = (plugins: PluginsWithExposedServices[]): Flattene
   plugins.forEach((plugin) => {
     const clusterName = plugin.spec?.clusterName || NO_VALUE_DEFAULT
     const pluginName = plugin.metadata?.name || NO_VALUE_DEFAULT
-    const pluginPresetName = plugin.metadata?.ownerReferences?.[0]?.name
+    const pluginPresetName = plugin.metadata?.ownerReferences?.find((ref) => ref.kind === "PluginPreset")?.name
     const supportGroup = plugin.metadata?.labels?.[SUPPORT_GROUP_LABEL] || NO_VALUE_DEFAULT
     const exposedServices = plugin.status?.exposedServices || {}
 

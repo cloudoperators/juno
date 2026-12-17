@@ -25,7 +25,7 @@ interface DetailsProps {
 export const Details: React.FC<DetailsProps> = ({ plugin }) => {
   const exposedServices = plugin.status?.exposedServices || {}
   const exposedServicesEntries = Object.entries(exposedServices)
-  const pluginPresetName = plugin.metadata?.labels?.["greenhouse.sap/pluginpreset"]
+  const pluginPresetName = plugin.metadata?.ownerReferences?.find((ref) => ref.kind === "PluginPreset")?.name
   const clusterName = plugin.spec?.clusterName
   const exposedServicesLinks = exposedServicesEntries.map(([url, service], index) => (
     <span key={`${url}-${service.name}-${index}`}>
@@ -36,6 +36,7 @@ export const Details: React.FC<DetailsProps> = ({ plugin }) => {
   return (
     <Stack gap="4" direction="vertical">
       <ContentHeading>Details</ContentHeading>
+      {/* Stack does not support responsive breakpoint variants, so a plain div is used here */}
       <div className="flex flex-col lg:flex-row gap-4">
         <DataGrid columns={2} minContentColumns={[0]} className="flex-1">
           <DataGridRow>
