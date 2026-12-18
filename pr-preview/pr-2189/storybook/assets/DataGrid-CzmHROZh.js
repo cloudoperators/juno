@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{l as t}from"./DataGridHeadCell.component-CJls-e3t.js";function n(){return(n=e((()=>{t()})))()}export{n as t};
