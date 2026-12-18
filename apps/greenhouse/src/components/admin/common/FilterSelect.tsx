@@ -41,7 +41,7 @@ export const FilterSelect = ({ filters, selectedFilters, isLoading, error, onCha
       (selectedFilters ?? []).reduce<Record<string, Set<string>>>(
         (acc, filter) => {
           if (!filter.inactive) {
-            ;(acc[filter.id] ??= new Set()).add(filter.value)
+            (acc[filter.id] ??= new Set()).add(filter.value)
           }
           return acc
         },

@@ -43,7 +43,7 @@ const AlertLinks = ({ alert, className }: any) => {
   const alertJumpOffLinks = useGlobalsAlertJumpOffLinks()
 
   useEffect(() => {
-    ;(alertJumpOffLinks ?? []).forEach((link: JumpOffLink) => {
+    (alertJumpOffLinks ?? []).forEach((link: JumpOffLink) => {
       if (link.absoluteUrl && !ABSOLUTE_URL_PLACEHOLDER.test(link.absoluteUrl)) {
         console.warn(
           `[AlertLinks] absoluteUrl "${link.absoluteUrl}" (link: "${link.label}") is not a single {labels.xxx}, {annotations.xxx}, or {alert.xxx} placeholder and will be ignored.`
