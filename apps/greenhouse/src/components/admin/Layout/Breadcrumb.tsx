@@ -6,6 +6,7 @@
 import React from "react"
 import { Breadcrumb as BreadcrumbContainer, BreadcrumbItem } from "@cloudoperators/juno-ui-components"
 import { isMatch, useMatches, useNavigate } from "@tanstack/react-router"
+import { locationMemory } from "../../../lib/locationMemory"
 
 export const Breadcrumb = () => {
   const navigate = useNavigate()
@@ -29,8 +30,13 @@ export const Breadcrumb = () => {
             icon={"icon" in crumb ? (crumb.icon as any) : undefined}
             onClick={(e) => {
               e.preventDefault()
+              // Restore the target page's own last-known state (filters, search term)
+              // from location memory, so a crumb returns you to how you left that page
+              // without dragging another section's filters along.
+              const remembered = locationMemory.getLocation(pathname)
               navigate({
                 to: pathname,
+                search: remembered?.search ?? {},
               })
             }}
           />
