@@ -76,71 +76,63 @@ If at all necessary, use "Me"/"My" when labeling UI elements that users may perc
 
 ## Title Case
 
-Capitalize all words in titles and headings in:
+These rules are a recommendation. Application authors may apply stricter or different conventions as appropriate for their context, as long as they are consistent within their product.
 
-- Text / body copy
-- Modals
-- Panels
-- DataGrid
-- Lists
-- Buttons
-- Message / Notification titles
+Title Case applies to:
 
-Specificaly capitalize:
+- Page and section headings
+- Modal titles
+- Panel titles
+- Tab labels
+- DataGrid column headers
+- Button labels
+- Overflow- and popup-menu item labels
+- Message and notification titles
 
-- First and last word of the title
-- Nouns
-- Verbs
-- Pronouns
-- Adjectives
-- Adverbs
-- Numbers
-- Subordinating conjunctions(_Although, Because, If, When_)
+Capitalize:
 
-Do not capitalize unless first or last word:
+- The first and last word (always, regardless of word class)
+- Nouns, verbs, pronouns, adjectives, adverbs
+- Numbers, including written numerals (_One_, _Nine_; compound numerals: first part only: _Twenty-one_)
+- Subordinating conjunctions (_Although, Because, If, When_)
 
-- articles (_a, an, the_)
-- short (max 5 letters) prepositions (_at, by, for, in, of, off, on, out, over, to, under, up …_)
-- short, coordinating conjunctions (_and, but, for, or, nor, so, yet_)
-- "to" as part of an infinitive form
+Do not capitalize unless the word is first or last:
 
-The first and last word of a heading or title is always capitalized.
+- Articles: _a, an, the_
+- Short prepositions (5 letters or fewer): _as, at, by, for, from, in, into, of, off, on, onto, out, over, per, to, up, via, with_
+- Short coordinating conjunctions: _and, but, nor, or, so, yet_
+- _to_ as part of an infinitive
 
-Written numerals such as "One", "Nine", "Thousands" are capitalized. For compound numerals only the first part is capitalized: "Twenty-one".
+**Never use All-Caps.**
 
-**Never use All-caps, ever.**
-
-Do not use punctuations unless they are required to convey actual meaning.
+Do not add punctuation unless it is required to convey actual meaning.
 
 ### Do
 
-"There was an Error"
-"Sign in"
+"Create a New Instance"
+"Sort by Name"
 "How to Use This Guide"
 "Confirm to Terminate an Action"
 
 ### Don't
 
-"There Was An Error"
-"Sign In"
-"Confirm To Terminate An Action"
+"Create A New Instance" (_A_ is an article; do not capitalize)
+"Sort By Name" (_By_ is a short preposition; do not capitalize)
+"How To Use This Guide" (_to_ is part of an infinitive; do not capitalize)
+"Confirm To Terminate An Action" (_to_ in an infinitive and _an_ as article stay lowercase)
 
-(Don't capitalize articles, numerals,etc. as by the rules above)
+The last-word rule applies even to words that would otherwise stay lowercase. The particle _in_ in "Sign in" illustrates this:
 
-"There was an error"
-(Capitalize words as outlined)
+- "Sign in via Application XYZ" — _in_ is not the last word; keep it lowercase
+- "Sign In" (button label) — _in_ is the last word; capitalize it
 
-"There was an Error." (No punctuation marks)
-
-"There was an Error!"
-(No punctuation, no exclamation marks)
-
-"There was an Error!!!"
-(No double or triple punctuation marks. Note an ellipsis ("…") is regarded as a single character/glyph and may be useful in some cases.)
+"There was an Error." (no punctuation marks)
+"There was an Error!" (no exclamation marks)
+"There was an Error!!!" (no double or triple punctuation — note an ellipsis ("…") is a single character and may be useful in some cases)
 
 ## Be Ready For Internationalization
 
-Currently, most apps built with Juno UI are in English only, but that may change at some point. Keep that in mind when writing content, don’t use metaphors or figures of speech that are language-specific and presumably hard or impossible to translate.
+While most apps built with Juno UI may use English predominantly, keep in mind this will not always be the case. Don’t use metaphors or figures of speech that are language-specific and presumably hard or impossible to translate.
 
 ## Consistency
 
@@ -170,7 +162,7 @@ Modal Button: “Kill Instance”
 
 ## Button Labels
 
-Keep these short, use infitive form of a Verb. Don’t add “Click to \[…]” to the button label. Title case rules apply.
+Keep these short, use infinitive form of a verb. Don’t add “Click to \[…]” to the button label. Title case rules apply.
 
 Confirm
 Delete
@@ -221,7 +213,12 @@ The same label therefore changes with the control's capability — when a user m
 
 ## Use “Sign in” over “Log in”, and Be Consistent
 
-Use “Sign in”, just as recommended by SAP Fiori content guidelines. Make sure to use "sign in" consistently.
+Use “Sign in” / “Sign In” over “Log in” / “Log In”. The capitalization of _in_ follows the standard Title Case last-word rule:
+
+- “Sign in via Application XYZ” — _in_ is not the last word; keep it lowercase
+- “Sign In” (button label) — _in_ is the last word; capitalize it
+
+Make sure to use the form consistently across your application.
 
 ## Rendering Empty or Unknown Values
 
@@ -261,13 +258,4 @@ No exclamation marks. We're talking to professionals, there is no reason to be a
 
 ## Never Use “Please” or "Thanks"
 
-We’re polite by respecting the time and professionalism of our users, but as an app/ system, we do not pretend to be a human individual, so no “please” or “thanks”.
-
-## If in Doubt, Ask Us : )
-
-When you’re in doubt how to speak/write/sound in a given context, feel free to reach out to us at the design team. We will do our best to support you and our users, and we may learn something along the way, too, that may inform our work and these guidelines going forward.
-
-## References
-
-https://www.sap.com/design-system/fiori-design-web/v1-136/foundations/writing-and-wording/ux-writing/ui-text-guidelines-for-sap-fiori?external
-https://fluent2.microsoft.design/content-design
+We’re polite by respecting the time and professionalism of our users, but as an app/ system, we do not pretend to be a human individual, so do not use “please” or “thanks”.
