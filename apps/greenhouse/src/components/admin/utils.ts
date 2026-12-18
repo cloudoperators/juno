@@ -4,9 +4,46 @@
  */
 
 import { PluginPresetSearchParams } from "../../routes/admin/plugin-presets"
+import { AppProps, AuthFilterSource } from "../../Shell"
 import { FilterSettings } from "./common/types"
 import { SELECTED_FILTER_PREFIX } from "./constants"
 import { Cluster, PluginPreset } from "./types/k8sTypes"
+import { User } from "../../routes/__root"
+
+const AUTH_FIELD_RESOLVERS: Record<AuthFilterSource, (user: User) => string[]> = {
+  supportGroups: (user) => user.supportGroups,
+}
+
+/**
+ * Builds default filter entries from AppProps.
+ * - initialFilters: static values provided at configuration time
+ * - authFilters: values resolved from the auth context at runtime
+ *
+ * No filter key is hardcoded here; the mapping is fully driven by AppProps.
+ */
+export const getDefaultFiltersFromAppProps = (
+  appProps: AppProps,
+  user: User
+): Array<{ id: string; value: string }> => {
+  const filters: Array<{ id: string; value: string }> = []
+
+  for (const [id, values] of Object.entries(appProps.initialFilters ?? {})) {
+    for (const value of values) {
+      filters.push({ id, value })
+    }
+  }
+
+  for (const [id, authField] of Object.entries(appProps.authFilters ?? {})) {
+    const resolve = AUTH_FIELD_RESOLVERS[authField]
+    if (resolve) {
+      for (const value of resolve(user)) {
+        filters.push({ id, value })
+      }
+    }
+  }
+
+  return filters
+}
 
 // Get the "Ready" condition from a PluginPreset
 export const getReadyCondition = (preset: PluginPreset | Cluster) => {

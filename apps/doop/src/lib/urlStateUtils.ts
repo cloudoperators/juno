@@ -58,7 +58,7 @@ export const getFiltersForUrl = (prefix: string, filters: any) => {
     // if the filter key already exists, convert the value to an array and add the new value
     if (acc[`${prefix}${filter.key}`]) {
       if (Array.isArray(acc[`${prefix}${filter.key}`])) {
-        ;(acc[`${prefix}${filter.key}`] as string[]).push(filter.value)
+        (acc[`${prefix}${filter.key}`] as string[]).push(filter.value)
       } else {
         acc[`${prefix}${filter.key}`] = [acc[`${prefix}${filter.key}`], filter.value]
       }

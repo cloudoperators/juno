@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect } from "react"
-import { Outlet, createRootRouteWithContext } from "@tanstack/react-router"
+import { Outlet, createRootRouteWithContext, useRouteContext } from "@tanstack/react-router"
 import { useActions } from "@cloudoperators/juno-messages-provider"
 import type { createClient } from "@cloudoperators/juno-k8s-client"
 import { AppProps } from "../Shell"
@@ -28,7 +28,8 @@ export const Route = createRootRouteWithContext<RouteContext>()({
 })
 
 function RootComponent() {
-  const { getPluginConfigs } = useApi()
+  const { appProps } = useRouteContext({ from: "__root__" })
+  const { getPluginConfigs } = useApi(appProps)
   const requestConfig = usePlugin().requestConfig
   const receiveConfig = usePlugin().receiveConfig
   const receiveError = usePlugin().receiveError
