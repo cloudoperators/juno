@@ -9,7 +9,11 @@ import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Clusters } from "../../../components/admin/Clusters"
 import { filterSearchParamsByPrefix } from "../../../lib/helpers"
 import { SELECTED_FILTER_PREFIX } from "../../../components/admin/constants"
-import { extractFilterSettingsFromSearchParams, getDefaultFiltersFromAppProps, getFiltersForUrl } from "../../../components/admin/utils"
+import {
+  extractFilterSettingsFromSearchParams,
+  getDefaultFiltersFromAppProps,
+  getFiltersForUrl,
+} from "../../../components/admin/utils"
 import { hasAdminTabBeenVisited, markAdminTabVisited } from "../../../components/admin/adminTabState"
 import { ADMIN_ROUTES } from "../../../components/admin/adminRoutes"
 

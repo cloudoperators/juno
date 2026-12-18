@@ -21,10 +21,7 @@ const AUTH_FIELD_RESOLVERS: Record<AuthFilterSource, (user: User) => string[]> =
  *
  * No filter key is hardcoded here; the mapping is fully driven by AppProps.
  */
-export const getDefaultFiltersFromAppProps = (
-  appProps: AppProps,
-  user: User
-): Array<{ id: string; value: string }> => {
+export const getDefaultFiltersFromAppProps = (appProps: AppProps, user: User): Array<{ id: string; value: string }> => {
   const filters: Array<{ id: string; value: string }> = []
 
   for (const [id, values] of Object.entries(appProps.initialFilters ?? {})) {
