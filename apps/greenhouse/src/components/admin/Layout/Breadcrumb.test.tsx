@@ -5,6 +5,7 @@
 
 import React from "react"
 import { render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import {
   createMemoryHistory,
   createRootRoute,
@@ -14,6 +15,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router"
 import { Breadcrumb } from "./Breadcrumb"
+import { locationMemory } from "../../../lib/locationMemory"
 
 describe("Breadcrumb", () => {
   it("renders breadcrumb items from route loader data", async () => {
@@ -85,5 +87,54 @@ describe("Breadcrumb", () => {
     render(<RouterProvider router={router} />)
     expect(await screen.findByText("Admin")).toBeInTheDocument()
     expect(await screen.findByText("Clusters")).toBeInTheDocument()
+  })
+
+  it("restores a list page's remembered filters when navigating back via a breadcrumb", async () => {
+    const user = userEvent.setup()
+
+    // The user had a filter applied on the list before drilling into the detail.
+    // Location memory holds that state; the detail URL itself carries no filters.
+    locationMemory.reset()
+    locationMemory.record("/admin/plugin-presets", { selectedFilter_support_group: "sci-admin" })
+
+    const rootRoute = createRootRoute({ component: () => <Outlet /> })
+
+    const listRoute = createRoute({
+      getParentRoute: () => rootRoute,
+      path: "/admin/plugin-presets",
+      // mirrors the real list route accepting filter params
+      validateSearch: (search: Record<string, unknown>): { selectedFilter_support_group?: string } => ({
+        selectedFilter_support_group: search.selectedFilter_support_group as string | undefined,
+      }),
+      component: () => <Outlet />,
+      loader: () => ({ crumb: { label: "PluginPresets", icon: "home" } }),
+    })
+
+    const detailRoute = createRoute({
+      getParentRoute: () => listRoute,
+      path: "/$pluginPresetName",
+      component: () => (
+        <div>
+          <Breadcrumb />
+        </div>
+      ),
+      loader: ({ params }) => ({ crumb: { label: params.pluginPresetName } }),
+    })
+
+    const routeTree = rootRoute.addChildren([listRoute.addChildren([detailRoute])])
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({
+        initialEntries: ["/admin/plugin-presets/my-preset"],
+      }),
+    })
+
+    render(<RouterProvider router={router} />)
+
+    const homeCrumb = await screen.findByText("PluginPresets")
+    await user.click(homeCrumb)
+
+    expect(router.state.location.pathname).toBe("/admin/plugin-presets")
+    expect(router.state.location.search).toEqual({ selectedFilter_support_group: "sci-admin" })
   })
 })
