@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{r as t}from"./Navigation.component-B4cyUT61.js";function n(){return(n=e((()=>{t()})))()}export{n as t};
