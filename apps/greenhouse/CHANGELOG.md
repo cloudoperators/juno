@@ -1,5 +1,16 @@
 # @cloudoperators/juno-app-greenhouse
 
+## 1.0.1
+
+### Patch Changes
+
+- 75cd8bf: Admin Area cross-tab navigation: Cluster and PluginPreset values in the Plugin Instance detail are now clickable links to their detail views. In Exposed Services, the Cluster and Plugin columns link to the Cluster detail and Plugin Instance detail respectively. The External Link component now renders inline (text + icon on one line, only the link is clickable). The Plugin Instance detail layout is responsive and stacks into rows on small screens.
+- ee4dfb0: Admin Area filter dropdowns: already-selected filter values are now hidden from the value combobox and reappear when removed or cleared. Inactive filter values are excluded from this hiding so they remain re-selectable. Filter type keys always stay visible in the type selector. The filter label was updated from "Filter" to "Filter by".
+- d30917f: Admin Area now preserves filter and navigation state. Selected filters and search terms are remembered per page, so navigating back via breadcrumbs or switching between the PluginPresets, Clusters, and Exposed Services tabs returns you to the deepest detail page you were viewing with its filters intact. The last visited page for each section is captured passively on every navigation, so state is preserved no matter how you leave a section (tab switch, breadcrumb, or a cross-section link), and a filter from one section no longer leaks into another when you follow a cross-section link.
+- dd48f91: Admin Area status column redesign: merged the separate status-icon and "Ready/Not Ready" text columns into a single Status column across all list views (Clusters, PluginPresets, ClusterDetail plugin instances, PluginPresetDetail plugin instances). Column headers now show "Status" text instead of the monitorHeart icon. The Cluster Detail node count no longer shows zero-value counts (e.g. "8 nodes (8 ready)" instead of "8 nodes (8 ready, 0 not ready)").
+- Updated dependencies [69913a0]
+  - @cloudoperators/juno-app-supernova@0.21.0
+
 ## 1.0.0
 
 ### Major Changes
