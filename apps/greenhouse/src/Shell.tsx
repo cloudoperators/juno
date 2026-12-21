@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { StrictMode } from "react"
+import React, { StrictMode, useEffect } from "react"
 import { createBrowserHistory, createHashHistory, createRouter, RouterProvider } from "@tanstack/react-router"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { decodeV2, encodeV2 } from "@cloudoperators/juno-url-state-provider"
@@ -16,6 +16,7 @@ import StoreProvider, { useGlobalsApiEndpoint } from "./components/StoreProvider
 import { AuthProvider, useAuth } from "./components/AuthProvider"
 import { routeTree } from "./routeTree.gen"
 import { getRouterBasePath } from "./utils/organizationResolver"
+import { locationMemory } from "./lib/locationMemory"
 import type { AuthContextValue, MockAuthValue } from "./types/auth"
 
 // Create a new query client instance
@@ -33,6 +34,9 @@ const router = createRouter({
     },
   },
 })
+
+// Record every visited page so section entry points (e.g. admin tabs) can restore the last page.
+locationMemory.install(router)
 
 // Register the router instance for type safety
 declare module "@tanstack/react-router" {
@@ -66,6 +70,12 @@ function App(props: AppProps) {
   // @ts-expect-error - apiEndpoint type needs to be properly typed as string
   const apiClient = apiEndpoint && token ? createClient({ apiEndpoint, token }) : null
   const user = getUser(auth)
+
+  // Drop remembered locations when the organization changes so a context switch
+  // without a full reload does not restore pages from the previous organization.
+  useEffect(() => {
+    locationMemory.reset()
+  }, [user.organization])
 
   /*
    * Dynamically change the type of history on the router
