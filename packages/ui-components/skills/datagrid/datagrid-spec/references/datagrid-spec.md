@@ -133,6 +133,14 @@ Outputs: `columnOrder[]`, `columns` (number), `minContentColumns` (number[])
      assembled.push({ id: "_actions", label: "", tight: true,
                       actions: effectiveActions })
 
+   Note: the action column is the DEFAULT when rowClick = true. Relying solely
+   on row click without an action column (suppressActionColumn = true) is a
+   legitimate consumer design choice and is not a violation. Whether to surface
+   the navigation affordance as an explicit overflow-menu item is the consuming
+   component's responsibility. Exact label wording for the action (e.g.
+   "Show Details", "View [Entity]") is out of scope for this skill and should be
+   governed by consumer-side guardrails.
+
 Resolve outputs:
   columnOrder      ← assembled
   columns          ← assembled.length
@@ -362,6 +370,16 @@ SWITCH col.id:
           display: value ?? "- -"
         IF col.bold → <strong>{display}</strong>
         ELSE        → {display}
+        Note: the single value above is the DEFAULT cell content. A consuming
+        component MAY instead render a composite primary cell — e.g. the primary
+        value with a subordinate secondary line such as the item's id. This spec
+        does not prescribe, require, or forbid any particular composition: the
+        layout, styling, copy, and accessibility of a composite cell are the
+        consuming component's responsibility (see INV-17). The default
+        single-value rendering applies whenever the consumer supplies none.
+        When such a composite surfaces several labelled properties under one
+        header (e.g. a "Name / ID" column), controls that target it follow the
+        composite-header rule in INV-21.
 
       "status":
         display ← col.labelMap
@@ -450,7 +468,7 @@ the ID on failure.
 - **INV-14** Elements gated by permissions (bulk actions, checkboxes, primary action) are conditionally rendered — not disabled. If a user lacks permission for all bulk actions, neither the checkboxes nor the Zone 3 bulk-actions group is rendered.
 - **INV-15** The action column (`_actions`), when present, is always sized to min-content — its index is always included in `minContentColumns`. It must never stretch to fill available space.
 - **INV-16** `col.bold` is never inferred or defaulted. A cell renders bold only when `col.bold = true` is explicitly present in the spec. `primary = true` does not imply bold.
-- **INV-17** Only components listed in the Fragment Library or the Component Props Reference may appear in output. Do not use any component not documented in this skill — not from memory, not from BRD copy, not from naming intuition. If a requirement cannot be met with the documented components, say so explicitly and leave the implementation to the consuming component.
+- **INV-17** Only components listed in the Fragment Library or the Component Props Reference may appear in output. Do not use any component not documented in this skill — not from memory, not from BRD copy, not from naming intuition. If a requirement cannot be met with the documented components, say so explicitly and leave the implementation to the consuming component. This component allowlist constrains only the output this skill itself emits; it does not restrict the internal content of a cell a consuming component composes (e.g. a composite primary cell per `DT-8`). Consumer-owned cell content is out of scope for this skill and for `datagrid-validate`.
 - **INV-18** Every predefined filter tab (`spec.features.filterTabs`) must be reproducible by hand through the Zone 2 filter controls. A `filterTabs` feature therefore requires `filtering` (`DT-4`) to be enabled with field(s)/option(s) that can express each tab. A predefined filter tab that cannot be reconstructed from the available filters is invalid — do not emit it; flag the requirement instead. Predefined filter tabs are a shortcut for frequent subsets, never a filter that is otherwise unreachable.
 - **INV-19** An active predefined filter tab is never mirrored as a filter `Pill`. Selecting a tab narrows the data (communicated by the active-tab highlight and the `FRAG:item-count` "X of Y") but must not populate the Zone 2 filter controls or add a pill to `FRAG:filter-pills`. Predefined filter tabs (Zone 1) and filter pills (Zone 2) are distinct layers: pills record only filters the user set manually, and a tab is never auto-activated by manually reconstructing its filter set.
 - **INV-20** Predefined filter tabs render if and only if `spec.features.filterTabs` is present with a non-empty `tabs` array (`tabs.length > 0`). The rendered tabs are exactly `spec.features.filterTabs.tabs` — never inferred, defaulted, or invented from column values, BRD prose, or naming intuition. `filterTabs` null/absent, or an empty `tabs` array, means no predefined filter tabs are rendered at all.

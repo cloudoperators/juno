@@ -41,7 +41,7 @@ When using a PopupMenu, always make sure:
 
 **Do not sort menu items alphabetically.** Order by importance and expected frequency of use instead:
 
-- If a "View [Entity]" or "View Details" action is present, place it first.
+- If an action that reveals more detail about the item is present — for example viewing or showing its details — place it first, whatever it is labelled.
 - Place the most important and most frequently needed actions near the top.
 - Place destructive actions last, separated by a divider (see below).
 - When in doubt about ordering in a specific case, consult your UX team.
