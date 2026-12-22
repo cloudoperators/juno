@@ -1,1 +1,0 @@
-import{r as e}from"./iframe-BPlDphlR.js";e();
