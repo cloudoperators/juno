@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{K as t,it as n}from"./iframe-Dn_NGBej.js";import{a as r,n as i,o as a,r as o,t as s}from"./TooltipContent.component-k0uefId6.js";import{t as c}from"./TooltipTrigger-CJEe6rd7.js";var l,u,d,f,p;function m(){return(m=e((()=>{n(),r(),i(),c(),l=t(),u={title:`Components/Tooltip/TooltipContent`,component:s,argTypes:{},decorators:[e=>l.jsx(`div`,{className:`jn:my-6 jn:flex jn:justify-center`,children:l.jsxs(a,{initialOpen:!0,children:[l.jsx(o,{children:`clickMe`}),l.jsx(e,{})]})})]},d=e=>l.jsx(s,{...e,children:`This is a tooltip`}),f={args:{},render:d},p=[`Default`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: {},
+  render: DefaultTemplate
+}`,...f.parameters?.docs?.source}}}})))()}m();export{f as Default,p as __namedExportsOrder,u as default};
