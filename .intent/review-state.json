@@ -3,7 +3,7 @@
   "baseline": "fac03386c50408123ab764ad6005e15412b58bd4",
   "items": {
     "planning:_artifacts": {
-      "fingerprint": "4e178a1affd02c655a04b28ef3e8de9c1956f9f09fd98e63f1593ee39d654201",
+      "fingerprint": "b9b553543a50cbaec0d0b5a0d691456d614fc7aacbe155067846ce09c5fadf8f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "839c6519bee2af52c8e03b9f6ea9cf3fd8ee2b18a039f690ca84bee517477a0b",
         "_artifacts/skill_spec.md": "c083b349ceea075a72df4bee077ed71d11c606d88f09fa417c77724ab38080f1",
@@ -12,7 +12,7 @@
         "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "c13d1cbf9f96bb824e3fc5edbce70a27efc859548fc2c6c74ce9a91dfb5b0e0a",
         "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "22f1344572a5ead17fe617d3d5b88183778f64d6ab4fcf4b9ba611602fc40cbd",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "d14593024b00c30c23ee643feea3ec8744e1b1c1c2fe22313d190b3f12ca5cb5",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "f67f93bc412264a34e20b4461b38b64a67f1c4edc68e7342524b7ba068da4f04",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "c026156e31ce0998995bbc951518cb088819a2deedcb2397256e5882027ecbf0",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "72aa5c7c9a0b9b6b5f0cea11f78b554b0b989ab639bec628b4edb6d71961f508",
         "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "320e36a115e0979a92aac2a338fc31fbfc54a9e42bbc69d56d2d32449813f83e",
         "packages/ui-components/skills/messages-and-notifications/messages-and-notifications-build/SKILL.md": "1330878c0c1831c322c5aa6a7eed4dfedd0319abd540e0a2a61efec8bdf27b34",
@@ -40,11 +40,11 @@
         "packages/ui-components/src/components/Toast/Toast.component.tsx": "b6c34273713c8cbacc119205df2a6998d55bbf139a75d71450f90b204fda65f6",
         "packages/ui-components/src/components/Tooltip/ToolTip.types.ts": "0b62fbd688ca4202708fceeb73859306cd16af7bc529728bfe335f6a9b4a7c9a"
       },
-      "head": "a3f728ac1ec183169bde68bf6d825f8c51c689b3",
-      "outcome": "updated",
-      "reason": "Scope InputRow/FunctionalGroup to the DataGrid Zone 1 rightGroup (INV-22, issue #2260): filter pill row, Zone 2 topRow and Zone 3 stay bare Stack; overflow + primary FunctionalGroup is a named exception; datagrid-validate flags misuse; invariant ranges bumped to INV-22.",
+      "head": "a6b28ea85d0b35758dac02373560e105bc71330a",
+      "outcome": "no-change",
+      "reason": "scope datagrid skill guidance to own output (#2263): addition-only permissive notes in datagrid-spec.md (DT-1 step 6, DT-8, INV-17); dependent build/validate skills cite IDs only, no restated rule text to update",
       "evidence": [
-        "Changed: _artifacts/skill_spec.md, packages/ui-components/skills/datagrid/datagrid-build/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md, packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md at a3f728ac1ec183169bde68bf6d825f8c51c689b3"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at a6b28ea85d0b35758dac02373560e105bc71330a"
       ]
     },
     "source:packages/ui-components/src/components/DataGridCell/DataGridCell.component.tsx": {
@@ -1380,48 +1380,48 @@
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": {
-      "fingerprint": "b8c6827e7016ed7a5389fabef421cbad0cdea08ff9dfbf535c5bc5189be1e0ca",
+      "fingerprint": "46c2d09382f77810fb5a544b5328b171c360e1e128f3ca0d2ff6407ff1b0896c",
       "snapshot": {
         "packages/ui-components/skills/datagrid/datagrid-build/SKILL.md": "c13d1cbf9f96bb824e3fc5edbce70a27efc859548fc2c6c74ce9a91dfb5b0e0a",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "f67f93bc412264a34e20b4461b38b64a67f1c4edc68e7342524b7ba068da4f04"
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "c026156e31ce0998995bbc951518cb088819a2deedcb2397256e5882027ecbf0"
       },
-      "head": "a3f728ac1ec183169bde68bf6d825f8c51c689b3",
-      "outcome": "updated",
-      "reason": "Scope InputRow/FunctionalGroup to the DataGrid Zone 1 rightGroup (INV-22, issue #2260): filter pill row, Zone 2 topRow and Zone 3 stay bare Stack; overflow + primary FunctionalGroup is a named exception; datagrid-validate flags misuse; invariant ranges bumped to INV-22.",
+      "head": "a6b28ea85d0b35758dac02373560e105bc71330a",
+      "outcome": "no-change",
+      "reason": "scope datagrid skill guidance to own output (#2263): addition-only permissive notes in datagrid-spec.md (DT-1 step 6, DT-8, INV-17); dependent build/validate skills cite IDs only, no restated rule text to update",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-build/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at a3f728ac1ec183169bde68bf6d825f8c51c689b3"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at a6b28ea85d0b35758dac02373560e105bc71330a"
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": {
-      "fingerprint": "44699c525d3739ce557f62800c17458074187e0b7fab42092db9f49559e23352",
+      "fingerprint": "abef2f563123314d7b7292364088f725d36551831fbb7130eb4ec5f7a313da44",
       "snapshot": {
         "packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md": "22f1344572a5ead17fe617d3d5b88183778f64d6ab4fcf4b9ba611602fc40cbd",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md": "d14593024b00c30c23ee643feea3ec8744e1b1c1c2fe22313d190b3f12ca5cb5",
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "f67f93bc412264a34e20b4461b38b64a67f1c4edc68e7342524b7ba068da4f04",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "c026156e31ce0998995bbc951518cb088819a2deedcb2397256e5882027ecbf0",
         "packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md": "72aa5c7c9a0b9b6b5f0cea11f78b554b0b989ab639bec628b4edb6d71961f508",
         "packages/ui-components/src/components/DataGrid/DataGrid.component.tsx": "6fbf8b63ca291d4fcae42bd59efde3e945b1148c198a6d6c1a4bc8bb64199904",
         "packages/ui-components/src/components/DataGrid/DataGrid.stories.tsx": "c1c52e3c778327d889e0c8741d09d4613fd9942dd065ddae4059592d3e2b505a",
         "packages/ui-components/src/components/DataGrid/DataGridHeader.stories.tsx": "f20d9c88a0a480b7c395cb0940d7b0924e9cbe4f619f7172200d662b175d8946",
         "packages/ui-components/src/components/DataGrid/DataGridPattern.stories.tsx": "42c0555b11ecc267241ae63f19293c522bc41a0c277c1d4a0e561df535eab789"
       },
-      "head": "a3f728ac1ec183169bde68bf6d825f8c51c689b3",
-      "outcome": "updated",
-      "reason": "Scope InputRow/FunctionalGroup to the DataGrid Zone 1 rightGroup (INV-22, issue #2260): filter pill row, Zone 2 topRow and Zone 3 stay bare Stack; overflow + primary FunctionalGroup is a named exception; datagrid-validate flags misuse; invariant ranges bumped to INV-22.",
+      "head": "a6b28ea85d0b35758dac02373560e105bc71330a",
+      "outcome": "no-change",
+      "reason": "scope datagrid skill guidance to own output (#2263): addition-only permissive notes in datagrid-spec.md (DT-1 step 6, DT-8, INV-17); dependent build/validate skills cite IDs only, no restated rule text to update",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/SKILL.md, packages/ui-components/skills/datagrid/datagrid-spec/references/component-props.md, packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-spec/references/fragment-library.md at a3f728ac1ec183169bde68bf6d825f8c51c689b3"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at a6b28ea85d0b35758dac02373560e105bc71330a"
       ]
     },
     "skill:packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": {
-      "fingerprint": "c4d2b0301a180e459c44c33d6fb66c7708a70a8b2f4cab0d09a3d393ef95d08d",
+      "fingerprint": "c853148b3aed2febf5f1938beb2c33b8e50fff6d44a794e80b5983331aa72e0c",
       "snapshot": {
-        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "f67f93bc412264a34e20b4461b38b64a67f1c4edc68e7342524b7ba068da4f04",
+        "packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md": "c026156e31ce0998995bbc951518cb088819a2deedcb2397256e5882027ecbf0",
         "packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md": "320e36a115e0979a92aac2a338fc31fbfc54a9e42bbc69d56d2d32449813f83e"
       },
-      "head": "a3f728ac1ec183169bde68bf6d825f8c51c689b3",
-      "outcome": "updated",
-      "reason": "Scope InputRow/FunctionalGroup to the DataGrid Zone 1 rightGroup (INV-22, issue #2260): filter pill row, Zone 2 topRow and Zone 3 stay bare Stack; overflow + primary FunctionalGroup is a named exception; datagrid-validate flags misuse; invariant ranges bumped to INV-22.",
+      "head": "a6b28ea85d0b35758dac02373560e105bc71330a",
+      "outcome": "no-change",
+      "reason": "scope datagrid skill guidance to own output (#2263): addition-only permissive notes in datagrid-spec.md (DT-1 step 6, DT-8, INV-17); dependent build/validate skills cite IDs only, no restated rule text to update",
       "evidence": [
-        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md, packages/ui-components/skills/datagrid/datagrid-validate/SKILL.md at a3f728ac1ec183169bde68bf6d825f8c51c689b3"
+        "Changed: packages/ui-components/skills/datagrid/datagrid-spec/references/datagrid-spec.md at a6b28ea85d0b35758dac02373560e105bc71330a"
       ]
     },
     "source:packages/ui-components/skills/datagrid-build/SKILL.md": {
