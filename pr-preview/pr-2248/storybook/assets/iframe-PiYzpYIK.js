@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-DOEQ5d-K.js";e();
