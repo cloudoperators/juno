@@ -10,10 +10,11 @@ import { createClient } from "@cloudoperators/juno-k8s-client"
 import { useGlobalsApiEndpoint, useGlobalsAssetsHost } from "../components/StoreProvider"
 import { createPluginConfig } from "../lib/plugin"
 import { useAuth } from "../components/AuthProvider"
+import { AppProps } from "../Shell"
 
 // get plugin configs from k8s api
 // @ts-ignore
-const useApi = () => {
+const useApi = (appProps?: AppProps) => {
   const { data: authData } = useAuth()
   const apiEndpoint = useGlobalsApiEndpoint()
   const assetsHost = useGlobalsAssetsHost()
@@ -53,18 +54,33 @@ const useApi = () => {
           const exposedServiceUrls = Object.keys(conf.status?.exposedServices ?? {})
           const url = exposedServiceUrls.length > 0 ? exposedServiceUrls[0] : conf.status?.uiApplication?.url
 
-          // temporary fix to forward initialFilters to the Plugins until middleware is implemented
-          // Extract username and support group information for appProps
-          const appProps = {
-            username: authData?.parsed?.fullName,
-          }
+          const optionValues: Record<string, unknown> =
+            conf.spec?.optionValues?.reduce((map: any, item: any) => {
+              map[item.name] = item.value
+              return map
+            }, {}) ?? {}
 
-          // Conditionally add initialFilters if supportGroups exists and is an array
-          if (Array.isArray(authData?.parsed?.supportGroups)) {
-            // @ts-expect-error TS(2339): Property 'initialFilters' does not exist on type '... Remove this comment to see the full error message
-            appProps.initialFilters = {
-              support_group: authData.parsed.supportGroups.map((group: any) => String(group)),
+          // Build shell-level initialFilters from appProps — no filter key is hardcoded here.
+          // Static values come from appProps.initialFilters; auth-derived values from appProps.authFilters.
+          // Plugin's own initialFilters (from optionValues) take precedence over shell-level ones.
+          const shellInitialFilters: Record<string, string[]> = {
+            ...(appProps?.initialFilters ?? {}),
+          }
+          if (appProps?.authFilters && authData?.parsed) {
+            for (const [filterId, authField] of Object.entries(appProps.authFilters)) {
+              if (authField === "supportGroups" && Array.isArray(authData.parsed.supportGroups)) {
+                shellInitialFilters[filterId] = authData.parsed.supportGroups.map((g: unknown) => String(g))
+              }
             }
+          }
+          const mergedInitialFilters =
+            Object.keys(shellInitialFilters).length > 0 || optionValues.initialFilters
+              ? { ...shellInitialFilters, ...(optionValues.initialFilters as Record<string, string[]> | undefined) }
+              : undefined
+
+          const pluginProps: Record<string, unknown> = {
+            username: authData?.parsed?.fullName,
+            ...(mergedInitialFilters ? { initialFilters: mergedInitialFilters } : {}),
           }
 
           const newConf = createPluginConfig({
@@ -75,11 +91,8 @@ const useApi = () => {
             version,
             url,
             props: {
-              ...conf.spec?.optionValues?.reduce((map: any, item: any) => {
-                map[item.name] = item.value
-                return map
-              }, {}),
-              ...appProps,
+              ...optionValues,
+              ...pluginProps,
             },
           })
           // @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
@@ -87,7 +100,7 @@ const useApi = () => {
         })
         return config
       })
-  }, [client, assetsHost, namespace])
+  }, [client, assetsHost, namespace, appProps])
 
   return { client, getPluginConfigs }
 }

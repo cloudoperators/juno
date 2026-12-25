@@ -38,8 +38,8 @@ const pluginItem = (status: any, spec: any = { displayName: "My Plugin" }) => ({
   status,
 })
 
-const callGetPluginConfigs = async (): Promise<Record<string, any>> => {
-  const { result } = renderHook(() => useApi())
+const callGetPluginConfigs = async (appProps?: Parameters<typeof useApi>[0]): Promise<Record<string, any>> => {
+  const { result } = renderHook(() => useApi(appProps))
   return result.current.getPluginConfigs()
 }
 
@@ -145,8 +145,67 @@ describe("useApi.getPluginConfigs", () => {
       id: "my-plugin",
       endpoint: "https://ep.example.com",
       username: "Jane Doe",
-      initialFilters: { support_group: ["sg-1", "sg-2"] },
     })
+    // Without authFilters in appProps, initialFilters must not be set
+    expect(entry.props.initialFilters).toBeUndefined()
+  })
+
+  test("populates initialFilters from authFilters when appProps.authFilters is configured", async () => {
+    mockGet.mockResolvedValue({
+      items: [
+        pluginItem(
+          { uiApplication: { name: "myplugin", version: "1.0.0", url: "https://plugin.example.com/index.js" } },
+          { displayName: "My Plugin" }
+        ),
+      ],
+    })
+
+    const config = await callGetPluginConfigs({ authFilters: { support_group: "supportGroups" } })
+    const entry = config["my-plugin"]
+
+    expect(entry.props.initialFilters).toEqual({ support_group: ["sg-1", "sg-2"] })
+  })
+
+  test("merges static initialFilters and auth-derived authFilters", async () => {
+    mockGet.mockResolvedValue({
+      items: [
+        pluginItem(
+          { uiApplication: { name: "myplugin", version: "1.0.0", url: "https://plugin.example.com/index.js" } },
+          { displayName: "My Plugin" }
+        ),
+      ],
+    })
+
+    const config = await callGetPluginConfigs({
+      initialFilters: { region: ["eu-de-1"] },
+      authFilters: { support_group: "supportGroups" },
+    })
+    const entry = config["my-plugin"]
+
+    expect(entry.props.initialFilters).toEqual({
+      region: ["eu-de-1"],
+      support_group: ["sg-1", "sg-2"],
+    })
+  })
+
+  test("plugin optionValues initialFilters override shell-level initialFilters on the same key", async () => {
+    mockGet.mockResolvedValue({
+      items: [
+        pluginItem(
+          { uiApplication: { name: "myplugin", version: "1.0.0", url: "https://plugin.example.com/index.js" } },
+          {
+            displayName: "My Plugin",
+            // Plugin defines its own support_group — should win over shell-level auth-derived values
+            optionValues: [{ name: "initialFilters", value: { support_group: ["plugin-sg"] } }],
+          }
+        ),
+      ],
+    })
+
+    const config = await callGetPluginConfigs({ authFilters: { support_group: "supportGroups" } })
+    const entry = config["my-plugin"]
+
+    expect(entry.props.initialFilters).toEqual({ support_group: ["plugin-sg"] })
   })
 
   test("skips plugins whose uiApplication has no name", async () => {
