@@ -6,11 +6,12 @@
 import { z } from "zod"
 
 /** Zod schema for optional URL search params that may be parsed as numbers by TanStack Router. */
-export const optionalStringSchema = z.preprocess(
-  (val) =>
-    val === undefined || val === null ? undefined : typeof val === "string" ? val : String(val as number | boolean),
-  z.string().optional()
-)
+export const optionalStringSchema = z.preprocess((val) => {
+  if (val === undefined || val === null) return undefined
+  if (typeof val === "string") return val
+  if (typeof val === "number" || typeof val === "boolean") return String(val)
+  return undefined
+}, z.string().optional())
 
 export const parseError = (error: any) => {
   if (!error || (typeof error === "object" && Object.keys(error).length === 0))
