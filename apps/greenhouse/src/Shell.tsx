@@ -45,6 +45,10 @@ declare module "@tanstack/react-router" {
   }
 }
 
+// Maps a filter key (chosen by the deployer) to an auth field whose values
+// are resolved at runtime. Currently only "supportGroups" is supported.
+export type AuthFilterSource = "supportGroups"
+
 export type AppProps = {
   authClientId?: string
   authIssuerUrl?: string
@@ -55,6 +59,14 @@ export type AppProps = {
   enableHashedRouting?: boolean
   basePath?: string
   avatarBaseUrl?: string
+  // Static filter values applied as defaults on first visit to admin tabs
+  // and forwarded to embedded plugins as initialFilters.
+  // Key: the filter id used by the target app (e.g. "support_group" for supernova).
+  initialFilters?: Record<string, string[]>
+  // Auth-derived filter values: maps a filter id to an auth field resolved at runtime.
+  // E.g. { support_group: "supportGroups" } applies the user's support groups as default
+  // values for the "support_group" filter, without hardcoding the key in greenhouse.
+  authFilters?: Record<string, AuthFilterSource>
 }
 
 const getUser = (auth: AuthContextValue) => ({

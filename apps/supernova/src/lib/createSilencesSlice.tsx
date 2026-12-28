@@ -107,10 +107,10 @@ const validateTemplates = (templates: SilenceTemplate[]) => {
         ) {
           let brokenElement = "Following elements are not well formed: "
 
-          ;((brokenElement += typeof template?.title !== "string" ? "title " : ""),
-            (brokenElement += typeof template?.description !== "string" ? "description " : ""),
-            (brokenElement += typeof template?.fixed_labels !== "object" ? "fixed_labels " : ""),
-            (brokenElement += !Array.isArray(template?.editable_labels) ? "editable_labels " : ""))
+          if (typeof template?.title !== "string") brokenElement += "title "
+          if (typeof template?.description !== "string") brokenElement += "description "
+          if (typeof template?.fixed_labels !== "object") brokenElement += "fixed_labels "
+          if (!Array.isArray(template?.editable_labels)) brokenElement += "editable_labels "
           return {
             id: "elem" + index,
             title: typeof template?.title === "string" ? template?.title : "Invalid template",
