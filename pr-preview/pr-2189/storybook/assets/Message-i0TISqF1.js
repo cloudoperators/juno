@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{n as t}from"./Message.component-_EnE7_sv.js";function n(){return(n=e((()=>{t()})))()}export{n as t};
