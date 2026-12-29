@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{n as t}from"./SearchInput.component-efw3S4L0.js";function n(){return(n=e((()=>{t()})))()}export{n as t};
