@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-tkvu1Uhr.js";var t;function e(){return(e=n((()=>{t={"truncate-end":`jn:truncate`,"truncate-start":`jn:truncate jn:[direction:rtl] jn:text-left`,"break-word":`jn:break-words`,"break-all":`jn:break-all`,"no-wrap":`jn:whitespace-nowrap`}})))()}export{t as n,e as t};

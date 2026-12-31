@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-tkvu1Uhr.js";import{Q as t,Z as e,et as r,nt as i,tt as a}from"./iframe-BCbRMa6_.js";var o;function s(){return(s=n((()=>{e(),a(),o=(0,r(t(),1).default)(2)(async(n,t)=>n===!1?t:i(t))})))()}s();export{o as formatter};

@@ -1,0 +1,36 @@
+import{n,o}from"./rolldown-runtime-tkvu1Uhr.js";import{K as e,it as a}from"./iframe-BCbRMa6_.js";import{n as i,r,t}from"./Icon.component-CgWqMHyO.js";import{t as s}from"./Icon-DSDW7bq2.js";var c,l,u,d,f,p,m,h,g,_,v,y,b,x,S,C,w;function T(){return(T=n((()=>{c=o(a()),s(),r(),l=e(),u=`
+    jn:text-theme-high
+    jn:flex
+    jn:rounded
+    jn:leading-5
+    jn:overflow-hidden
+    jn:items-start
+`,d=`
+    jn:mt-2
+	jn:mb-2
+`,f=`
+    jn:font-bold
+`,p=`
+    jn:pt-2
+	jn:pb-2.5
+    jn:pr-4
+    jn:ml-2.5
+`,m=`
+    jn:w-[4px]
+    jn:self-stretch
+    jn:border-l-4
+    jn:mr-2.5
+    jn:shrink-0
+`,h=`
+    jn:ml-auto
+    jn:self-stretch
+    jn:flex
+    jn:flex-col
+    jn:py-2
+    jn:pr-2.5
+`,g={default:`jn:border-theme-message-default`,defaultBg:`jn:bg-theme-message-default`,error:`jn:border-theme-message-error`,errorBg:`jn:bg-theme-message-error`,warning:`jn:border-theme-message-warning`,warningBg:`jn:bg-theme-message-warning`,danger:`jn:border-theme-message-danger`,dangerBg:`jn:bg-theme-message-danger`,success:`jn:border-theme-message-success`,successBg:`jn:bg-theme-message-success`},_=n=>{switch(n){case`error`:return g.errorBg;case`warning`:return g.warningBg;case`success`:return g.successBg;case`info`:return g.defaultBg;case`danger`:return g.dangerBg;default:return g.defaultBg}},v=n=>{switch(n){case`error`:return g.error;case`warning`:return g.warning;case`success`:return g.success;case`info`:return g.default;case`danger`:return g.danger;default:return g.default}},y=n=>new Set(Object.values(i)).has(n),b=n=>n===`error`?`dangerous`:y(n)?n:`default`,x=n=>{switch(n){case`info`:return`jn:text-theme-info jn:shrink-0`;case`warning`:return`jn:text-theme-warning jn:shrink-0`;case`danger`:return`jn:text-theme-danger jn:shrink-0`;case`error`:return`jn:text-theme-error jn:shrink-0`;case`success`:return`jn:text-theme-success jn:shrink-0`;default:return`jn:text-theme-info jn:shrink-0`}},S=(n,o,e,a)=>{!n||o<1||(a.current!==null&&clearTimeout(a.current),a.current=window.setTimeout(()=>{e()},o))},C=n=>{n.current!==null&&(clearTimeout(n.current),n.current=null)},w=({title:n,variant:o=`info`,dismissible:e=!1,autoDismiss:a=!1,autoDismissTimeout:i=1e4,onDismiss:r,className:s=``,...g})=>{let[y,w]=c.useState(!0),T=c.useRef(null),{text:E,children:D}=g,O=()=>{w(!1),r&&r()};if(c.useEffect(()=>()=>{C(T)},[]),c.useEffect(()=>{S(a,i,O,T)},[a,i]),!y)return null;let k=b(o),A=_(o),j=v(o);return l.jsxs(`div`,{className:`juno-message juno-message-${o} ${u} ${A} ${s}`,...g,children:[l.jsx(`div`,{className:`juno-message-border ${m} ${j}`}),l.jsx(t,{icon:k,size:21,className:`${x(o)} ${d}`}),l.jsxs(`div`,{className:`juno-message-content ${p}`,children:[n&&l.jsx(`strong`,{className:f,children:n}),l.jsx(`div`,{children:D||E})]}),e&&l.jsx(`div`,{className:h,children:l.jsx(t,{icon:`close`,onClick:O,className:`juno-message-close-button jn:opacity-50 jn:hover:opacity-100`})})]})};try{w.displayName=`Message`,w.__docgenInfo={description:"The `Message` component displays important information or alerts concerning the content,\npage state, or the view's purpose, with support for dismissible and auto-dismiss features.",displayName:`Message`,filePath:`/home/runner/work/juno/juno/packages/ui-components/src/components/Message/Message.component.tsx`,methods:[],props:{title:{defaultValue:null,declarations:[{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`}],description:`Optional title for the message.`,name:`title`,parent:{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`},required:!1,tags:{},type:{name:`string`}},text:{defaultValue:null,declarations:[{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`}],description:`Optional string of text to be rendered as content.
+Alternatively, content can be passed as children (see below).
+If children are provided, they will take precedence.`,name:`text`,parent:{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`},required:!1,tags:{},type:{name:`string`}},variant:{defaultValue:{value:`info`},declarations:[{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`}],description:`Specify an optional semantic variant that determines the appearance of a message.`,name:`variant`,parent:{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`},required:!1,tags:{default:`"info"`},type:{name:`enum`,raw:`MessageVariantType`,value:[{value:`"danger"`},{value:`"error"`},{value:`"info"`},{value:`"success"`},{value:`"warning"`}]}},dismissible:{defaultValue:{value:`false`},declarations:[{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`}],description:`Optional. If true, the message will have a 'close' button to dismiss it.`,name:`dismissible`,parent:{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`},required:!1,tags:{default:`false`},type:{name:`boolean`}},autoDismiss:{defaultValue:{value:`false`},declarations:[{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`}],description:`Optional. If true, the message will be automatically dismissed after the default or passed autoDismissTimeout.`,name:`autoDismiss`,parent:{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`},required:!1,tags:{default:`false`},type:{name:`boolean`}},autoDismissTimeout:{defaultValue:{value:`10000`},declarations:[{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`}],description:`Optional. The timeout in milliseconds after which the message auto-dismisses.
+By default 10000 (10s).`,name:`autoDismissTimeout`,parent:{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`},required:!1,tags:{default:`10000`},type:{name:`number`}},onDismiss:{defaultValue:null,declarations:[{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`}],description:`Optional. Pass a handler that will be called when the message is dismissed.`,name:`onDismiss`,parent:{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`},required:!1,tags:{},type:{name:`(() => void)`}},className:{defaultValue:{value:``},declarations:[{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`}],description:`Pass an optional CSS class to apply to the message.`,name:`className`,parent:{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`},required:!1,tags:{default:`""`},type:{name:`string`}},children:{defaultValue:null,declarations:[{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`}],description:`Pass optional React nodes or a collection of React nodes to be rendered as content.
+Takes precedence over the text property.`,name:`children`,parent:{fileName:`ui-components/src/components/Message/Message.component.tsx`,name:`MessageProps`},required:!1,tags:{},type:{name:`ReactNode`}}},tags:{see:`https://cloudoperators.github.io/juno/?path=/docs/components-message--docs
+{@link MessageProps }`}}}catch{}})))()}export{T as n,w as t};

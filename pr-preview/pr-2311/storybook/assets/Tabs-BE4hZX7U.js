@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-tkvu1Uhr.js";import{a as t}from"./TabList.component-MuGa-MPM.js";function e(){return(e=n((()=>{t()})))()}export{e as t};

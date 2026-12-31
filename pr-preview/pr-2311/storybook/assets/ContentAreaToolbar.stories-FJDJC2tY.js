@@ -1,0 +1,13 @@
+import{n}from"./rolldown-runtime-tkvu1Uhr.js";import{K as i,it as e}from"./iframe-BCbRMa6_.js";import{n as r,t}from"./Button.component-Bkm7_Rth.js";var a,o,s;function c(){return(c=n((()=>{e(),a=i(),o=`
+  jn:bg-theme-background-lvl-1
+  jn:py-3
+  jn:px-6
+  jn:flex
+  jn:items-center
+  jn:justify-end
+`,s=({className:n=``,children:i,...e})=>a.jsx(`div`,{className:`juno-content-area-toolbar ${o} ${n}`,...e,children:i});try{s.displayName=`ContentAreaToolbar`,s.__docgenInfo={description:"The `ContentAreaToolbar` represents the main toolbar within a content area, providing space\nfor main actions relevant to the current page context. It supports custom content and styling.",displayName:`ContentAreaToolbar`,filePath:`/home/runner/work/juno/juno/packages/ui-components/src/components/ContentAreaToolbar/ContentAreaToolbar.component.tsx`,methods:[],props:{className:{defaultValue:{value:``},declarations:[{fileName:`ui-components/src/components/ContentAreaToolbar/ContentAreaToolbar.component.tsx`,name:`ContentAreaToolbarProps`}],description:`Custom CSS classes for styling the toolbar.`,name:`className`,parent:{fileName:`ui-components/src/components/ContentAreaToolbar/ContentAreaToolbar.component.tsx`,name:`ContentAreaToolbarProps`},required:!1,tags:{default:`""`},type:{name:`string`}},children:{defaultValue:null,declarations:[{fileName:`ui-components/src/components/ContentAreaToolbar/ContentAreaToolbar.component.tsx`,name:`ContentAreaToolbarProps`}],description:`Content or elements to render within the content area toolbar.`,name:`children`,parent:{fileName:`ui-components/src/components/ContentAreaToolbar/ContentAreaToolbar.component.tsx`,name:`ContentAreaToolbarProps`},required:!1,tags:{},type:{name:`ReactNode`}}},tags:{see:`https://cloudoperators.github.io/juno/?path=/docs/layout-contentareatoolbar--docs
+{@link ContentAreaToolbarProps }`}}}catch{}})))()}var l,u,d,f;function p(){return(p=n((()=>{e(),r(),c(),l=i(),u={title:`Layout/ContentAreaToolbar`,component:s,argTypes:{children:{control:!1,table:{type:{summary:`ReactNode`}}}}},d={render:n=>l.jsx(s,{...n,children:l.jsx(t,{children:`Main Action`})})},f=[`Basic`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  render: (args: ContentAreaToolbarProps) => <ContentAreaToolbar {...args}>
+      <Button>Main Action</Button>
+    </ContentAreaToolbar>
+}`,...d.parameters?.docs?.source}}}})))()}p();export{d as Basic,f as __namedExportsOrder,u as default};
