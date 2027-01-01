@@ -1,1 +1,0 @@
-import{n}from"./rolldown-runtime-tkvu1Uhr.js";import{r as t}from"./Navigation.component-DbzuAKf0.js";function e(){return(e=n((()=>{t()})))()}export{e as t};

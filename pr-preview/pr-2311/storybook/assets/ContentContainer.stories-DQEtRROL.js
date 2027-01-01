@@ -1,0 +1,3 @@
+import{n}from"./rolldown-runtime-tkvu1Uhr.js";import{K as t,R as e,it as r,z as i}from"./iframe-CzJEBDN9.js";var a,o,s,c;function l(){return(l=n((()=>{r(),i(),a=t(),o={title:`Internal/ContentContainer`,component:e,argTypes:{children:{control:!1,table:{type:{summary:`ReactNode`}}}}},s={render:n=>a.jsx(e,{...n,children:`content`})},c=[`Centered`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  render: args => <ContentContainer {...args}>content</ContentContainer>
+}`,...s.parameters?.docs?.source}}}})))()}l();export{s as Centered,c as __namedExportsOrder,o as default};

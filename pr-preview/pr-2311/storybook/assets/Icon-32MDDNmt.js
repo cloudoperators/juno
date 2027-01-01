@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-tkvu1Uhr.js";import{r as t}from"./Icon.component-B1lIp1Uq.js";function e(){return(e=n((()=>{t()})))()}export{e as t};

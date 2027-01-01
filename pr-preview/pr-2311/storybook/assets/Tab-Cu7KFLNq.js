@@ -1,1 +1,0 @@
-import{n}from"./rolldown-runtime-tkvu1Uhr.js";import{n as t}from"./Tab.component-BvcTrN2r.js";function e(){return(e=n((()=>{t()})))()}export{e as t};

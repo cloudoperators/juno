@@ -1,1 +1,0 @@
-import{r as e}from"./iframe-BCbRMa6_.js";e();

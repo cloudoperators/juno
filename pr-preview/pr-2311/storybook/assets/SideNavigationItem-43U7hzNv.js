@@ -1,1 +1,0 @@
-import{n}from"./rolldown-runtime-tkvu1Uhr.js";import{n as t}from"./SideNavigationItem.component-BNK_Umit.js";function e(){return(e=n((()=>{t()})))()}export{e as t};
